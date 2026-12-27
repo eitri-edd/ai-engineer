@@ -1,0 +1,19 @@
+# Build & generated site artifacts
+_site/
+dist/
+build/
+*.egg-info/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Local environment
+.env
+.env.local
+.DS_Store
