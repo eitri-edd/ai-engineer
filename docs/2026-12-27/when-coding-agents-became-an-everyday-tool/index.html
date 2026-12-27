@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+try {
+  var saved = localStorage.getItem("color-scheme");
+  if (saved === "light" || saved === "dark") {
+    document.querySelector('meta[name="color-scheme"]').content = saved;
+  }
+} catch (e) {}
+</script>
+  <title>When Coding Agents Became an Everyday Tool — AI Engineer Digest</title>
+  <meta name="description" content="In this short excerpt from the AI Engineer Code Summit, Simon Willison identifies November 2025 as the coding agent inflection point—the first of three LLM inflection points over the preceding 12 months. Although agent harnesses like Claude Code and Codex already existed, marginal improvements in Claude Opus 4.5 and GPT-5.1 at driving coding agents pushed them past the reliability threshold from occasional novelty to everyday engineering tool.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b94715'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='17' font-weight='600' fill='%23faf9f6'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="alternate" type="application/atom+xml" title="AI Engineer Digest Atom Feed" href="../../feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html">
+      <span class="brand-title">AI Engineer Digest</span>
+      <span class="brand-sub">@aiDotEngineer</span>
+    </a>
+    <nav class="header-nav" aria-label="Primary">
+      <a class="nav-link" href="../../index.html">Overview</a>
+      <a class="nav-link" href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a class="nav-link" href="../../feed.xml">RSS</a>
+      <a class="nav-link" href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme">
+        <span class="icon-to-dark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span>Dark</span>
+        </span>
+        <span class="icon-to-light">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <span>Light</span>
+        </span>
+      </button>
+    </nav>
+  </div>
+</header>
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb" id="top">
+  <a href="../../index.html">← All summaries</a>
+  <span aria-hidden="true">/</span>
+  <span>Week of Dec 21 – Dec 27, 2026</span>
+  <span aria-hidden="true">/</span>
+  <span>2026-12-27</span>
+</nav>
+
+<div class="article-shell">
+  <article>
+    <header class="article-header">
+      <h1>When Coding Agents Became an Everyday Tool</h1>
+      <div class="article-meta">
+        <span>2026-12-27</span>
+        <span>3 min read</span>
+        <span>Speakers: Simon Willison (@swillison)</span>
+        <span>Model: gemini-helium</span>
+      </div>
+      <div class="card-tags"><span class="mini-tag">#agent-reliability</span><span class="mini-tag">#claude-code</span><span class="mini-tag">#codex</span><span class="mini-tag">#coding-agents</span><span class="mini-tag">#llm-inflection-points</span></div>
+      <div class="article-actions">
+        <a class="btn btn-primary" href="https://www.youtube.com/watch?v=DMhL3UD7x5I" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+        <a class="btn btn-secondary" href="https://github.com/eitri-edd/ai-engineer/blob/main/2026-12-27/when-coding-agents-became-an-everyday-tool.md" target="_blank" rel="noopener noreferrer">View Markdown (2026-12-27/when-coding-agents-became-an-everyday-tool.md)</a>
+      </div>
+    </header>
+
+    <a class="video-hero" href="https://www.youtube.com/watch?v=DMhL3UD7x5I" target="_blank" rel="noopener noreferrer">
+      <img src="https://i1.ytimg.com/vi/DMhL3UD7x5I/hqdefault.jpg" alt="When Coding Agents Became an Everyday Tool" width="960" height="540" decoding="async">
+      <span class="play-pill">▶ Watch full talk on YouTube</span>
+    </a>
+
+    <div class="prose">
+      <h2 id="tldr">TL;DR</h2>
+<p>In this short excerpt from the AI Engineer Code Summit, Simon Willison identifies November 2025 as the coding agent inflection point—the first of three LLM inflection points over the preceding 12 months. Although agent harnesses like Claude Code and Codex already existed, marginal improvements in Claude Opus 4.5 and GPT-5.1 at driving coding agents pushed them past the reliability threshold from occasional novelty to everyday engineering tool.</p>
+<h2 id="key-learning-points">Key Learning Points</h2>
+<h3 id="1-framing-llm-progress-around-three-inflection-points-0000">1. Framing LLM Progress Around Three Inflection Points <code>[00:00]</code></h3>
+<p>Willison structures his 12-month retrospective on LLMs around three distinct inflection points rather than a smooth capability curve. He places the first inflection point at November 2025, 12 months before the talk, identifying it specifically as the coding agent inflection point.</p>
+<h3 id="2-coding-agent-harnesses-predated-daily-usability-0010">2. Coding Agent Harnesses Predated Daily Usability <code>[00:10]</code></h3>
+<p>The November 2025 shift was not driven by introducing a brand-new software category. Willison points out that coding agent tools such as Claude Code (launched in February 2025) and Codex had already been around for months before becoming consistently usable.</p>
+<h3 id="3-small-model-gains-triggered-a-usability-threshold-0020">3. Small Model Gains Triggered a Usability Threshold <code>[00:20]</code></h3>
+<p>With the releases of Claude Opus 4.5 (Anthropic) and GPT-5.1 (OpenAI), the core change was being just slightly better at driving a coding agent harness. That incremental improvement in tool-driving capability was enough to push existing agent architectures past a qualitative tipping point.</p>
+<h3 id="4-transition-from-error-prone-novelty-to-daily-driver-0030">4. Transition From Error-Prone Novelty to Daily Driver <code>[00:30]</code></h3>
+<p>Before November 2025, developers treated coding agents as a novelty to poke at occasionally because they still made weird mistakes. Crossing the reliability threshold flipped their role in day-to-day workflows to tools engineers could trust enough to use every day.</p>
+<h2 id="technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</h2>
+<ul>
+<li>Coding agents</li>
+<li>Claude Code</li>
+<li>Codex</li>
+<li>Claude Opus 4.5</li>
+<li>GPT-5.1</li>
+<li>Anthropic</li>
+<li>OpenAI</li>
+</ul>
+<h2 id="key-timestamps">Key Timestamps</h2>
+<table>
+<thead>
+<tr>
+<th>Timestamp</th>
+<th>Topic</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>00:00</code></td>
+<td><strong>Three LLM inflection points</strong></td>
+<td>Willison introduces a retrospective covering three LLM inflection points over the past 12 months, starting with November 2025.</td>
+</tr>
+<tr>
+<td><code>00:10</code></td>
+<td><strong>Existing agent tools before the shift</strong></td>
+<td>Notes that coding agents were not a new category, citing Claude Code (available since February 2025) and Codex.</td>
+</tr>
+<tr>
+<td><code>00:20</code></td>
+<td><strong>Claude Opus 4.5 and GPT-5.1</strong></td>
+<td>Attributes the turning point to Claude Opus 4.5 and GPT-5.1 becoming slightly better at driving coding agents.</td>
+</tr>
+<tr>
+<td><code>00:30</code></td>
+<td><strong>Crossing into everyday reliability</strong></td>
+<td>Explains how coding agents shifted from an occasional novelty prone to weird mistakes to a reliable daily-use tool.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</h2>
+<ul>
+<li>Re-test existing agent harnesses whenever incremental frontier models ship; as demonstrated by Claude Code and Codex, modest gains in model agent-driving ability can turn an already-built scaffold into a reliable daily tool.</li>
+<li>Evaluate models specifically on their reliability when driving coding agent loops—and the frequency of weird failure modes—rather than judging the agent category solely by earlier brittle prototypes.</li>
+<li>Watch for nonlinear usability thresholds where small quantitative model improvements unlock qualitative changes in developer adoption and daily workflow integration.</li>
+</ul>
+<h2 id="transcript-review-notes">Transcript Review Notes</h2>
+<p>Short ~40-50 second clip excerpted from Simon Willison's full talk at the AI Engineer Code Summit (full video linked in the description). Because the transcript stops at 00:40, it covers only the opening thesis and the first of the three LLM inflection points.</p>
+    </div>
+
+    <nav class="pager" aria-label="Adjacent summaries"><a class="pager-link" href="../../2026-12-26/eight-claude-code-sessions-one-conversation/index.html">
+  <span class="pager-label">Older talk (2026-12-26) →</span>
+  <span class="pager-title">Eight Claude Code Sessions, One Conversation</span>
+</a></nav>
+  </article>
+
+  <aside class="article-aside" aria-label="Summary navigation">
+    <nav class="aside-card" aria-label="On this page">
+      <h2>On This Page</h2>
+      <ul class="toc-list">
+        <li><a href="#tldr">TL;DR</a></li><li><a href="#key-learning-points">Key Learning Points</a></li><li><a href="#technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</a></li><li><a href="#key-timestamps">Key Timestamps</a></li><li><a href="#actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</a></li><li><a href="#transcript-review-notes">Transcript Review Notes</a></li>
+      </ul>
+    </nav>
+    <div class="aside-card">
+  <h2>Stack &amp; Concepts</h2>
+  <div class="card-tags"><span class="mini-tag">Coding agents</span><span class="mini-tag">Claude Code</span><span class="mini-tag">Codex</span><span class="mini-tag">Claude Opus 4.5</span><span class="mini-tag">GPT-5.1</span><span class="mini-tag">Anthropic</span><span class="mini-tag">OpenAI</span></div>
+</div>
+  </aside>
+</div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Compiled automatically from <a href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">@aiDotEngineer</a> using the Gemini API.</span>
+      <span>Last built 2026-12-27 13:13 UTC · <a href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">Source &amp; Markdown</a></span>
+    </div>
+  </footer>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

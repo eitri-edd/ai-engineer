@@ -1,5 +1,82 @@
 {
-  "generated_at": "2026-12-27T12:23:51.963067+00:00",
-  "count": 0,
-  "summaries": []
+  "generated_at": "2026-12-27T13:13:06.802519+00:00",
+  "count": 2,
+  "summaries": [
+    {
+      "title": "When Coding Agents Became an Everyday Tool",
+      "video_id": "DMhL3UD7x5I",
+      "url": "https://www.youtube.com/watch?v=DMhL3UD7x5I",
+      "published_at": "2026-12-27T03:00:30+00:00",
+      "published_date": "2026-12-27",
+      "week": "2026-W52",
+      "speakers": [
+        "Simon Willison (@swillison)"
+      ],
+      "tags": [
+        "agent-reliability",
+        "claude-code",
+        "codex",
+        "coding-agents",
+        "llm-inflection-points"
+      ],
+      "tldr": "In this short excerpt from the AI Engineer Code Summit, Simon Willison identifies November 2025 as the coding agent inflection point\u2014the first of three LLM inflection points over the preceding 12 months. Although agent harnesses like Claude Code and Codex already existed, marginal improvements in Claude Opus 4.5 and GPT-5.1 at driving coding agents pushed them past the reliability threshold from occasional novelty to everyday engineering tool.",
+      "learning_points_preview": [
+        "Framing LLM Progress Around Three Inflection Points",
+        "Coding Agent Harnesses Predated Daily Usability",
+        "Small Model Gains Triggered a Usability Threshold",
+        "Transition From Error-Prone Novelty to Daily Driver"
+      ],
+      "concepts_and_tools": [
+        "Coding agents",
+        "Claude Code",
+        "Codex",
+        "Claude Opus 4.5",
+        "GPT-5.1",
+        "Anthropic",
+        "OpenAI"
+      ],
+      "thumbnail_url": "https://i1.ytimg.com/vi/DMhL3UD7x5I/hqdefault.jpg",
+      "reading_time_minutes": 3,
+      "markdown_path": "2026-12-27/when-coding-agents-became-an-everyday-tool.md",
+      "page_path": "2026-12-27/when-coding-agents-became-an-everyday-tool/index.html",
+      "model": "gemini-helium"
+    },
+    {
+      "title": "Eight Claude Code Sessions, One Conversation",
+      "video_id": "CFDid-L4ZOE",
+      "url": "https://www.youtube.com/watch?v=CFDid-L4ZOE",
+      "published_at": "2026-12-26T15:00:23+00:00",
+      "published_date": "2026-12-26",
+      "week": "2026-W52",
+      "speakers": [
+        "Lydia Hallie (@theavocoder), Anthropic"
+      ],
+      "tags": [
+        "claude-code",
+        "coding-agents",
+        "context-switching",
+        "multi-agent",
+        "orchestration"
+      ],
+      "tldr": "Lydia Hallie explains how replacing multiple manually managed coding-agent sessions with a single orchestrator session eliminates human context switching. Demonstrated in Claude Code projects (beta), the main orchestrator accepts a high-level goal, decomposes it into separate task sessions, tracks incoming outputs, and automatically starts and verifies those threads\u2014letting the engineer interact with one conversation instead of eight.",
+      "learning_points_preview": [
+        "Single Orchestrator Replaces Manual Context Switching",
+        "Goal-Level Delegation in Claude Code Projects Beta",
+        "Task Decomposition Into Isolated Worker Threads",
+        "Automated Thread Launch, Tracking, and Verification"
+      ],
+      "concepts_and_tools": [
+        "Claude Code",
+        "Claude Code projects (beta)",
+        "orchestrator session pattern",
+        "parallel worker sessions (threads)",
+        "automated verification"
+      ],
+      "thumbnail_url": "https://i4.ytimg.com/vi/CFDid-L4ZOE/hqdefault.jpg",
+      "reading_time_minutes": 3,
+      "markdown_path": "2026-12-26/eight-claude-code-sessions-one-conversation.md",
+      "page_path": "2026-12-26/eight-claude-code-sessions-one-conversation/index.html",
+      "model": "gemini-helium"
+    }
+  ]
 }

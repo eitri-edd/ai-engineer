@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+try {
+  var saved = localStorage.getItem("color-scheme");
+  if (saved === "light" || saved === "dark") {
+    document.querySelector('meta[name="color-scheme"]').content = saved;
+  }
+} catch (e) {}
+</script>
+  <title>Eight Claude Code Sessions, One Conversation — AI Engineer Digest</title>
+  <meta name="description" content="Lydia Hallie explains how replacing multiple manually managed coding-agent sessions with a single orchestrator session eliminates human context switching. Demonstrated in Claude Code projects (beta), the main orchestrator accepts a high-level goal, decomposes it into separate task sessions, tracks incoming outputs, and automatically starts and verifies those threads—letting the engineer interact with one conversation instead of eight.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b94715'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='17' font-weight='600' fill='%23faf9f6'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="alternate" type="application/atom+xml" title="AI Engineer Digest Atom Feed" href="../../feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html">
+      <span class="brand-title">AI Engineer Digest</span>
+      <span class="brand-sub">@aiDotEngineer</span>
+    </a>
+    <nav class="header-nav" aria-label="Primary">
+      <a class="nav-link" href="../../index.html">Overview</a>
+      <a class="nav-link" href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a class="nav-link" href="../../feed.xml">RSS</a>
+      <a class="nav-link" href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme">
+        <span class="icon-to-dark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span>Dark</span>
+        </span>
+        <span class="icon-to-light">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <span>Light</span>
+        </span>
+      </button>
+    </nav>
+  </div>
+</header>
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb" id="top">
+  <a href="../../index.html">← All summaries</a>
+  <span aria-hidden="true">/</span>
+  <span>Week of Dec 21 – Dec 27, 2026</span>
+  <span aria-hidden="true">/</span>
+  <span>2026-12-26</span>
+</nav>
+
+<div class="article-shell">
+  <article>
+    <header class="article-header">
+      <h1>Eight Claude Code Sessions, One Conversation</h1>
+      <div class="article-meta">
+        <span>2026-12-26</span>
+        <span>3 min read</span>
+        <span>Speakers: Lydia Hallie (@theavocoder), Anthropic</span>
+        <span>Model: gemini-helium</span>
+      </div>
+      <div class="card-tags"><span class="mini-tag">#claude-code</span><span class="mini-tag">#coding-agents</span><span class="mini-tag">#context-switching</span><span class="mini-tag">#multi-agent</span><span class="mini-tag">#orchestration</span></div>
+      <div class="article-actions">
+        <a class="btn btn-primary" href="https://www.youtube.com/watch?v=CFDid-L4ZOE" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+        <a class="btn btn-secondary" href="https://github.com/eitri-edd/ai-engineer/blob/main/2026-12-26/eight-claude-code-sessions-one-conversation.md" target="_blank" rel="noopener noreferrer">View Markdown (2026-12-26/eight-claude-code-sessions-one-conversation.md)</a>
+      </div>
+    </header>
+
+    <a class="video-hero" href="https://www.youtube.com/watch?v=CFDid-L4ZOE" target="_blank" rel="noopener noreferrer">
+      <img src="https://i4.ytimg.com/vi/CFDid-L4ZOE/hqdefault.jpg" alt="Eight Claude Code Sessions, One Conversation" width="960" height="540" decoding="async">
+      <span class="play-pill">▶ Watch full talk on YouTube</span>
+    </a>
+
+    <div class="prose">
+      <h2 id="tldr">TL;DR</h2>
+<p>Lydia Hallie explains how replacing multiple manually managed coding-agent sessions with a single orchestrator session eliminates human context switching. Demonstrated in Claude Code projects (beta), the main orchestrator accepts a high-level goal, decomposes it into separate task sessions, tracks incoming outputs, and automatically starts and verifies those threads—letting the engineer interact with one conversation instead of eight.</p>
+<h2 id="key-learning-points">Key Learning Points</h2>
+<h3 id="1-single-orchestrator-replaces-manual-context-switching-0000">1. Single Orchestrator Replaces Manual Context Switching <code>[00:00]</code></h3>
+<p>Managing many parallel coding sessions directly degrades developer effectiveness because humans struggle with frequent context switching. The clip advocates inverting this topology so the engineer communicates exclusively with one primary session acting as an orchestrator rather than juggling separate chats.</p>
+<h3 id="2-goal-level-delegation-in-claude-code-projects-beta-0011">2. Goal-Level Delegation in Claude Code Projects Beta <code>[00:11]</code></h3>
+<p>Hallie points to Claude Code projects (noted as still in beta at the time of recording) as a concrete implementation of this pattern. Instead of manually partitioning prompts across workspaces, the developer states what needs to be done at a high level and delegates coordination to the orchestrator.</p>
+<h3 id="3-task-decomposition-into-isolated-worker-threads-0020">3. Task Decomposition Into Isolated Worker Threads <code>[00:20]</code></h3>
+<p>Once given a goal, the orchestrator splits the work into discrete tasks and launches new sessions for each subtask. Each worker thread is simply an independent Claude Code session, keeping task execution separated while centrally coordinated.</p>
+<h3 id="4-automated-thread-launch-tracking-and-verification-0020">4. Automated Thread Launch, Tracking, and Verification <code>[00:20]</code></h3>
+<p>Beyond fanning out work, the orchestrator closes the execution loop by tracking what returns from each spawned session. It automatically starts and verifies these worker threads, offloading routine supervision and result checking from the developer.</p>
+<h3 id="5-eight-to-one-session-abstraction-for-parallel-work-0030">5. Eight-to-One Session Abstraction for Parallel Work <code>[00:30]</code></h3>
+<p>By encapsulating multi-session execution behind a single main thread, the workflow preserves parallelism without multiplying cognitive load. Instead of conversing with and reconciling eight concurrent sessions, the engineer stays inside one unified conversation.</p>
+<h2 id="technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</h2>
+<ul>
+<li>Claude Code</li>
+<li>Claude Code projects (beta)</li>
+<li>orchestrator session pattern</li>
+<li>parallel worker sessions (threads)</li>
+<li>automated verification</li>
+</ul>
+<h2 id="key-timestamps">Key Timestamps</h2>
+<table>
+<thead>
+<tr>
+<th>Timestamp</th>
+<th>Topic</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>00:00</code></td>
+<td><strong>The context-switching problem</strong></td>
+<td>Hallie explains why managing many concurrent sessions fails for humans and introduces using a single main session as an orchestrator.</td>
+</tr>
+<tr>
+<td><code>00:11</code></td>
+<td><strong>Claude Code projects beta</strong></td>
+<td>References Claude Code projects (beta) as an example where developers simply tell the orchestrator what needs to be done.</td>
+</tr>
+<tr>
+<td><code>00:20</code></td>
+<td><strong>Task splitting and automated verification</strong></td>
+<td>Describes how the orchestrator splits work, launches separate sessions for each task, tracks returned outputs, and automatically starts and verifies those threads.</td>
+</tr>
+<tr>
+<td><code>00:30</code></td>
+<td><strong>Eight sessions reduced to one</strong></td>
+<td>Summarizes the UX payoff: interacting with a single conversation instead of directly managing eight parallel sessions.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</h2>
+<ul>
+<li>When running parallel coding agents, route work through a single orchestrator session rather than manually context switching across many independent chats.</li>
+<li>Frame prompts to the orchestrator around desired end-state goals so it can handle task decomposition and fan out work into separate subtask sessions.</li>
+<li>Make the orchestrator responsible for both launching worker sessions and verifying returned outputs—do not treat orchestration purely as one-way task dispatch.</li>
+<li>Explore Claude Code projects (beta) to evaluate how first-party session-level orchestration handles parallel task tracking before building custom multi-session wrappers.</li>
+</ul>
+<h2 id="transcript-review-notes">Transcript Review Notes</h2>
+<p>Short ~35-second clip from Lydia Hallie's full AI Engineer Code Summit talk (linked in the video description at https://youtu.be/vlfCjWuv4es). High-level conceptual excerpt with no code demos, implementation internals, or benchmarks; auto-transcription renders 'Claude Code' as 'Cloud Code'.</p>
+    </div>
+
+    <nav class="pager" aria-label="Adjacent summaries"><a class="pager-link" href="../../2026-12-27/when-coding-agents-became-an-everyday-tool/index.html">
+  <span class="pager-label">← Newer talk (2026-12-27)</span>
+  <span class="pager-title">When Coding Agents Became an Everyday Tool</span>
+</a></nav>
+  </article>
+
+  <aside class="article-aside" aria-label="Summary navigation">
+    <nav class="aside-card" aria-label="On this page">
+      <h2>On This Page</h2>
+      <ul class="toc-list">
+        <li><a href="#tldr">TL;DR</a></li><li><a href="#key-learning-points">Key Learning Points</a></li><li><a href="#technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</a></li><li><a href="#key-timestamps">Key Timestamps</a></li><li><a href="#actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</a></li><li><a href="#transcript-review-notes">Transcript Review Notes</a></li>
+      </ul>
+    </nav>
+    <div class="aside-card">
+  <h2>Stack &amp; Concepts</h2>
+  <div class="card-tags"><span class="mini-tag">Claude Code</span><span class="mini-tag">Claude Code projects (beta)</span><span class="mini-tag">orchestrator session pattern</span><span class="mini-tag">parallel worker sessions (threads)</span><span class="mini-tag">automated verification</span></div>
+</div>
+  </aside>
+</div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Compiled automatically from <a href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">@aiDotEngineer</a> using the Gemini API.</span>
+      <span>Last built 2026-12-27 13:13 UTC · <a href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">Source &amp; Markdown</a></span>
+    </div>
+  </footer>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>
