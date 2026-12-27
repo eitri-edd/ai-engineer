@@ -331,3 +331,23 @@ def test_discover_recent_videos_hybrid_fallback(monkeypatch: pytest.MonkeyPatch)
     client = _FakeClient([SimpleNamespace(output_text=payload.model_dump_json())])
     videos = discover_recent_videos(days=7, discovery_mode="hybrid", client=client, now=now)
     assert [v.video_id for v in videos] == ["CFDid-L4ZOE"]
+
+
+def test_cli_defaults_build_into_docs_dir() -> None:
+    from ai_engineer_summarizer.cli import build_parser
+
+    parser = build_parser()
+    run_args = parser.parse_args(["run"])
+    assert run_args.site_dir == "docs"
+    assert run_args.no_build_site is False
+
+    build_args = parser.parse_args(["build-site"])
+    assert build_args.output_dir == "docs"
+
+
+def test_api_key_invalid_raises_header_hint() -> None:
+    from ai_engineer_summarizer.summarizer import _call_with_retries
+
+    with pytest.raises(RuntimeError, match="x-goog-api-key"):
+        _call_with_retries(lambda: (_ for _ in ()).throw(ValueError("API_KEY_INVALID")))
+

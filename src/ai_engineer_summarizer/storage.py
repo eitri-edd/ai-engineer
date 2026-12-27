@@ -252,8 +252,8 @@ def write_overview_index_md(repo_root: Path, docs: list[SummaryDocument]) -> Pat
     if not docs:
         lines.extend(
             [
-                "_No video summaries have been generated yet. Trigger the **Weekly YouTube Summarizer** "
-                "GitHub Actions workflow or run `ai-engineer-summarizer run` locally._",
+                "_No video summaries have been generated yet. Run the weekly **Antigravity Automation** "
+                "(every Sunday at 09:00 SGT) or execute `ai-engineer-summarizer run` with `$GEMINI_API_KEY`._",
                 "",
             ]
         )

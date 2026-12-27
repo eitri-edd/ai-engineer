@@ -57,6 +57,12 @@ def _call_with_retries(fn: Any, *, max_attempts: int = 3, base_delay: float = 3.
         except Exception as exc:
             last_exc = exc
             msg = str(exc).lower()
+            if "api_key_invalid" in msg or "api key not valid" in msg:
+                raise RuntimeError(
+                    "Gemini API rejected GEMINI_API_KEY (API_KEY_INVALID). "
+                    "If using an Antigravity Network Secret for generativelanguage.googleapis.com, "
+                    "ensure Auth Type is set to Custom Header 'x-goog-api-key' (not Bearer)."
+                ) from exc
             is_retryable = any(
                 token in msg
                 for token in ("429", "500", "502", "503", "504", "rate", "timeout", "temporarily", "unavailable")

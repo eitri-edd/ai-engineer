@@ -2,4 +2,4 @@
 
 Weekly automated transcript summaries & engineering learning points from [AI Engineer (@aiDotEngineer)](https://www.youtube.com/@aiDotEngineer), powered by the Gemini API.
 
-_No video summaries have been generated yet. Trigger the **Weekly YouTube Summarizer** GitHub Actions workflow or run `ai-engineer-summarizer run` locally._
+_No video summaries have been generated yet. Run the weekly **Antigravity Automation** (every Sunday at 09:00 SGT) or execute `ai-engineer-summarizer run` with `$GEMINI_API_KEY`._

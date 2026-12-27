@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>AI Engineer Digest — Weekly YouTube Summaries</title>
+  <subtitle>Weekly transcript learning points from @aiDotEngineer powered by Gemini API.</subtitle>
+  <id>https://eitri-edd.github.io/ai-engineer/feed.xml</id>
+  <link href="https://eitri-edd.github.io/ai-engineer/feed.xml" rel="self"/>
+  <link href="https://eitri-edd.github.io/ai-engineer/"/>
+  <updated>2026-12-27T12:23:51.963067+00:00</updated>
+
+</feed>

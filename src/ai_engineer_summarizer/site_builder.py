@@ -1318,7 +1318,7 @@ def _render_index_html(
     if not docs:
         body = masthead + """<section class="empty-state">
   <h2>Waiting for the first weekly digest</h2>
-  <p>No <code>/&lt;date&gt;/&lt;video&gt;.md</code> summaries have been committed yet. Add your <code>GEMINI_API_KEY</code> repository secret and trigger the <strong>Weekly YouTube Summarizer</strong> workflow to populate this archive.</p>
+  <p>No <code>/&lt;date&gt;/&lt;video&gt;.md</code> summaries have been committed yet. Enable the weekly <strong>Antigravity Automation</strong> (every Sunday at 09:00 SGT) with the <code>gemini-api</code> plugin and <code>GEMINI_API_KEY</code> secret to populate and publish this archive.</p>
 </section>"""
         return _render_page_shell(
             title="AI Engineer Digest — Weekly YouTube Learning Notes",

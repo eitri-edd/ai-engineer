@@ -1,0 +1,26 @@
+{
+  "display_name": "Weekly AI Engineer YouTube Digest",
+  "description": "Every Sunday at 9:00 AM SGT, retrieve the last 7 days of @aiDotEngineer YouTube videos, summarize transcripts via Gemini API into /<date>/<video>.md, rebuild GitHub Pages in docs/, and push to main.",
+  "builtin": "schedule",
+  "args": [
+    "CRON_TZ=Asia/Singapore 0 9 * * 0",
+    "agentapi",
+    "new-conversation",
+    "Run the weekly-ai-engineer-digest skill (.agents/skills/weekly-ai-engineer-digest/SKILL.md) in this repository: use the gemini-api plugin and predefined $GEMINI_API_KEY secret to retrieve all @aiDotEngineer YouTube listings from the last 7 days, review transcripts and summarize learning points into /<YYYY-MM-DD>/<video>.md, compile INDEX.md and the GitHub Pages site into docs/, run pytest, and commit and push to main."
+  ],
+  "restart_policy": "always",
+  "agent_permissions": {
+    "access_grants": [
+      "command(git pull)",
+      "command(git status)",
+      "command(git add)",
+      "command(git commit)",
+      "command(git push)",
+      "command(pip install)",
+      "command(ai-engineer-summarizer)",
+      "command(pytest)",
+      "read_url(www.youtube.com)",
+      "read_url(generativelanguage.googleapis.com)"
+    ]
+  }
+}

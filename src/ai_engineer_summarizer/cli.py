@@ -40,7 +40,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
         logger.info("No videos found for %s in the last %d days.", args.channel, args.days)
         docs = load_all_summaries(repo_root)
         write_overview_index_md(repo_root, docs)
-        if args.build_site:
+        if not args.no_build_site:
             build_site(
                 repo_root,
                 Path(args.site_dir).resolve(),
@@ -89,7 +89,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
     docs = load_all_summaries(repo_root)
     write_overview_index_md(repo_root, docs)
 
-    if args.build_site:
+    if not args.no_build_site and not args.dry_run:
         build_site(
             repo_root,
             Path(args.site_dir).resolve(),
@@ -133,7 +133,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("-v", "--verbose", action="store_true", help="Enable debug logging.")
     subparsers = parser.add_subparsers(dest="command", required=True)
 
-    run_p = subparsers.add_parser("run", help="Discover recent videos and generate /<date>/<video>.md summaries.")
+    run_p = subparsers.add_parser("run", help="Discover recent videos, generate /<date>/<video>.md summaries, and build GitHub Pages in docs/.")
     run_p.add_argument("--channel", default=DEFAULT_CHANNEL_URL, help="YouTube channel URL or @handle.")
     run_p.add_argument("--channel-id", default=None, help="Optional explicit YouTube UC... channel ID.")
     run_p.add_argument("--days", type=int, default=7, help="Lookback window in days (default: 7).")
@@ -147,15 +147,15 @@ def build_parser() -> argparse.ArgumentParser:
     run_p.add_argument("--repo-root", default=".", help="Repository root where /<date>/<video>.md files are written.")
     run_p.add_argument("--force", action="store_true", help="Re-summarize videos even if already archived.")
     run_p.add_argument("--dry-run", action="store_true", help="List matching videos without calling Gemini to summarize.")
-    run_p.add_argument("--build-site", action="store_true", help="Also compile the GitHub Pages site after summarizing.")
-    run_p.add_argument("--site-dir", default="_site", help="Output directory when --build-site is enabled.")
+    run_p.add_argument("--no-build-site", action="store_true", help="Skip compiling the GitHub Pages site in docs/ after summarizing.")
+    run_p.add_argument("--site-dir", default="docs", help="Output directory for the built GitHub Pages site (default: docs).")
     run_p.add_argument("--repo-url", default=DEFAULT_REPO_URL, help="GitHub repository URL for source links.")
     run_p.add_argument("--site-url", default="https://eitri-edd.github.io/ai-engineer", help="Canonical GitHub Pages URL.")
     run_p.set_defaults(func=_cmd_run)
 
     build_p = subparsers.add_parser("build-site", help="Compile all /<date>/<video>.md summaries into GitHub Pages HTML.")
     build_p.add_argument("--repo-root", default=".", help="Repository root containing /<date>/<video>.md folders.")
-    build_p.add_argument("--output-dir", default="_site", help="Output directory for generated HTML site (default: _site).")
+    build_p.add_argument("--output-dir", default="docs", help="Output directory for generated HTML site (default: docs).")
     build_p.add_argument("--repo-url", default=DEFAULT_REPO_URL, help="GitHub repository URL for links.")
     build_p.add_argument("--site-url", default="https://eitri-edd.github.io/ai-engineer", help="Canonical GitHub Pages URL.")
     build_p.add_argument("--channel", default=DEFAULT_CHANNEL_URL, help="YouTube channel URL.")
