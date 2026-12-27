@@ -5,7 +5,7 @@
   <id>https://eitri-edd.github.io/ai-engineer/feed.xml</id>
   <link href="https://eitri-edd.github.io/ai-engineer/feed.xml" rel="self"/>
   <link href="https://eitri-edd.github.io/ai-engineer/"/>
-  <updated>2026-12-27T16:12:32.484425+00:00</updated>
+  <updated>2026-12-27T17:02:15.578896+00:00</updated>
   <entry>
     <title>When Coding Agents Became an Everyday Tool</title>
     <id>https://eitri-edd.github.io/ai-engineer/2026-12-27/when-coding-agents-became-an-everyday-tool/</id>
@@ -23,5 +23,68 @@
     <published>2026-12-26T15:00:23+00:00</published>
     <updated>2026-12-27T13:13:06.778433+00:00</updated>
     <summary>Lydia Hallie explains how replacing multiple manually managed coding-agent sessions with a single orchestrator session eliminates human context switching. Demonstrated in Claude Code projects (beta), the main orchestrator accepts a high-level goal, decomposes it into separate task sessions, tracks incoming outputs, and automatically starts and verifies those threads—letting the engineer interact with one conversation instead of eight.</summary>
+  </entry>
+  <entry>
+    <title>Build a Personal Agent with Exa Search — Jakub Hojsan, Exa</title>
+    <id>https://eitri-edd.github.io/ai-engineer/2026-12-17/build-a-personal-agent-with-exa-search-jakub-hojsan-exa/</id>
+    <link href="https://eitri-edd.github.io/ai-engineer/2026-12-17/build-a-personal-agent-with-exa-search-jakub-hojsan-exa/" rel="alternate" type="text/html"/>
+    <link href="https://www.youtube.com/watch?v=ENfIOhcxbWg" rel="related" type="text/html"/>
+    <published>2026-12-17T14:00:23+00:00</published>
+    <updated>2026-12-27T16:40:29.712656+00:00</updated>
+    <summary>Jakub Hojsan breaks down the underlying architecture of personal agents (like Instinct, Muse, and Grokbot) into four commodity building blocks—LLM inference, web search, memory, and browser use—paired with a messaging transport. Through a hands-on, prompt-driven workshop repo, he walks through wiring OpenRouter (Qwen), Exa Search highlights, Kernel, Mem0, and Linq (iMessage/RCS via ngrok webhooks), then closes with UX patterns for non-streaming chat apps and proactive alert loops.</summary>
+  </entry>
+  <entry>
+    <title>Hands-on Gitar: An AI Code Verification Agent for Your CI — Taylor Luttrell-Williams, Sonar</title>
+    <id>https://eitri-edd.github.io/ai-engineer/2026-12-16/hands-on-gitar-an-ai-code-verification-agent-for-your-ci-taylor-luttrell/</id>
+    <link href="https://eitri-edd.github.io/ai-engineer/2026-12-16/hands-on-gitar-an-ai-code-verification-agent-for-your-ci-taylor-luttrell/" rel="alternate" type="text/html"/>
+    <link href="https://www.youtube.com/watch?v=d9EXwn1Eshs" rel="related" type="text/html"/>
+    <published>2026-12-16T20:00:29+00:00</published>
+    <updated>2026-12-27T16:43:42.045211+00:00</updated>
+    <summary>In this hands-on workshop, Taylor Luttrell-Williams walks through Gitar, Sonar&#x27;s AI code change verification agent for CI, across three pull requests in a sample Python ticketing API (Boxoffice). Moving from out-of-the-box review to repository-level business rules and autonomous CI failure remediation, the session shows why teams scaling AI coding agents need high-signal verification that enforces business intent, diagnoses CI breakages, and pairs with deterministic static analysis.</summary>
+  </entry>
+  <entry>
+    <title>Build Your First Kiro Crew App — Arundeep Nagaraj &amp; Dan Kiuna, AWS</title>
+    <id>https://eitri-edd.github.io/ai-engineer/2026-12-16/build-your-first-kiro-crew-app-arundeep-nagaraj-dan-kiuna-aws/</id>
+    <link href="https://eitri-edd.github.io/ai-engineer/2026-12-16/build-your-first-kiro-crew-app-arundeep-nagaraj-dan-kiuna-aws/" rel="alternate" type="text/html"/>
+    <link href="https://www.youtube.com/watch?v=5jxA7FRxFso" rel="related" type="text/html"/>
+    <published>2026-12-16T14:00:25+00:00</published>
+    <updated>2026-12-27T16:45:27.100506+00:00</updated>
+    <summary>Arundeep Nagaraj and Dan Kiuna argue that session lists and chat windows break down for high-volume, multi-stage agent workflows, causing polling fatigue and lost context. They demonstrate Kiro Crew—an open-source harness built on Kiro CLI that packages skills, MCP servers, memory, cron jobs, and custom web UIs into shareable apps—by walking through a live Backlog Factory app that triages issues, reproduces bugs via CLI, runs parallel fixer-reviewer loops, and surfaces diffs for human merge approval.</summary>
+  </entry>
+  <entry>
+    <title>Warning: This Pull Request Contains Graphic Content — Stephen Chin &amp; Cassandra Chin</title>
+    <id>https://eitri-edd.github.io/ai-engineer/2026-12-15/warning-this-pull-request-contains-graphic-content-stephen-chin-cassandra-chin/</id>
+    <link href="https://eitri-edd.github.io/ai-engineer/2026-12-15/warning-this-pull-request-contains-graphic-content-stephen-chin-cassandra-chin/" rel="alternate" type="text/html"/>
+    <link href="https://www.youtube.com/watch?v=8DEN90VhnRo" rel="related" type="text/html"/>
+    <published>2026-12-15T14:00:21+00:00</published>
+    <updated>2026-12-27T16:43:10.925802+00:00</updated>
+    <summary>Cassandra Chin and Stephen Chin demonstrate how Tracetoon eliminates hallucinated AI-generated pull requests by pulling raw coding-agent traces out of compressed sessions and grounding claims in verified command history and test receipts. By adding Relate—an open-source, embedded Rust/WASM graph database announced a day early during the talk—to build deterministic evidence briefs in memory, they achieve both higher PR quality (+2.0 points on Claude, +4.4 points on Codex on a 1-100 scale) and steep token cost reductions across 20 benchmarked PRs while shifting reviews to cheaper parallel models.</summary>
+  </entry>
+  <entry>
+    <title>Multiplayer Software Factories — Patrick Debois, Tessl</title>
+    <id>https://eitri-edd.github.io/ai-engineer/2026-12-14/multiplayer-software-factories-patrick-debois-tessl/</id>
+    <link href="https://eitri-edd.github.io/ai-engineer/2026-12-14/multiplayer-software-factories-patrick-debois-tessl/" rel="alternate" type="text/html"/>
+    <link href="https://www.youtube.com/watch?v=jff02Et8VvA" rel="related" type="text/html"/>
+    <published>2026-12-14T20:00:04+00:00</published>
+    <updated>2026-12-27T16:45:01.897914+00:00</updated>
+    <summary>When an entire organization runs coding agents in parallel, the core challenge shifts from solo productivity on a laptop to multiplayer coordination across one main branch and one shared backlog. Patrick Debois catalogs the emerging technical patterns—ownership partitioning, full-state isolation, combined-intent verification, and speculative merge queues—alongside the human, risk-management, and factory-maintenance practices required to run software factories safely at org scale.</summary>
+  </entry>
+  <entry>
+    <title>Do it All with Devin — Charlie Meyer &amp; Giovanni D&#x27;Antonio, Cognition</title>
+    <id>https://eitri-edd.github.io/ai-engineer/2026-12-14/do-it-all-with-devin-charlie-meyer-giovanni-d-antonio-cognition/</id>
+    <link href="https://eitri-edd.github.io/ai-engineer/2026-12-14/do-it-all-with-devin-charlie-meyer-giovanni-d-antonio-cognition/" rel="alternate" type="text/html"/>
+    <link href="https://www.youtube.com/watch?v=G5HSZdJKzCQ" rel="related" type="text/html"/>
+    <published>2026-12-14T14:00:26+00:00</published>
+    <updated>2026-12-27T16:44:57.300082+00:00</updated>
+    <summary>Charlie Meyer demonstrates how Cognition engineers use persistent, public Slack-based Devin agents with shared memory, delegated access, and multi-sub-agent review skills to stop acting as &quot;meat proxies&quot; relaying status between tools and teammates. Giovanni D&#x27;Antonio then explains the research layer underneath: training SWE2 Flash (from Thinking Machines&#x27; 276B sparse Inkling small model) with proprietary mid-training for 3x faster, cheaper interactive workflows, alongside hard lessons on data lineage, defensive red teaming, and why human-graded verifiers remain the core bottleneck in evals.</summary>
+  </entry>
+  <entry>
+    <title>What It Takes to Run a Company on Agent Swarms — Karan Vaidya, Composio</title>
+    <id>https://eitri-edd.github.io/ai-engineer/2026-12-12/what-it-takes-to-run-a-company-on-agent-swarms-karan-vaidya-composio/</id>
+    <link href="https://eitri-edd.github.io/ai-engineer/2026-12-12/what-it-takes-to-run-a-company-on-agent-swarms-karan-vaidya-composio/" rel="alternate" type="text/html"/>
+    <link href="https://www.youtube.com/watch?v=UexsaUJzmjg" rel="related" type="text/html"/>
+    <published>2026-12-12T20:00:22+00:00</published>
+    <updated>2026-12-27T16:46:51.388512+00:00</updated>
+    <summary>Karan Vaidya shares a production case study of running Composio&#x27;s security defense, SRE, GTM, and hiring operations with swarms of AI agents built around triggers, isolated surface-area agents, and human-in-the-loop review. Because company-wide agents operate across 106+ apps without tests or git rollbacks—and must ingest untrusted external data—running them safely requires granular scoped credentials, bidirectional prompt-injection firewalls powered by small language models, and periodic pruning to curb linear token-cost sprawl.</summary>
   </entry>
 </feed>

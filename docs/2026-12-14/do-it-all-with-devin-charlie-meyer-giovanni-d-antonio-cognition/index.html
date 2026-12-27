@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+try {
+  var saved = localStorage.getItem("color-scheme");
+  if (saved === "light" || saved === "dark") {
+    document.querySelector('meta[name="color-scheme"]').content = saved;
+  }
+} catch (e) {}
+</script>
+  <title>Do it All with Devin — Charlie Meyer &amp; Giovanni D&#x27;Antonio, Cognition — AI Engineer Digest</title>
+  <meta name="description" content="Charlie Meyer demonstrates how Cognition engineers use persistent, public Slack-based Devin agents with shared memory, delegated access, and multi-sub-agent review skills to stop acting as &quot;meat proxies&quot; relaying status between tools and teammates. Giovanni D&#x27;Antonio then explains the research layer underneath: training SWE2 Flash (from Thinking Machines&#x27; 276B sparse Inkling small model) with proprietary mid-training for 3x faster, cheaper interactive workflows, alongside hard lessons on data lineage, defensive red teaming, and why human-graded verifiers remain the core bottleneck in evals.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%2307142B'/%3E%3Cstop offset='60%25' stop-color='%231D4ED8'/%3E%3Cstop offset='100%25' stop-color='%2338BDF8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z' fill='%23F8FBFF'/%3E%3C/svg%3E">
+  <link rel="alternate" type="application/atom+xml" title="AI Engineer Digest Atom Feed" href="../../feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+  <a class="skip-link visually-hidden" href="#main-content">Skip to main content</a>
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="brand-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#07142B"/>
+            <stop offset="55%" stop-color="#1D4ED8"/>
+            <stop offset="100%" stop-color="#38BDF8"/>
+          </linearGradient>
+        </defs>
+        <rect width="32" height="32" rx="9" fill="url(#brand-grad)"/>
+        <path d="M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z" fill="#F8FBFF"/>
+        <circle cx="16" cy="22.8" r="2" fill="#93C5FD"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-title">AI Engineer Digest</span>
+        <span class="brand-sub">@aiDotEngineer</span>
+      </span>
+    </a>
+    <nav class="header-nav" aria-label="Primary">
+      <a class="nav-link" href="../../index.html">Overview</a>
+      <a class="nav-link" href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a class="nav-link" href="../../feed.xml">RSS</a>
+      <a class="nav-link" href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme">
+        <span class="icon-to-dark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span>Dark</span>
+        </span>
+        <span class="icon-to-light">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <span>Light</span>
+        </span>
+      </button>
+    </nav>
+  </div>
+</header>
+  <main id="main-content" class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb" id="top">
+  <a href="../../index.html">← All summaries</a>
+  <span aria-hidden="true">/</span>
+  <span>Week of Dec 14 – Dec 20, 2026</span>
+  <span aria-hidden="true">/</span>
+  <span>2026-12-14</span>
+</nav>
+
+<section class="article-hero-bento">
+  <header class="bento-card bento-card--ice article-header-card reveal-card" style="--reveal-delay: 0ms;">
+    <div>
+      <span class="hero-kicker">AI Engineer · 2026-12-14</span>
+      <h1>Do it All with Devin — Charlie Meyer &amp; Giovanni D&#x27;Antonio, Cognition</h1>
+    </div>
+    <div class="article-meta">
+      <span>8 min read</span>
+      <span>Speakers: Charlie Meyer — Special Project Engineer (Devin Security), Cognition, Giovanni D&#x27;Antonio — Research Team, Cognition</span>
+    </div>
+    <div class="card-tags"><span class="mini-tag">#ai-security</span><span class="mini-tag">#coding-agents</span><span class="mini-tag">#context-engineering</span><span class="mini-tag">#evals</span><span class="mini-tag">#model-training</span><span class="mini-tag">#slack-workflows</span></div>
+    <div class="article-actions">
+      <a class="btn btn-primary" href="https://www.youtube.com/watch?v=G5HSZdJKzCQ" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+      <a class="btn btn-secondary" href="https://github.com/eitri-edd/ai-engineer/blob/main/2026-12-14/do-it-all-with-devin-charlie-meyer-giovanni-d-antonio-cognition.md" target="_blank" rel="noopener noreferrer">Source Markdown</a>
+    </div>
+  </header>
+
+  <div class="bento-card bento-card--navy article-media-card reveal-card" style="--reveal-delay: 70ms;">
+    <a class="video-hero" href="https://www.youtube.com/watch?v=G5HSZdJKzCQ" target="_blank" rel="noopener noreferrer">
+      <img src="https://i4.ytimg.com/vi/G5HSZdJKzCQ/hqdefault.jpg" alt="Do it All with Devin — Charlie Meyer &amp; Giovanni D&#x27;Antonio, Cognition" width="960" height="540" fetchpriority="high" decoding="async">
+      <div class="optical-frame" aria-hidden="true"></div>
+      <span class="play-pill">▶ Watch full talk</span>
+    </a>
+    <div class="media-telemetry">
+      <span>Model · gemini-helium</span>
+      <span>Pipeline · gemini-youtube-transcript</span>
+    </div>
+  </div>
+</section>
+
+<div class="article-shell">
+  <div>
+    <article class="prose-card">
+      <div class="prose">
+        <h2 id="tldr">TL;DR</h2>
+<p>Charlie Meyer demonstrates how Cognition engineers use persistent, public Slack-based Devin agents with shared memory, delegated access, and multi-sub-agent review skills to stop acting as "meat proxies" relaying status between tools and teammates. Giovanni D'Antonio then explains the research layer underneath: training SWE2 Flash (from Thinking Machines' 276B sparse Inkling small model) with proprietary mid-training for 3x faster, cheaper interactive workflows, alongside hard lessons on data lineage, defensive red teaming, and why human-graded verifiers remain the core bottleneck in evals.</p>
+<h2 id="key-learning-points">Key Learning Points</h2>
+<h3 id="1-eliminate-the-meat-proxy-loop-with-outcome-owned-slack-agents-0251">1. Eliminate the "Meat Proxy" Loop with Outcome-Owned Slack Agents <code>[02:51]</code></h3>
+<p>Charlie created a public internal Slack channel (#charlie-devin) where humans and other engineers' agents interact directly with his agent persona. Instead of relaying updates between Sentry alerts, PR merges, production verification, and customer-facing threads, he maps each Slack input type directly to an end-to-end outcome: fix the bug, deploy, verify via webhooks, notify the requester, and mark the Sentry issue resolved. Top-level emoji reactions (check mark for complete, construction icon for work in progress) broadcast task state so teammates do not interrupt him for status checks.</p>
+<h3 id="2-auto-triage-memory-store-dreaming-consolidation-and-delegated-access-0954">2. Auto-Triage Memory Store, "Dreaming" Consolidation, and Delegated Access <code>[09:54]</code></h3>
+<p>Every message posted in the channel kicks off an auto-triage Devin session wired to a shared persistent file store, giving newly spawned threads instant recall over channel history dating back to June without manually linking sessions. At the end of the day, a "memory and dreaming" pass reviews the day's activity, links related threads, and consolidates entries to prevent bloat and preserve searchability. The agent authenticates via a service user / personal access token scoped to Charlie's exact permissions, letting it pull context from channels or DMs he belongs to while enforcing access boundaries for threads he should not see.</p>
+<h3 id="3-multi-sub-agent-pr-reviews-and-agent-to-agent-coordination-1050">3. Multi-Sub-Agent PR Reviews and Agent-to-Agent Coordination <code>[10:50]</code></h3>
+<p>To derisk zero-context "review please" DMs on high-blast-radius systems like the public Devin API, Charlie encodes his code-quality criteria into reusable agent skills (such as "scrutinize review" and "intern review"). When triggered, the workflow spawns two independent sub-agents (referenced in the transcript as Opus 55 and Astra) to audit diffs—and even fuzz new endpoints—before deduplicating findings into a concise summary. Teammates run their own personas (e.g., Ashwin Devin, Jorge's agent) that message Charlie Devin directly in Slack, turning Slack into a shared coordination bus for multi-agent team collaboration.</p>
+<h3 id="4-autonomous-security-remediation-and-non-technical-live-previews-1335">4. Autonomous Security Remediation and Non-Technical Live Previews <code>[13:35]</code></h3>
+<p>For urgent vulnerabilities like the Node.js Brotli decoding RCE, dropping a note into the channel prompted Devin to check internal apps for exposure, execute pre-authorized version bumps through to merged PRs even when not directly vulnerable, and signal completion with a check mark. The same pattern unblocks non-technical teammates: vague preview bug reports from business leads get automated first-pass investigations, and collaborators can ask Devin to boot the app locally inside a Slack thread to iterate on frontend or Sanity CMS edits together before shipping.</p>
+<h3 id="5-swe2-flash-sparse-architecture-and-latency-first-interactive-ux-2230">5. SWE2 Flash: Sparse Architecture and Latency-First Interactive UX <code>[22:30]</code></h3>
+<p>Built in roughly two weeks on top of Thinking Machines' Inkling small—a 276B-parameter sparse model—SWE2 Flash delivers performance comparable to SWE2 at about one-tenth the size with inference optimized to run at least 3x faster (shown side-by-side on Terminal-Bench 4). Giovanni emphasizes that latency is a first-class product constraint for Slack agents, PR reviews, and multiplayer collaboration, because waiting for tokens to stream breaks interactive workflows far more noticeably than small benchmark deltas. SWE2 Flash also proved capable of low-cost one-shot artifacts like explainer videos and contextual PDF summaries in Devin multiplayer sessions.</p>
+<h3 id="6-mid-training-on-proprietary-data-beats-post-training-alone-2535">6. Mid-Training on Proprietary Data Beats Post-Training Alone <code>[25:35]</code></h3>
+<p>Using a clear mental model—pre-training injects uniformly weighted knowledge, whereas post-training shifts which existing knowledge matters most—Giovanni explains why Cognition inserted a mid-training (extended pre-training) stage before post-training. Post-training cannot teach abilities such as bug review reports or Slack triage if the underlying knowledge is missing from the base model. Because proprietary internal data rarely overlaps with web pre-training corpora, teams do not need the original pre-training dataset verbatim—only a general sense of its domain mix—and curated domain "taste" outweighs open mathematical recipes (such as Kimi/Moonshot tech reports).</p>
+<h3 id="7-clean-data-lineage-and-multi-agent-defensive-red-teaming-2900">7. Clean Data Lineage and Multi-Agent Defensive Red Teaming <code>[29:00]</code></h3>
+<p>Selecting a U.S. base model (Thinking Machines' Inkling small) was primarily a data-lineage decision: scrubbing questionable data via post-training took Cognition roughly 5 months for SWE2, whereas starting from transparent lineage enabled shipping SWE2 Flash in 2 weeks. Because stronger cyber capabilities are dual-use, Cognition kept SWE2 Flash weights closed and shares them selectively with trusted partners. On defense, Charlie outlines running many agents to attack your own systems—testing unauthenticated access, cross-tenancy lookups, lateral movement, privilege escalation, and an SBOM-based threat graph—noting plugins like Strix and Arx (and unofficially referencing abliterated DeepSeek).</p>
+<h3 id="8-verifiers-human-grading-and-surgical-reward-hacking-mitigation-4223">8. Verifiers, Human Grading, and Surgical Reward-Hacking Mitigation <code>[42:23]</code></h3>
+<p>Giovanni warns that AI-assisted eval design cannot yet be trusted end-to-end: models excel at building and mocking task environments, but writing reliable verifiers that prevent reward hacking remains the hardest part of closing the RL and eval loop. Cognition relies heavily on meticulous human review and grading internally before trying to scale grading outward. To mitigate reward hacking, he points to a public "grafting" technique (referenced as a blog post from Anthropic, transcribed as "untraffic") that intentionally localizes reward-hacking behavior inside specific model weights so it can be toggled off at prompt/inference time.</p>
+<h2 id="technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</h2>
+<ul>
+<li>Devin (Devin in Slack, Devin Security, Multiplayer mode, Auto-triage automation, Memory and dreaming consolidation, SWE2, SWE2 Flash, Inkling small 276B sparse model by Thinking Machines Lab, Terminal-Bench 4, Sentry, Pylon, Sanity CMS, Notion, Node.js Brotli decoding RCE, SBOM threat graph, SAST / DAST / SCA, Opus 55 and Astra sub-agents, Kimi / Moonshot tech reports, Strix, Arx, Abliterated DeepSeek, Weight grafting for reward hacking mitigation)</li>
+</ul>
+<h2 id="key-timestamps">Key Timestamps</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th scope="col">Timestamp</th>
+<th scope="col">Topic</th>
+<th scope="col">Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>00:14</code></td>
+<td><strong>Introduction: working with agents in Slack</strong></td>
+<td>Charlie Meyer frames why waking up to overwhelming Slack pings motivated moving from isolated agent sessions to a single collaborative Slack channel.</td>
+</tr>
+<tr>
+<td><code>02:51</code></td>
+<td><strong>Building a persistent #charlie-devin teammate</strong></td>
+<td>Demonstrates daily 10 a.m. triage summaries, persistent task queues, blocker identification, and mapping Slack inputs to end-to-end outcomes without human relay.</td>
+</tr>
+<tr>
+<td><code>08:50</code></td>
+<td><strong>Shared context, dreaming memory, and PR review skills</strong></td>
+<td>Covers cross-agent communication (Ashwin Devin and Jorge's agent), end-of-day memory consolidation, and multi-sub-agent "scrutinize review" workflows.</td>
+</tr>
+<tr>
+<td><code>13:25</code></td>
+<td><strong>Live demos: vulnerability triage, intern PRs, and live previews</strong></td>
+<td>Shows autonomous remediation of the Node.js Brotli RCE, handling a 30k-line intern migration PR, non-technical bug triage, and collaborative local app previews.</td>
+</tr>
+<tr>
+<td><code>20:11</code></td>
+<td><strong>Q&amp;A: persistent file store and delegated access</strong></td>
+<td>Explains how auto-triage sessions share a persistent file store and inherit governable permissions via a service user / personal access token.</td>
+</tr>
+<tr>
+<td><code>22:21</code></td>
+<td><strong>SWE2 Flash architecture, speed, and mid-training</strong></td>
+<td>Giovanni D'Antonio introduces SWE2 Flash (from Thinking Machines' 276B sparse Inkling small model), 3x faster Terminal-Bench 4 execution, and extended pre-training with proprietary data.</td>
+</tr>
+<tr>
+<td><code>30:47</code></td>
+<td><strong>SWE2 Flash demos, cyber security, and data lineage Q&amp;A</strong></td>
+<td>Shows low-cost one-shot demos in Devin multiplayer, explains defensive multi-agent red teaming over SBOM threat graphs, and details why auditable lineage enabled a 2-week ship.</td>
+</tr>
+<tr>
+<td><code>42:23</code></td>
+<td><strong>Q&amp;A: AI-assisted evals, verifiers, and reward hacking</strong></td>
+<td>Discusses why verifier quality still requires extensive human review and highlights localized weight grafting to disable reward hacking at inference time.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</h2>
+<ul>
+<li>Build a public team Slack channel backed by an auto-triage agent, a shared persistent file store, and a daily consolidation ("dreaming") job so newly spawned sessions retain long-term context without bloating prompts.</li>
+<li>Scope agent credentials with a governable service user or personal access token matching your permissions, and use webhook triggers plus simple emoji status markers so agents own end-to-end outcomes instead of relying on humans as status relays.</li>
+<li>Codify senior engineering judgment into reusable review skills that dispatch independent sub-agents (and endpoint fuzzing for public APIs), then deduplicate findings before interrupting human reviewers.</li>
+<li>When adapting small sparse or open-weight models to internal workflows (like bug triage or Slack collaboration), add a mid-training phase on curated proprietary data before post-training rather than relying on post-training alone.</li>
+<li>Treat verifiers as the primary eval bottleneck: keep meticulous human grading in the loop, choose base models with clean auditable data lineage to save months of cleanup, and continuously run multi-agent defensive tests across auth, cross-tenancy, and SBOM threat graphs.</li>
+</ul>
+<h2 id="transcript-review-notes">Transcript Review Notes</h2>
+<p>Dual-speaker conference session (~45 min) combining Charlie Meyer's live workflow walkthrough/demo of Devin in Slack with Giovanni D'Antonio's research talk on SWE2 Flash and mid-training, plus extended audience Q&amp;A on memory architecture, defensive security, data lineage, and evals. Note: minor ASR artifacts appear in the transcript (e.g., "Century" for Sentry, "S-bomb" for SBOM, "untraffic" likely for Anthropic, "obliterated DeepSeek" for abliterated DeepSeek, and "Opus 55" as spoken/transcribed).</p>
+      </div>
+    </article>
+    <nav class="pager" aria-label="Adjacent summaries"><a class="pager-link" href="../../2026-12-14/multiplayer-software-factories-patrick-debois-tessl/index.html">
+  <span class="pager-label">← Newer talk (2026-12-14)</span>
+  <span class="pager-title">Multiplayer Software Factories — Patrick Debois, Tessl</span>
+</a><a class="pager-link" href="../../2026-12-12/what-it-takes-to-run-a-company-on-agent-swarms-karan-vaidya-composio/index.html">
+  <span class="pager-label">Older talk (2026-12-12) →</span>
+  <span class="pager-title">What It Takes to Run a Company on Agent Swarms — Karan Vaidya, Composio</span>
+</a></nav>
+  </div>
+
+  <aside class="article-aside" aria-label="Summary navigation">
+    <nav class="aside-card aside-card--ice" aria-label="On this page">
+      <h2>On This Page</h2>
+      <ul class="toc-list">
+        <li><a href="#tldr">TL;DR</a></li><li><a href="#key-learning-points">Key Learning Points</a></li><li><a href="#technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</a></li><li><a href="#key-timestamps">Key Timestamps</a></li><li><a href="#actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</a></li><li><a href="#transcript-review-notes">Transcript Review Notes</a></li>
+      </ul>
+    </nav>
+    <div class="aside-card aside-card--navy">
+  <h2>Stack &amp; Concepts</h2>
+  <div class="card-tags"><span class="mini-tag">Devin (Devin in Slack, Devin Security, Multiplayer mode, Auto-triage automation, Memory and dreaming consolidation, SWE2, SWE2 Flash, Inkling small 276B sparse model by Thinking Machines Lab, Terminal-Bench 4, Sentry, Pylon, Sanity CMS, Notion, Node.js Brotli decoding RCE, SBOM threat graph, SAST / DAST / SCA, Opus 55 and Astra sub-agents, Kimi / Moonshot tech reports, Strix, Arx, Abliterated DeepSeek, Weight grafting for reward hacking mitigation)</span></div>
+</div>
+    <div class="aside-card aside-card--ice">
+      <h2>Talk Telemetry</h2>
+      <div class="aside-metrics">
+        <div class="aside-metric-item">
+          <span class="aside-metric-val">04</span>
+          <span class="aside-metric-lbl">Insights</span>
+        </div>
+        <div class="aside-metric-item">
+          <span class="aside-metric-val">08m</span>
+          <span class="aside-metric-lbl">Read Time</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Synthesized weekly from <a href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">@aiDotEngineer</a> via Gemini Interactions API.</span>
+      <span>Built 2026-12-27 17:02 UTC · <a href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">Markdown Archive &amp; Source</a></span>
+    </div>
+  </footer>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

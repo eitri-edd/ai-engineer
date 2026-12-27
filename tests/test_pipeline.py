@@ -359,3 +359,36 @@ def test_api_key_invalid_raises_header_hint() -> None:
     with pytest.raises(RuntimeError, match="x-goog-api-key"):
         _call_with_retries(lambda: (_ for _ in ()).throw(ValueError("API_KEY_INVALID")))
 
+
+def test_bento_week_layout_packs_complete_12_col_rows() -> None:
+    from ai_engineer_summarizer.site_builder import _bento_week_layout
+
+    span_map = {
+        "bento-span-12": 12,
+        "bento-span-7": 7,
+        "bento-span-6": 6,
+        "bento-span-5": 5,
+        "bento-span-4": 4,
+    }
+    for total in range(1, 21):
+        layout = _bento_week_layout(total)
+        assert len(layout) == total
+        # Verify every row sums to exactly 12 columns (zero orphan gaps)
+        row_sum = 0
+        navy_cols = 0
+        total_cols = 0
+        for span_cls, variant in layout:
+            cols = span_map[span_cls]
+            row_sum += cols
+            total_cols += cols
+            if variant == "talk-card--navy":
+                navy_cols += cols
+            assert row_sum <= 12, f"Row overflow for total={total}: {layout}"
+            if row_sum == 12:
+                row_sum = 0
+        assert row_sum == 0, f"Incomplete final row for total={total}: {layout}"
+        if total >= 3:
+            ratio = navy_cols / total_cols
+            assert 0.25 <= ratio <= 0.38, f"Unexpected navy ratio {ratio:.2f} for total={total}"
+
+

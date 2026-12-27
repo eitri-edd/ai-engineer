@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+try {
+  var saved = localStorage.getItem("color-scheme");
+  if (saved === "light" || saved === "dark") {
+    document.querySelector('meta[name="color-scheme"]').content = saved;
+  }
+} catch (e) {}
+</script>
+  <title>What It Takes to Run a Company on Agent Swarms — Karan Vaidya, Composio — AI Engineer Digest</title>
+  <meta name="description" content="Karan Vaidya shares a production case study of running Composio&#x27;s security defense, SRE, GTM, and hiring operations with swarms of AI agents built around triggers, isolated surface-area agents, and human-in-the-loop review. Because company-wide agents operate across 106+ apps without tests or git rollbacks—and must ingest untrusted external data—running them safely requires granular scoped credentials, bidirectional prompt-injection firewalls powered by small language models, and periodic pruning to curb linear token-cost sprawl.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%2307142B'/%3E%3Cstop offset='60%25' stop-color='%231D4ED8'/%3E%3Cstop offset='100%25' stop-color='%2338BDF8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z' fill='%23F8FBFF'/%3E%3C/svg%3E">
+  <link rel="alternate" type="application/atom+xml" title="AI Engineer Digest Atom Feed" href="../../feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+  <a class="skip-link visually-hidden" href="#main-content">Skip to main content</a>
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="brand-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#07142B"/>
+            <stop offset="55%" stop-color="#1D4ED8"/>
+            <stop offset="100%" stop-color="#38BDF8"/>
+          </linearGradient>
+        </defs>
+        <rect width="32" height="32" rx="9" fill="url(#brand-grad)"/>
+        <path d="M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z" fill="#F8FBFF"/>
+        <circle cx="16" cy="22.8" r="2" fill="#93C5FD"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-title">AI Engineer Digest</span>
+        <span class="brand-sub">@aiDotEngineer</span>
+      </span>
+    </a>
+    <nav class="header-nav" aria-label="Primary">
+      <a class="nav-link" href="../../index.html">Overview</a>
+      <a class="nav-link" href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a class="nav-link" href="../../feed.xml">RSS</a>
+      <a class="nav-link" href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme">
+        <span class="icon-to-dark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span>Dark</span>
+        </span>
+        <span class="icon-to-light">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <span>Light</span>
+        </span>
+      </button>
+    </nav>
+  </div>
+</header>
+  <main id="main-content" class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb" id="top">
+  <a href="../../index.html">← All summaries</a>
+  <span aria-hidden="true">/</span>
+  <span>Week of Dec 07 – Dec 13, 2026</span>
+  <span aria-hidden="true">/</span>
+  <span>2026-12-12</span>
+</nav>
+
+<section class="article-hero-bento">
+  <header class="bento-card bento-card--ice article-header-card reveal-card" style="--reveal-delay: 0ms;">
+    <div>
+      <span class="hero-kicker">AI Engineer · 2026-12-12</span>
+      <h1>What It Takes to Run a Company on Agent Swarms — Karan Vaidya, Composio</h1>
+    </div>
+    <div class="article-meta">
+      <span>6 min read</span>
+      <span>Speakers: Karan Vaidya (Co-founder &amp; CTO, Composio)</span>
+    </div>
+    <div class="card-tags"><span class="mini-tag">#access-control</span><span class="mini-tag">#agent-swarms</span><span class="mini-tag">#ai-security</span><span class="mini-tag">#multi-agent-systems</span><span class="mini-tag">#prompt-injection</span><span class="mini-tag">#sre-agents</span></div>
+    <div class="article-actions">
+      <a class="btn btn-primary" href="https://www.youtube.com/watch?v=UexsaUJzmjg" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+      <a class="btn btn-secondary" href="https://github.com/eitri-edd/ai-engineer/blob/main/2026-12-12/what-it-takes-to-run-a-company-on-agent-swarms-karan-vaidya-composio.md" target="_blank" rel="noopener noreferrer">Source Markdown</a>
+    </div>
+  </header>
+
+  <div class="bento-card bento-card--navy article-media-card reveal-card" style="--reveal-delay: 70ms;">
+    <a class="video-hero" href="https://www.youtube.com/watch?v=UexsaUJzmjg" target="_blank" rel="noopener noreferrer">
+      <img src="https://i2.ytimg.com/vi/UexsaUJzmjg/hqdefault.jpg" alt="What It Takes to Run a Company on Agent Swarms — Karan Vaidya, Composio" width="960" height="540" fetchpriority="high" decoding="async">
+      <div class="optical-frame" aria-hidden="true"></div>
+      <span class="play-pill">▶ Watch full talk</span>
+    </a>
+    <div class="media-telemetry">
+      <span>Model · gemini-helium</span>
+      <span>Pipeline · gemini-youtube-transcript</span>
+    </div>
+  </div>
+</section>
+
+<div class="article-shell">
+  <div>
+    <article class="prose-card">
+      <div class="prose">
+        <h2 id="tldr">TL;DR</h2>
+<p>Karan Vaidya shares a production case study of running Composio's security defense, SRE, GTM, and hiring operations with swarms of AI agents built around triggers, isolated surface-area agents, and human-in-the-loop review. Because company-wide agents operate across 106+ apps without tests or git rollbacks—and must ingest untrusted external data—running them safely requires granular scoped credentials, bidirectional prompt-injection firewalls powered by small language models, and periodic pruning to curb linear token-cost sprawl.</p>
+<h2 id="key-learning-points">Key Learning Points</h2>
+<h3 id="1-why-company-wide-agents-are-harder-than-coding-agents-0201">1. Why Company-Wide Agents Are Harder Than Coding Agents <code>[02:01]</code></h3>
+<p>Coding agents like Claude and Codex operate nearly autonomously because software repositories give them four structural guarantees: unified context in one repo, automated tests for verifiability, git history explaining past decisions, and human code review. Operational agents running across a business face the opposite environment: fragmented context spread across 100+ SaaS apps (106 on average), chats, and calls, minimal verifiability, and no commit-revert undo button.</p>
+<h3 id="2-core-swarm-loop-trigger-single-surface-fan-out-review-0336">2. Core Swarm Loop: Trigger, Single-Surface Fan-Out, Review <code>[03:36]</code></h3>
+<p>Across security, SRE, GTM, and hiring, Composio reuses one architectural loop: start on a cron schedule or event trigger (such as a deploy), fan out across surface areas with strictly one agent per surface area (e.g., Datadog logs, CloudTrail) to prevent attention conflict, evaluate anomalies or failure patterns, and tag the responsible human owner for final judgment.</p>
+<h3 id="3-two-tier-security-swarm-defending-against-sub-day-exploits-0544">3. Two-Tier Security Swarm Defending Against Sub-Day Exploits <code>[05:44]</code></h3>
+<p>Citing Mandiant and Google threat stats, Vaidya notes exploit timelines have shifted from 63 days post-patch to minus 7 days (before patches exist), with 80–90% of attacks driven by agents in 4–6 hours. To match that speed, Composio runs a parent swarm every 3 hours scanning CVE feeds, vendor and GitHub advisories, breach writeups, and researcher posts, feeding a child swarm running every 30 minutes across Cloudflare audit logs, Datadog, and workspace logs—paging owners immediately on high-risk matches and batching lower-severity items into a morning review queue.</p>
+<h3 id="4-deploy-triggered-sre-swarm-for-early-rollback-detection-0832">4. Deploy-Triggered SRE Swarm for Early Rollback Detection <code>[08:32]</code></h3>
+<p>Because roughly 70% of production incidents originate from changes like deploys, environment variable edits, or config updates, Composio triggers its SRE swarm directly on those events. It monitors both input and output metrics (API errors, exceptions, databases, resources, and user logs) and, if anomaly patterns indicate a looming incident, posts a rollback recommendation and action items directly to the deploy owner in Slack roughly 14 minutes post-deploy.</p>
+<h3 id="5-scoped-credentials-and-bidirectional-agent-firewall-1039">5. Scoped Credentials and Bidirectional Agent Firewall <code>[10:39]</code></h3>
+<p>Because probabilistic agents ingest untrusted external text (CVE feeds, advisories, GitHub issues), prompt injection—such as hidden instructions urging an agent to install a malicious MCP server—can turn a defender into an incident vector. Applying a WAF-style defense for non-deterministic systems, Composio combines strict least-privilege credentials (never granting production write access unnecessarily) with Composio Firewall, which uses patterns from 1.5 billion monthly tool executions to train small language models that screen both untrusted inputs and outgoing tool actions.</p>
+<h3 id="6-pairing-surface-based-agents-with-cross-system-pattern-agents-1550">6. Pairing Surface-Based Agents With Cross-System Pattern Agents <code>[15:50]</code></h3>
+<p>A single-surface agent design risks missing multi-service correlated attacks where each service looks benign individually. In Q&amp;A, Vaidya explains Composio layers pattern-based agents on top of surface-based agents: once a known vector is identified (e.g., unusual OAuth activity or failed logins correlating with anomalous usage data), a dedicated LLM agent sweeps across multiple surfaces for that pattern, while deterministic checks are pushed down into code.</p>
+<h3 id="7-feedback-driven-memory-and-skills-for-non-verifiable-workflows-1726">7. Feedback-Driven Memory and Skills for Non-Verifiable Workflows <code>[17:26]</code></h3>
+<p>For fuzzy business operations like GTM and marketing that lack automated test suites, Composio keeps workflows anchored to a shared thread where human reviewers reply with corrections before actions ship. Those corrections are persisted into memory and curated into reusable skills (encoding brand voice and explicit do-nots) that are periodically merged into the master profile to improve future runs.</p>
+<h3 id="8-controlling-linear-swarm-sprawl-and-token-costs-1848">8. Controlling Linear Swarm Sprawl and Token Costs <code>[18:48]</code></h3>
+<p>While token spend remains a small fraction of human payroll (Vaidya contrasts ~0.1% AI OpEx at Fortune 500s with ~10% at tech-forward companies like Stripe), self-expanding swarms create cost risk. When Composio paired a research agent with its core workflow starting at 10 agents, automated idea generation spawned 3–4 new agents per day—scaling linearly—forcing periodic audits to deduplicate overlapping agents and prune redundant work.</p>
+<h2 id="technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</h2>
+<ul>
+<li>Composio</li>
+<li>Composio Firewall</li>
+<li>Claude</li>
+<li>Codex</li>
+<li>Model Context Protocol (MCP)</li>
+<li>Datadog</li>
+<li>AWS CloudTrail</li>
+<li>Cloudflare Audit Logs</li>
+<li>Cloudflare WAF</li>
+<li>Slack</li>
+<li>GitHub Advisories</li>
+<li>CVE feeds</li>
+<li>Small Language Models (SLMs)</li>
+<li>Mandiant / Google threat statistics</li>
+<li>Prompt injection and context poisoning</li>
+<li>Agent-to-agent messaging protocols</li>
+</ul>
+<h2 id="key-timestamps">Key Timestamps</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th scope="col">Timestamp</th>
+<th scope="col">Topic</th>
+<th scope="col">Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>00:13</code></td>
+<td><strong>Introduction and Security Motivation</strong></td>
+<td>Vaidya frames Composio's internal agent swarm case study around the surge in CVEs and recent incidents at Fireworks and Railway.</td>
+</tr>
+<tr>
+<td><code>02:01</code></td>
+<td><strong>Moving Beyond Coding Agents</strong></td>
+<td>Contrasts repo-level coding agents (unified context, tests, git revert, code review) with company operations spread across 100+ apps without undo or verifiability.</td>
+</tr>
+<tr>
+<td><code>03:36</code></td>
+<td><strong>Triggers, Focused Agents, and Human Review</strong></td>
+<td>Walks through the core swarm loop: cron or event trigger, one-agent-per-surface-area fan-out, anomaly judgment, and routing findings to the right human.</td>
+</tr>
+<tr>
+<td><code>05:44</code></td>
+<td><strong>Agent-Driven Attacks vs. Defense</strong></td>
+<td>Shares Mandiant/Google stats showing patch-to-exploit dropping from 63 days to -7 days, with 80–90% of attacks automated by agents in 4–6 hours.</td>
+</tr>
+<tr>
+<td><code>06:39</code></td>
+<td><strong>Security Monitoring Swarm Architecture</strong></td>
+<td>Details the 3-hour parent threat-intel swarm and 30-minute child log-monitoring swarm, splitting urgent Slack pages from a morning review queue.</td>
+</tr>
+<tr>
+<td><code>08:32</code></td>
+<td><strong>SRE and Deployment Monitoring Swarm</strong></td>
+<td>Explains deploy-triggered monitoring of input/output metrics to flag rollbacks in Slack roughly 14 minutes after production changes.</td>
+</tr>
+<tr>
+<td><code>12:05</code></td>
+<td><strong>Prompt Injection and Composio Firewall</strong></td>
+<td>Shows a malicious MCP-install prompt injection example and explains bidirectional SLM-based filtering trained on 1.5B monthly tool executions.</td>
+</tr>
+<tr>
+<td><code>15:21</code></td>
+<td><strong>Q&amp;A: Coordination, Feedback Skills, and Costs</strong></td>
+<td>Covers pattern-based cross-surface agents, turning human review threads into reusable skills, and pruning swarms that grow by 3–4 agents per day.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</h2>
+<ul>
+<li>Assign one agent per data surface area (logs, audit trails, ticketing) to keep context focused, then add separate cross-surface pattern agents specifically for correlated multi-system failure or attack vectors.</li>
+<li>Split alerting into two tiers: immediately page human owners for high-confidence risks (e.g., active exploit patterns or 14-minute post-deploy regressions) and buffer ambiguous items into a morning digest queue.</li>
+<li>Convert deterministic detection rules into code and reserve LLM-based swarm agents for non-deterministic triage, correlation, and judgment.</li>
+<li>Enforce least-privilege scoped credentials across SaaS integrations and wrap agents that read untrusted external text in a bidirectional firewall inspecting both incoming context and outgoing tool calls.</li>
+<li>Schedule periodic swarm audits to detect and merge duplicate agents whenever autonomous research loops are allowed to propose or spawn new workflows.</li>
+</ul>
+<h2 id="transcript-review-notes">Transcript Review Notes</h2>
+<p>Conference talk (~15 minutes) followed by a ~7-minute audience Q&amp;A presented at AI Engineer, serving as a practical engineering case study of Composio's internal multi-agent operations. Note: ASR transcript contains minor phonetic errors (e.g., 'current' for Karan, 'CVS' for CVEs, 'cloud codecs' for Claude/Codex, 'Mandy' for Mandiant, 'RMCP' for external/malicious MCP, and 'SOM/swaps' for swarm), normalized carefully against context and talk metadata.</p>
+      </div>
+    </article>
+    <nav class="pager" aria-label="Adjacent summaries"><a class="pager-link" href="../../2026-12-14/do-it-all-with-devin-charlie-meyer-giovanni-d-antonio-cognition/index.html">
+  <span class="pager-label">← Newer talk (2026-12-14)</span>
+  <span class="pager-title">Do it All with Devin — Charlie Meyer &amp; Giovanni D&#x27;Antonio, Cognition</span>
+</a></nav>
+  </div>
+
+  <aside class="article-aside" aria-label="Summary navigation">
+    <nav class="aside-card aside-card--ice" aria-label="On this page">
+      <h2>On This Page</h2>
+      <ul class="toc-list">
+        <li><a href="#tldr">TL;DR</a></li><li><a href="#key-learning-points">Key Learning Points</a></li><li><a href="#technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</a></li><li><a href="#key-timestamps">Key Timestamps</a></li><li><a href="#actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</a></li><li><a href="#transcript-review-notes">Transcript Review Notes</a></li>
+      </ul>
+    </nav>
+    <div class="aside-card aside-card--navy">
+  <h2>Stack &amp; Concepts</h2>
+  <div class="card-tags"><span class="mini-tag">Composio</span><span class="mini-tag">Composio Firewall</span><span class="mini-tag">Claude</span><span class="mini-tag">Codex</span><span class="mini-tag">Model Context Protocol (MCP)</span><span class="mini-tag">Datadog</span><span class="mini-tag">AWS CloudTrail</span><span class="mini-tag">Cloudflare Audit Logs</span><span class="mini-tag">Cloudflare WAF</span><span class="mini-tag">Slack</span><span class="mini-tag">GitHub Advisories</span><span class="mini-tag">CVE feeds</span></div>
+</div>
+    <div class="aside-card aside-card--ice">
+      <h2>Talk Telemetry</h2>
+      <div class="aside-metrics">
+        <div class="aside-metric-item">
+          <span class="aside-metric-val">04</span>
+          <span class="aside-metric-lbl">Insights</span>
+        </div>
+        <div class="aside-metric-item">
+          <span class="aside-metric-val">06m</span>
+          <span class="aside-metric-lbl">Read Time</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Synthesized weekly from <a href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">@aiDotEngineer</a> via Gemini Interactions API.</span>
+      <span>Built 2026-12-27 17:02 UTC · <a href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">Markdown Archive &amp; Source</a></span>
+    </div>
+  </footer>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

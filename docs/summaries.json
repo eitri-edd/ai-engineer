@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-27T16:12:32.484425+00:00",
-  "count": 2,
+  "generated_at": "2026-12-27T17:02:15.578896+00:00",
+  "count": 9,
   "summaries": [
     {
       "title": "When Coding Agents Became an Everyday Tool",
@@ -76,6 +76,300 @@
       "reading_time_minutes": 3,
       "markdown_path": "2026-12-26/eight-claude-code-sessions-one-conversation.md",
       "page_path": "2026-12-26/eight-claude-code-sessions-one-conversation/index.html",
+      "model": "gemini-helium"
+    },
+    {
+      "title": "Build a Personal Agent with Exa Search \u2014 Jakub Hojsan, Exa",
+      "video_id": "ENfIOhcxbWg",
+      "url": "https://www.youtube.com/watch?v=ENfIOhcxbWg",
+      "published_at": "2026-12-17T14:00:23+00:00",
+      "published_date": "2026-12-17",
+      "week": "2026-W51",
+      "speakers": [
+        "Jakub Hojsan \u2014 First Forward-Deployed Engineer, Exa"
+      ],
+      "tags": [
+        "browser-use",
+        "context-engineering",
+        "mcp",
+        "memory",
+        "personal-agents",
+        "web-search"
+      ],
+      "tldr": "Jakub Hojsan breaks down the underlying architecture of personal agents (like Instinct, Muse, and Grokbot) into four commodity building blocks\u2014LLM inference, web search, memory, and browser use\u2014paired with a messaging transport. Through a hands-on, prompt-driven workshop repo, he walks through wiring OpenRouter (Qwen), Exa Search highlights, Kernel, Mem0, and Linq (iMessage/RCS via ngrok webhooks), then closes with UX patterns for non-streaming chat apps and proactive alert loops.",
+      "learning_points_preview": [
+        "The 80/20 Architecture of Personal Agents",
+        "Personal Agents Shift Web Search Query Distributions",
+        "Selecting Between Search, Contents, Agent, and Monitors",
+        "Query-Conditioned Extractive Highlights Preserve Context"
+      ],
+      "concepts_and_tools": [
+        "Exa Search API",
+        "Exa Contents API",
+        "Exa Agent API",
+        "Exa Monitors",
+        "Exa Highlights (v5/v6)",
+        "Exa Connect",
+        "Exa MCP",
+        "OpenRouter",
+        "Qwen (inference and embeddings)",
+        "Mem0",
+        "Kernel (kernel.sh)",
+        "Linq (iMessage and RCS API v3)"
+      ],
+      "thumbnail_url": "https://i2.ytimg.com/vi/ENfIOhcxbWg/hqdefault.jpg",
+      "reading_time_minutes": 7,
+      "markdown_path": "2026-12-17/build-a-personal-agent-with-exa-search-jakub-hojsan-exa.md",
+      "page_path": "2026-12-17/build-a-personal-agent-with-exa-search-jakub-hojsan-exa/index.html",
+      "model": "gemini-helium"
+    },
+    {
+      "title": "Hands-on Gitar: An AI Code Verification Agent for Your CI \u2014 Taylor Luttrell-Williams, Sonar",
+      "video_id": "d9EXwn1Eshs",
+      "url": "https://www.youtube.com/watch?v=d9EXwn1Eshs",
+      "published_at": "2026-12-16T20:00:29+00:00",
+      "published_date": "2026-12-16",
+      "week": "2026-W51",
+      "speakers": [
+        "Taylor Luttrell-Williams (Developer Content, Sonar)"
+      ],
+      "tags": [
+        "ci-cd",
+        "code-review",
+        "code-verification",
+        "coding-agents",
+        "devsecops"
+      ],
+      "tldr": "In this hands-on workshop, Taylor Luttrell-Williams walks through Gitar, Sonar's AI code change verification agent for CI, across three pull requests in a sample Python ticketing API (Boxoffice). Moving from out-of-the-box review to repository-level business rules and autonomous CI failure remediation, the session shows why teams scaling AI coding agents need high-signal verification that enforces business intent, diagnoses CI breakages, and pairs with deterministic static analysis.",
+      "learning_points_preview": [
+        "Why Agent-Generated Code Needs High-Signal CI Verification",
+        "Probabilistic AI Verification Complements Deterministic SAST",
+        "Out-of-the-Box Review Catches Intent-Level Business Exploits",
+        "Encoding Unwritten Conventions as Review Context and Rules"
+      ],
+      "concepts_and_tools": [
+        "Gitar (Sonar)",
+        "SonarQube",
+        "GitHub Apps",
+        "GitHub Actions",
+        "GitHub Branch Rulesets & Auto-merge",
+        "pytest",
+        "Boxoffice (sample Python ticketing API)",
+        "Static Application Security Testing (SAST)",
+        "Jira",
+        "Linear",
+        "Slack",
+        "OpenAI Daybreak"
+      ],
+      "thumbnail_url": "https://i1.ytimg.com/vi/d9EXwn1Eshs/hqdefault.jpg",
+      "reading_time_minutes": 6,
+      "markdown_path": "2026-12-16/hands-on-gitar-an-ai-code-verification-agent-for-your-ci-taylor-luttrell.md",
+      "page_path": "2026-12-16/hands-on-gitar-an-ai-code-verification-agent-for-your-ci-taylor-luttrell/index.html",
+      "model": "gemini-helium"
+    },
+    {
+      "title": "Build Your First Kiro Crew App \u2014 Arundeep Nagaraj & Dan Kiuna, AWS",
+      "video_id": "5jxA7FRxFso",
+      "url": "https://www.youtube.com/watch?v=5jxA7FRxFso",
+      "published_at": "2026-12-16T14:00:25+00:00",
+      "published_date": "2026-12-16",
+      "week": "2026-W51",
+      "speakers": [
+        "Arundeep Nagaraj (Customer Success Lead for Kiro, AWS)",
+        "Dan Kiuna (Customer Success, AWS)"
+      ],
+      "tags": [
+        "agent-ui",
+        "coding-agents",
+        "human-in-the-loop",
+        "mcp",
+        "multi-agent",
+        "software-factory"
+      ],
+      "tldr": "Arundeep Nagaraj and Dan Kiuna argue that session lists and chat windows break down for high-volume, multi-stage agent workflows, causing polling fatigue and lost context. They demonstrate Kiro Crew\u2014an open-source harness built on Kiro CLI that packages skills, MCP servers, memory, cron jobs, and custom web UIs into shareable apps\u2014by walking through a live Backlog Factory app that triages issues, reproduces bugs via CLI, runs parallel fixer-reviewer loops, and surfaces diffs for human merge approval.",
+      "learning_points_preview": [
+        "Replacing Chat Loops With Purpose-Built Agent Interfaces",
+        "Kiro Crew App Architecture Beyond Standard Plugins",
+        "Label-Driven Software Factory for High-Volume Triage",
+        "Decoupling Bug Triage With a Dedicated Reproducer Agent"
+      ],
+      "concepts_and_tools": [
+        "Kiro Crew",
+        "Kiro CLI",
+        "Kiro",
+        "Model Context Protocol (MCP)",
+        "Agent Plugins (skills and MCP servers)",
+        "Cron jobs / timers",
+        "Persistent memory",
+        "Kiro Crew harness API and CLI",
+        "Sub-agent orchestration (reproducer, fixer, reviewer)",
+        "React / JavaScript / HTML frontend and Python / JS backend",
+        "App manifest and GitHub sharing",
+        "Kanban board UI pattern"
+      ],
+      "thumbnail_url": "https://i2.ytimg.com/vi/5jxA7FRxFso/hqdefault.jpg",
+      "reading_time_minutes": 7,
+      "markdown_path": "2026-12-16/build-your-first-kiro-crew-app-arundeep-nagaraj-dan-kiuna-aws.md",
+      "page_path": "2026-12-16/build-your-first-kiro-crew-app-arundeep-nagaraj-dan-kiuna-aws/index.html",
+      "model": "gemini-helium"
+    },
+    {
+      "title": "Warning: This Pull Request Contains Graphic Content \u2014 Stephen Chin & Cassandra Chin",
+      "video_id": "8DEN90VhnRo",
+      "url": "https://www.youtube.com/watch?v=8DEN90VhnRo",
+      "published_at": "2026-12-15T14:00:21+00:00",
+      "published_date": "2026-12-15",
+      "week": "2026-W51",
+      "speakers": [
+        "Stephen Chin (Neo4j, announcing RelateDB/Relate)"
+      ],
+      "tags": [
+        "coding-agents",
+        "context-engineering",
+        "cost-optimization",
+        "evals",
+        "graph-rag",
+        "pull-requests"
+      ],
+      "tldr": "Cassandra Chin and Stephen Chin demonstrate how Tracetoon eliminates hallucinated AI-generated pull requests by pulling raw coding-agent traces out of compressed sessions and grounding claims in verified command history and test receipts. By adding Relate\u2014an open-source, embedded Rust/WASM graph database announced a day early during the talk\u2014to build deterministic evidence briefs in memory, they achieve both higher PR quality (+2.0 points on Claude, +4.4 points on Codex on a 1-100 scale) and steep token cost reductions across 20 benchmarked PRs while shifting reviews to cheaper parallel models.",
+      "learning_points_preview": [
+        "Compressed Agent Context Drives PR Hallucinations",
+        "Command Attribution and Concurrent Test Ordering Break Claims",
+        "Multi-Step Fresh-Context Review Remains Mandatory",
+        "Embedded Rust Graph DB Replaces Expensive Log Mining"
+      ],
+      "concepts_and_tools": [
+        "Tracetoon (tracetoon.ai)",
+        "Relate (relatedb.ai)",
+        "Neo4j",
+        "Rust",
+        "WebAssembly (WASM)",
+        "Claude / Claude Code (Opus, Sonnet, Haiku)",
+        "Codex",
+        "Louvain algorithm (community grouping)",
+        "Neighborhood graph retrieval",
+        "bun test and bunx tsc",
+        "cwd vs cd shell attribution",
+        "PR #8 (Tracetoon benchmark case study)"
+      ],
+      "thumbnail_url": "https://i1.ytimg.com/vi/8DEN90VhnRo/hqdefault.jpg",
+      "reading_time_minutes": 6,
+      "markdown_path": "2026-12-15/warning-this-pull-request-contains-graphic-content-stephen-chin-cassandra-chin.md",
+      "page_path": "2026-12-15/warning-this-pull-request-contains-graphic-content-stephen-chin-cassandra-chin/index.html",
+      "model": "gemini-helium"
+    },
+    {
+      "title": "Multiplayer Software Factories \u2014 Patrick Debois, Tessl",
+      "video_id": "jff02Et8VvA",
+      "url": "https://www.youtube.com/watch?v=jff02Et8VvA",
+      "published_at": "2026-12-14T20:00:04+00:00",
+      "published_date": "2026-12-14",
+      "week": "2026-W51",
+      "speakers": [
+        "Patrick Debois (Tessl)"
+      ],
+      "tags": [
+        "ci-cd",
+        "code-review",
+        "coding-agents",
+        "concurrency",
+        "multiplayer-agents",
+        "software-factories"
+      ],
+      "tldr": "When an entire organization runs coding agents in parallel, the core challenge shifts from solo productivity on a laptop to multiplayer coordination across one main branch and one shared backlog. Patrick Debois catalogs the emerging technical patterns\u2014ownership partitioning, full-state isolation, combined-intent verification, and speculative merge queues\u2014alongside the human, risk-management, and factory-maintenance practices required to run software factories safely at org scale.",
+      "learning_points_preview": [
+        "Single-player, shared, and multiplayer factory failure modes",
+        "Granular ownership partitioning at planning time",
+        "Isolating more than code by freezing the world",
+        "Runtime scope renegotiation and post-work conflict strategies"
+      ],
+      "concepts_and_tools": [
+        "Single-player, shared, and multiplayer factories (John Cutler framework)"
+      ],
+      "thumbnail_url": "https://i3.ytimg.com/vi/jff02Et8VvA/hqdefault.jpg",
+      "reading_time_minutes": 6,
+      "markdown_path": "2026-12-14/multiplayer-software-factories-patrick-debois-tessl.md",
+      "page_path": "2026-12-14/multiplayer-software-factories-patrick-debois-tessl/index.html",
+      "model": "gemini-helium"
+    },
+    {
+      "title": "Do it All with Devin \u2014 Charlie Meyer & Giovanni D'Antonio, Cognition",
+      "video_id": "G5HSZdJKzCQ",
+      "url": "https://www.youtube.com/watch?v=G5HSZdJKzCQ",
+      "published_at": "2026-12-14T14:00:26+00:00",
+      "published_date": "2026-12-14",
+      "week": "2026-W51",
+      "speakers": [
+        "Charlie Meyer \u2014 Special Project Engineer (Devin Security), Cognition",
+        "Giovanni D'Antonio \u2014 Research Team, Cognition"
+      ],
+      "tags": [
+        "ai-security",
+        "coding-agents",
+        "context-engineering",
+        "evals",
+        "model-training",
+        "slack-workflows"
+      ],
+      "tldr": "Charlie Meyer demonstrates how Cognition engineers use persistent, public Slack-based Devin agents with shared memory, delegated access, and multi-sub-agent review skills to stop acting as \"meat proxies\" relaying status between tools and teammates. Giovanni D'Antonio then explains the research layer underneath: training SWE2 Flash (from Thinking Machines' 276B sparse Inkling small model) with proprietary mid-training for 3x faster, cheaper interactive workflows, alongside hard lessons on data lineage, defensive red teaming, and why human-graded verifiers remain the core bottleneck in evals.",
+      "learning_points_preview": [
+        "Eliminate the \"Meat Proxy\" Loop with Outcome-Owned Slack Agents",
+        "Auto-Triage Memory Store, \"Dreaming\" Consolidation, and Delegated Access",
+        "Multi-Sub-Agent PR Reviews and Agent-to-Agent Coordination",
+        "Autonomous Security Remediation and Non-Technical Live Previews"
+      ],
+      "concepts_and_tools": [
+        "Devin (Devin in Slack, Devin Security, Multiplayer mode, Auto-triage automation, Memory and dreaming consolidation, SWE2, SWE2 Flash, Inkling small 276B sparse model by Thinking Machines Lab, Terminal-Bench 4, Sentry, Pylon, Sanity CMS, Notion, Node.js Brotli decoding RCE, SBOM threat graph, SAST / DAST / SCA, Opus 55 and Astra sub-agents, Kimi / Moonshot tech reports, Strix, Arx, Abliterated DeepSeek, Weight grafting for reward hacking mitigation)"
+      ],
+      "thumbnail_url": "https://i4.ytimg.com/vi/G5HSZdJKzCQ/hqdefault.jpg",
+      "reading_time_minutes": 8,
+      "markdown_path": "2026-12-14/do-it-all-with-devin-charlie-meyer-giovanni-d-antonio-cognition.md",
+      "page_path": "2026-12-14/do-it-all-with-devin-charlie-meyer-giovanni-d-antonio-cognition/index.html",
+      "model": "gemini-helium"
+    },
+    {
+      "title": "What It Takes to Run a Company on Agent Swarms \u2014 Karan Vaidya, Composio",
+      "video_id": "UexsaUJzmjg",
+      "url": "https://www.youtube.com/watch?v=UexsaUJzmjg",
+      "published_at": "2026-12-12T20:00:22+00:00",
+      "published_date": "2026-12-12",
+      "week": "2026-W50",
+      "speakers": [
+        "Karan Vaidya (Co-founder & CTO, Composio)"
+      ],
+      "tags": [
+        "access-control",
+        "agent-swarms",
+        "ai-security",
+        "multi-agent-systems",
+        "prompt-injection",
+        "sre-agents"
+      ],
+      "tldr": "Karan Vaidya shares a production case study of running Composio's security defense, SRE, GTM, and hiring operations with swarms of AI agents built around triggers, isolated surface-area agents, and human-in-the-loop review. Because company-wide agents operate across 106+ apps without tests or git rollbacks\u2014and must ingest untrusted external data\u2014running them safely requires granular scoped credentials, bidirectional prompt-injection firewalls powered by small language models, and periodic pruning to curb linear token-cost sprawl.",
+      "learning_points_preview": [
+        "Why Company-Wide Agents Are Harder Than Coding Agents",
+        "Core Swarm Loop: Trigger, Single-Surface Fan-Out, Review",
+        "Two-Tier Security Swarm Defending Against Sub-Day Exploits",
+        "Deploy-Triggered SRE Swarm for Early Rollback Detection"
+      ],
+      "concepts_and_tools": [
+        "Composio",
+        "Composio Firewall",
+        "Claude",
+        "Codex",
+        "Model Context Protocol (MCP)",
+        "Datadog",
+        "AWS CloudTrail",
+        "Cloudflare Audit Logs",
+        "Cloudflare WAF",
+        "Slack",
+        "GitHub Advisories",
+        "CVE feeds"
+      ],
+      "thumbnail_url": "https://i2.ytimg.com/vi/UexsaUJzmjg/hqdefault.jpg",
+      "reading_time_minutes": 6,
+      "markdown_path": "2026-12-12/what-it-takes-to-run-a-company-on-agent-swarms-karan-vaidya-composio.md",
+      "page_path": "2026-12-12/what-it-takes-to-run-a-company-on-agent-swarms-karan-vaidya-composio/index.html",
       "model": "gemini-helium"
     }
   ]

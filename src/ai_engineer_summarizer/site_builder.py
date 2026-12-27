@@ -2135,20 +2135,81 @@ def _render_markdown_with_toc(body_md: str) -> tuple[str, list[tuple[str, str]]]
     return rendered_html, toc_items
 
 
+def _bento_week_layout(total: int) -> list[tuple[str, str]]:
+    """Return per-card (grid_span_class, surface_variant) packed into exact 12-column rows.
+
+    Follows design.md Sections 1.3 and 4.3:
+    - Row 1 opens with the signature 7/5 Midnight Navy + Light Ice-Blue split (or 12-col solo card).
+    - Subsequent rows alternate 4/4/4, 6/6, and 5/7 so every row sums to 12 columns with zero orphans,
+      maintaining ~65-70% Light Ice-Blue and ~30-35% Deep Midnight Navy across multi-talk weeks.
+    """
+    if total <= 0:
+        return []
+    if total == 1:
+        return [("bento-span-12", "talk-card--navy")]
+    if total == 2:
+        return [("bento-span-7", "talk-card--navy"), ("bento-span-5", "talk-card--ice")]
+    if total == 3:
+        return [
+            ("bento-span-7", "talk-card--navy"),
+            ("bento-span-5", "talk-card--ice"),
+            ("bento-span-12", "talk-card--ice"),
+        ]
+
+    # Row 1: signature 7 (navy) + 5 (ice)
+    layout: list[tuple[str, str]] = [
+        ("bento-span-7", "talk-card--navy"),
+        ("bento-span-5", "talk-card--ice"),
+    ]
+    rem = total - 2
+    if rem % 3 == 0:
+        n3, n2 = rem // 3, 0
+    elif rem % 3 == 1:
+        n3, n2 = (rem - 4) // 3, 2
+    else:
+        n3, n2 = (rem - 2) // 3, 1
+
+    # Interleave 3-card (4/4/4) and 2-card (6/6 or 5/7) rows for asymmetrical rhythm
+    row_sizes: list[int] = []
+    r3, r2 = n3, n2
+    while r3 > 0 or r2 > 0:
+        if r3 > 0:
+            row_sizes.append(3)
+            r3 -= 1
+        if r2 > 0:
+            row_sizes.append(2)
+            r2 -= 1
+
+    total_cols = 12 * (1 + len(row_sizes))
+    target_navy_cols = round(total_cols * 0.33)
+    navy_cols = 7
+
+    for row_idx, size in enumerate(row_sizes):
+        if size == 3:
+            if navy_cols + 4 <= target_navy_cols + 2:
+                navy_pos = (row_idx + 1) % 3
+                for pos in range(3):
+                    variant = "talk-card--navy" if pos == navy_pos else "talk-card--ice"
+                    layout.append(("bento-span-4", variant))
+                navy_cols += 4
+            else:
+                layout.extend([("bento-span-4", "talk-card--ice")] * 3)
+        else:
+            if navy_cols + 7 <= target_navy_cols + 1:
+                layout.extend([("bento-span-5", "talk-card--ice"), ("bento-span-7", "talk-card--navy")])
+                navy_cols += 7
+            elif navy_cols + 6 <= target_navy_cols + 2:
+                layout.extend([("bento-span-6", "talk-card--ice"), ("bento-span-6", "talk-card--navy")])
+                navy_cols += 6
+            else:
+                layout.extend([("bento-span-6", "talk-card--ice"), ("bento-span-6", "talk-card--ice")])
+
+    return layout
+
+
 def _bento_card_layout(idx: int, total: int) -> tuple[str, str]:
     """Return (grid_span_class, surface_variant) for an asymmetrical bento cadence."""
-    if total == 1:
-        return "bento-span-12", "talk-card--navy"
-    if total == 2:
-        return ("bento-span-7", "talk-card--navy") if idx == 0 else ("bento-span-5", "talk-card--ice")
-    cycle = idx % 4
-    if cycle == 0:
-        return "bento-span-7", "talk-card--navy"
-    if cycle == 1:
-        return "bento-span-5", "talk-card--ice"
-    if cycle == 2:
-        return "bento-span-5", "talk-card--ice"
-    return "bento-span-7", "talk-card--navy"
+    return _bento_week_layout(total)[idx]
 
 
 def _render_sparkbar_svg(docs: list[SummaryDocument]) -> str:

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+try {
+  var saved = localStorage.getItem("color-scheme");
+  if (saved === "light" || saved === "dark") {
+    document.querySelector('meta[name="color-scheme"]').content = saved;
+  }
+} catch (e) {}
+</script>
+  <title>Build Your First Kiro Crew App — Arundeep Nagaraj &amp; Dan Kiuna, AWS — AI Engineer Digest</title>
+  <meta name="description" content="Arundeep Nagaraj and Dan Kiuna argue that session lists and chat windows break down for high-volume, multi-stage agent workflows, causing polling fatigue and lost context. They demonstrate Kiro Crew—an open-source harness built on Kiro CLI that packages skills, MCP servers, memory, cron jobs, and custom web UIs into shareable apps—by walking through a live Backlog Factory app that triages issues, reproduces bugs via CLI, runs parallel fixer-reviewer loops, and surfaces diffs for human merge approval.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%2307142B'/%3E%3Cstop offset='60%25' stop-color='%231D4ED8'/%3E%3Cstop offset='100%25' stop-color='%2338BDF8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z' fill='%23F8FBFF'/%3E%3C/svg%3E">
+  <link rel="alternate" type="application/atom+xml" title="AI Engineer Digest Atom Feed" href="../../feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+  <a class="skip-link visually-hidden" href="#main-content">Skip to main content</a>
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="brand-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#07142B"/>
+            <stop offset="55%" stop-color="#1D4ED8"/>
+            <stop offset="100%" stop-color="#38BDF8"/>
+          </linearGradient>
+        </defs>
+        <rect width="32" height="32" rx="9" fill="url(#brand-grad)"/>
+        <path d="M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z" fill="#F8FBFF"/>
+        <circle cx="16" cy="22.8" r="2" fill="#93C5FD"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-title">AI Engineer Digest</span>
+        <span class="brand-sub">@aiDotEngineer</span>
+      </span>
+    </a>
+    <nav class="header-nav" aria-label="Primary">
+      <a class="nav-link" href="../../index.html">Overview</a>
+      <a class="nav-link" href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a class="nav-link" href="../../feed.xml">RSS</a>
+      <a class="nav-link" href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme">
+        <span class="icon-to-dark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span>Dark</span>
+        </span>
+        <span class="icon-to-light">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <span>Light</span>
+        </span>
+      </button>
+    </nav>
+  </div>
+</header>
+  <main id="main-content" class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb" id="top">
+  <a href="../../index.html">← All summaries</a>
+  <span aria-hidden="true">/</span>
+  <span>Week of Dec 14 – Dec 20, 2026</span>
+  <span aria-hidden="true">/</span>
+  <span>2026-12-16</span>
+</nav>
+
+<section class="article-hero-bento">
+  <header class="bento-card bento-card--ice article-header-card reveal-card" style="--reveal-delay: 0ms;">
+    <div>
+      <span class="hero-kicker">AI Engineer · 2026-12-16</span>
+      <h1>Build Your First Kiro Crew App — Arundeep Nagaraj &amp; Dan Kiuna, AWS</h1>
+    </div>
+    <div class="article-meta">
+      <span>7 min read</span>
+      <span>Speakers: Arundeep Nagaraj (Customer Success Lead for Kiro, AWS), Dan Kiuna (Customer Success, AWS)</span>
+    </div>
+    <div class="card-tags"><span class="mini-tag">#agent-ui</span><span class="mini-tag">#coding-agents</span><span class="mini-tag">#human-in-the-loop</span><span class="mini-tag">#mcp</span><span class="mini-tag">#multi-agent</span><span class="mini-tag">#software-factory</span></div>
+    <div class="article-actions">
+      <a class="btn btn-primary" href="https://www.youtube.com/watch?v=5jxA7FRxFso" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+      <a class="btn btn-secondary" href="https://github.com/eitri-edd/ai-engineer/blob/main/2026-12-16/build-your-first-kiro-crew-app-arundeep-nagaraj-dan-kiuna-aws.md" target="_blank" rel="noopener noreferrer">Source Markdown</a>
+    </div>
+  </header>
+
+  <div class="bento-card bento-card--navy article-media-card reveal-card" style="--reveal-delay: 70ms;">
+    <a class="video-hero" href="https://www.youtube.com/watch?v=5jxA7FRxFso" target="_blank" rel="noopener noreferrer">
+      <img src="https://i2.ytimg.com/vi/5jxA7FRxFso/hqdefault.jpg" alt="Build Your First Kiro Crew App — Arundeep Nagaraj &amp; Dan Kiuna, AWS" width="960" height="540" fetchpriority="high" decoding="async">
+      <div class="optical-frame" aria-hidden="true"></div>
+      <span class="play-pill">▶ Watch full talk</span>
+    </a>
+    <div class="media-telemetry">
+      <span>Model · gemini-helium</span>
+      <span>Pipeline · gemini-youtube-transcript</span>
+    </div>
+  </div>
+</section>
+
+<div class="article-shell">
+  <div>
+    <article class="prose-card">
+      <div class="prose">
+        <h2 id="tldr">TL;DR</h2>
+<p>Arundeep Nagaraj and Dan Kiuna argue that session lists and chat windows break down for high-volume, multi-stage agent workflows, causing polling fatigue and lost context. They demonstrate Kiro Crew—an open-source harness built on Kiro CLI that packages skills, MCP servers, memory, cron jobs, and custom web UIs into shareable apps—by walking through a live Backlog Factory app that triages issues, reproduces bugs via CLI, runs parallel fixer-reviewer loops, and surfaces diffs for human merge approval.</p>
+<h2 id="key-learning-points">Key Learning Points</h2>
+<h3 id="1-replacing-chat-loops-with-purpose-built-agent-interfaces-0250">1. Replacing Chat Loops With Purpose-Built Agent Interfaces <code>[02:50]</code></h3>
+<p>Most agent GUIs default to a list of chat sessions, which forces engineers to repeatedly poll agents for status and buries older items as conversation context grows. Different task topologies map to distinct interfaces: laundry lists need list views, tickets need queues, multi-stage lifecycles need Kanban boards, and sequential steps need pipelines. Building a dedicated Backlog Factory board keeps issue state structured inside the harness without forcing users to bounce between chat threads and GitHub.</p>
+<h3 id="2-kiro-crew-app-architecture-beyond-standard-plugins-0457">2. Kiro Crew App Architecture Beyond Standard Plugins <code>[04:57]</code></h3>
+<p>Whereas standard agent plugins bundle skills and MCP servers, a Kiro Crew app adds scheduled cron jobs/timers, persistent memory, integration with the harness API/CLI, and a custom UI bundle (HTML/JavaScript/React frontend with a Python or JavaScript backend). The speakers compare Kiro Crew to an operating system, each Crew app to a desktop application, and the Discover view to an app store. Apps are packaged with a manifest file and can be shared by pushing to GitHub and installing via local path after trusting and enabling them.</p>
+<h3 id="3-label-driven-software-factory-for-high-volume-triage-0607">3. Label-Driven Software Factory for High-Volume Triage <code>[06:07]</code></h3>
+<p>Kiro Crew's own repository receives roughly 195 issues per day, making manual triage unsustainable for a human team. Their internal software factory routes incoming issues through label-based states starting at needs-triage: bugs automatically move through reproduction, fix generation, and PR review, while feature requests go through prioritization checks evaluating whether they solve the right problem. Any item requiring human judgment pauses in a human-review state, while remaining issues proceed autonomously.</p>
+<h3 id="4-decoupling-bug-triage-with-a-dedicated-reproducer-agent-2057">4. Decoupling Bug Triage With a Dedicated Reproducer Agent <code>[20:57]</code></h3>
+<p>In Lab 2 of the workshop, the Backlog Factory evolves beyond a single triage agent by adding a reproducer sub-agent targeting a sample CLI tool called jot. Rather than relying on vague issue descriptions, the reproducer executes real CLI commands and attaches the actual failing command and output directly to each bug card on the board. In the walkthrough end state, about 12 bugs surfaced with concrete reproduction output, giving maintainers verifiable evidence before authorizing a fix.</p>
+<h3 id="5-running-fixer-reviewer-sub-agents-in-a-feedback-loop-2356">5. Running Fixer-Reviewer Sub-Agents in a Feedback Loop <code>[23:56]</code></h3>
+<p>Once a maintainer approves an item from the Needs You pile (where they can agree, reject, or park/omit issues such as the 21 queued items shown in the demo), Lab 3 orchestrates fixer and reviewer sub-agents working in a loop until reaching a green state. The app surfaces proposed code diffs inside a Ready to Merge column so the reviewer can inspect and approve changes entirely inside Kiro Crew. By default the agent never auto-merges, keeping final code promotion behind a human decision gate.</p>
+<h3 id="6-managing-memory-contention-across-parallel-sub-agents-2738">6. Managing Memory Contention Across Parallel Sub-Agents <code>[27:38]</code></h3>
+<p>The orchestrator agent spawns reproducer and fixer sub-agents in parallel so issues do not block behind serial processing. During the live demo, tight local memory caused the queued fixer sub-agent to stall waiting for resources to free up. Kiro Crew surfaces subprocess state transparently in the session view and lets engineers cancel queued subprocesses and fall back to running work sequentially in the main thread when local hardware is constrained.</p>
+<h3 id="7-self-modifying-apps-through-harness-cli-integration-2211">7. Self-Modifying Apps Through Harness CLI Integration <code>[22:11]</code></h3>
+<p>Kiro Crew coding sessions have direct access to the Kiro Crew harness CLI, enabling conversational app development where the agent updates source files, uninstalls the previous app version, and reinstalls the updated configuration after asking for user confirmation. Even the workshop's own slide deck was rendered as an HTML file generated by Kiro Crew, and the final Backlog Factory UI was built entirely through prompted iterations.</p>
+<h3 id="8-interactive-workshop-apps-as-executable-documentation-1650">8. Interactive Workshop Apps as Executable Documentation <code>[16:50]</code></h3>
+<p>Instead of distributing a static Markdown lab guide, the presenters built two Kiro Crew apps: a Backlog Factory Workshop app containing setup checklists and pre-prompted open-guide-chat triggers, and the target Backlog Factory app being constructed step by step. This pattern turns onboarding and developer workshops into self-contained, reproducible workflows that inject structured prompts directly into the agent harness.</p>
+<h2 id="technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</h2>
+<ul>
+<li>Kiro Crew</li>
+<li>Kiro CLI</li>
+<li>Kiro</li>
+<li>Model Context Protocol (MCP)</li>
+<li>Agent Plugins (skills and MCP servers)</li>
+<li>Cron jobs / timers</li>
+<li>Persistent memory</li>
+<li>Kiro Crew harness API and CLI</li>
+<li>Sub-agent orchestration (reproducer, fixer, reviewer)</li>
+<li>React / JavaScript / HTML frontend and Python / JS backend</li>
+<li>App manifest and GitHub sharing</li>
+<li>Kanban board UI pattern</li>
+<li>jot (sample CLI tool)</li>
+<li>kirodotdev-labs/sample-kiro-crew-app-workshop</li>
+</ul>
+<h2 id="key-timestamps">Key Timestamps</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th scope="col">Timestamp</th>
+<th scope="col">Topic</th>
+<th scope="col">Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>00:13</code></td>
+<td><strong>Introduction and Kiro Crew overview</strong></td>
+<td>Arundeep introduces Kiro Crew (~5K GitHub stars, open-sourced internally from Amazon on top of Kiro CLI), noting it bundles chat, agents, memory, skills, timers, and approvals into one desktop app.</td>
+</tr>
+<tr>
+<td><code>02:50</code></td>
+<td><strong>Why chat falls short for agent work</strong></td>
+<td>Breaks down why session-list-plus-chat UIs cause polling overhead and context loss, mapping work patterns to lists, queues, Kanban boards, and pipelines.</td>
+</tr>
+<tr>
+<td><code>04:57</code></td>
+<td><strong>Anatomy of a Kiro Crew app</strong></td>
+<td>Contrasts agent plugins (skills + MCP servers) with full Kiro Crew apps that add cron jobs, memory, harness API calls, and custom UI bundles.</td>
+</tr>
+<tr>
+<td><code>06:07</code></td>
+<td><strong>Internal software factory for 195 daily issues</strong></td>
+<td>Explains how the Kiro Crew repository triages ~195 daily issues into bugs and feature requests using label-driven stages and autonomous execution with human checkpoints.</td>
+</tr>
+<tr>
+<td><code>13:40</code></td>
+<td><strong>Installing the workshop app from local path</strong></td>
+<td>Dan demos cloning sample-kiro-crew-app-workshop, registering the /workshop folder via the Discover store database icon, trusting the app, and enabling it in the left navbar.</td>
+</tr>
+<tr>
+<td><code>20:57</code></td>
+<td><strong>Lab 2: Adding a bug reproducer agent</strong></td>
+<td>Demonstrates launching a pre-prompted guide chat that calls the Kiro Crew CLI to reinstall the app with a reproducer sub-agent attaching real failing jot CLI commands and outputs.</td>
+</tr>
+<tr>
+<td><code>24:00</code></td>
+<td><strong>Lab 3: Reviewer loops and parallel sub-agent execution</strong></td>
+<td>Adds fixer and reviewer sub-agents running in a loop to populate Ready to Merge diffs, while showing a queued fixer sub-agent paused under local memory pressure.</td>
+</tr>
+<tr>
+<td><code>29:13</code></td>
+<td><strong>Customizing, sharing, and recapping the factory</strong></td>
+<td>Covers remixing lanes (e.g., good-first-issue rules), exporting apps via a GitHub manifest, and summarizes the end-to-end pipeline from 100 mocked issues to reviewed diffs.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</h2>
+<ul>
+<li>Stop forcing multi-stage agent workflows into linear chat threads; match the UI to the workflow shape (list, queue, Kanban board, or pipeline) to preserve state and avoid context drift.</li>
+<li>Pair triage agents with a dedicated reproducer sub-agent that executes real commands and attaches captured failing output before asking humans to approve bug fixes.</li>
+<li>Keep high-risk actions like PR merges behind an explicit human-in-the-loop gate by default, surfacing diffs in a review lane while letting reproducer, fixer, and reviewer loops run autonomously up to that checkpoint.</li>
+<li>Design parallel sub-agent harnesses with resource observability and a fallback option to run tasks in the main thread when local memory or CPU contention stalls queued workers.</li>
+<li>Package reusable internal agent workflows as versioned apps (skills, MCP servers, memory, timers, manifest, and custom UI) rather than ad hoc prompt docs so teams can install, remix, and share them via Git.</li>
+</ul>
+<h2 id="transcript-review-notes">Transcript Review Notes</h2>
+<p>Hands-on 37-minute workshop recorded at AI Engineer Code Summit (November 10, 2026) combining a brief overview presentation with live step-by-step installation and lab walkthroughs. Venue Wi-Fi caused live download delays during the lab portion, and the speakers note that the workshop credits and hackathon offers mentioned in the recording have since ended. ASR transcription occasionally rendered 'Kiro Crew' as 'Kira Crew'/'Keto Crew'/'Curo Crew'/'Koku' and 'Arundeep' as 'Arun'/'Sundep'; corrected to official names from talk metadata.</p>
+      </div>
+    </article>
+    <nav class="pager" aria-label="Adjacent summaries"><a class="pager-link" href="../../2026-12-16/hands-on-gitar-an-ai-code-verification-agent-for-your-ci-taylor-luttrell/index.html">
+  <span class="pager-label">← Newer talk (2026-12-16)</span>
+  <span class="pager-title">Hands-on Gitar: An AI Code Verification Agent for Your CI — Taylor Luttrell-Williams, Sonar</span>
+</a><a class="pager-link" href="../../2026-12-15/warning-this-pull-request-contains-graphic-content-stephen-chin-cassandra-chin/index.html">
+  <span class="pager-label">Older talk (2026-12-15) →</span>
+  <span class="pager-title">Warning: This Pull Request Contains Graphic Content — Stephen Chin &amp; Cassandra Chin</span>
+</a></nav>
+  </div>
+
+  <aside class="article-aside" aria-label="Summary navigation">
+    <nav class="aside-card aside-card--ice" aria-label="On this page">
+      <h2>On This Page</h2>
+      <ul class="toc-list">
+        <li><a href="#tldr">TL;DR</a></li><li><a href="#key-learning-points">Key Learning Points</a></li><li><a href="#technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</a></li><li><a href="#key-timestamps">Key Timestamps</a></li><li><a href="#actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</a></li><li><a href="#transcript-review-notes">Transcript Review Notes</a></li>
+      </ul>
+    </nav>
+    <div class="aside-card aside-card--navy">
+  <h2>Stack &amp; Concepts</h2>
+  <div class="card-tags"><span class="mini-tag">Kiro Crew</span><span class="mini-tag">Kiro CLI</span><span class="mini-tag">Kiro</span><span class="mini-tag">Model Context Protocol (MCP)</span><span class="mini-tag">Agent Plugins (skills and MCP servers)</span><span class="mini-tag">Cron jobs / timers</span><span class="mini-tag">Persistent memory</span><span class="mini-tag">Kiro Crew harness API and CLI</span><span class="mini-tag">Sub-agent orchestration (reproducer, fixer, reviewer)</span><span class="mini-tag">React / JavaScript / HTML frontend and Python / JS backend</span><span class="mini-tag">App manifest and GitHub sharing</span><span class="mini-tag">Kanban board UI pattern</span></div>
+</div>
+    <div class="aside-card aside-card--ice">
+      <h2>Talk Telemetry</h2>
+      <div class="aside-metrics">
+        <div class="aside-metric-item">
+          <span class="aside-metric-val">04</span>
+          <span class="aside-metric-lbl">Insights</span>
+        </div>
+        <div class="aside-metric-item">
+          <span class="aside-metric-val">07m</span>
+          <span class="aside-metric-lbl">Read Time</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Synthesized weekly from <a href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">@aiDotEngineer</a> via Gemini Interactions API.</span>
+      <span>Built 2026-12-27 17:02 UTC · <a href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">Markdown Archive &amp; Source</a></span>
+    </div>
+  </footer>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

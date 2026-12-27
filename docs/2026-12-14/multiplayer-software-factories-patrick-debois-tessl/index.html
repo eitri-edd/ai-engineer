@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+try {
+  var saved = localStorage.getItem("color-scheme");
+  if (saved === "light" || saved === "dark") {
+    document.querySelector('meta[name="color-scheme"]').content = saved;
+  }
+} catch (e) {}
+</script>
+  <title>Multiplayer Software Factories — Patrick Debois, Tessl — AI Engineer Digest</title>
+  <meta name="description" content="When an entire organization runs coding agents in parallel, the core challenge shifts from solo productivity on a laptop to multiplayer coordination across one main branch and one shared backlog. Patrick Debois catalogs the emerging technical patterns—ownership partitioning, full-state isolation, combined-intent verification, and speculative merge queues—alongside the human, risk-management, and factory-maintenance practices required to run software factories safely at org scale.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%2307142B'/%3E%3Cstop offset='60%25' stop-color='%231D4ED8'/%3E%3Cstop offset='100%25' stop-color='%2338BDF8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z' fill='%23F8FBFF'/%3E%3C/svg%3E">
+  <link rel="alternate" type="application/atom+xml" title="AI Engineer Digest Atom Feed" href="../../feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+  <a class="skip-link visually-hidden" href="#main-content">Skip to main content</a>
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="brand-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#07142B"/>
+            <stop offset="55%" stop-color="#1D4ED8"/>
+            <stop offset="100%" stop-color="#38BDF8"/>
+          </linearGradient>
+        </defs>
+        <rect width="32" height="32" rx="9" fill="url(#brand-grad)"/>
+        <path d="M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z" fill="#F8FBFF"/>
+        <circle cx="16" cy="22.8" r="2" fill="#93C5FD"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-title">AI Engineer Digest</span>
+        <span class="brand-sub">@aiDotEngineer</span>
+      </span>
+    </a>
+    <nav class="header-nav" aria-label="Primary">
+      <a class="nav-link" href="../../index.html">Overview</a>
+      <a class="nav-link" href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a class="nav-link" href="../../feed.xml">RSS</a>
+      <a class="nav-link" href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme">
+        <span class="icon-to-dark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span>Dark</span>
+        </span>
+        <span class="icon-to-light">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <span>Light</span>
+        </span>
+      </button>
+    </nav>
+  </div>
+</header>
+  <main id="main-content" class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb" id="top">
+  <a href="../../index.html">← All summaries</a>
+  <span aria-hidden="true">/</span>
+  <span>Week of Dec 14 – Dec 20, 2026</span>
+  <span aria-hidden="true">/</span>
+  <span>2026-12-14</span>
+</nav>
+
+<section class="article-hero-bento">
+  <header class="bento-card bento-card--ice article-header-card reveal-card" style="--reveal-delay: 0ms;">
+    <div>
+      <span class="hero-kicker">AI Engineer · 2026-12-14</span>
+      <h1>Multiplayer Software Factories — Patrick Debois, Tessl</h1>
+    </div>
+    <div class="article-meta">
+      <span>6 min read</span>
+      <span>Speakers: Patrick Debois (Tessl)</span>
+    </div>
+    <div class="card-tags"><span class="mini-tag">#ci-cd</span><span class="mini-tag">#code-review</span><span class="mini-tag">#coding-agents</span><span class="mini-tag">#concurrency</span><span class="mini-tag">#multiplayer-agents</span><span class="mini-tag">#software-factories</span></div>
+    <div class="article-actions">
+      <a class="btn btn-primary" href="https://www.youtube.com/watch?v=jff02Et8VvA" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+      <a class="btn btn-secondary" href="https://github.com/eitri-edd/ai-engineer/blob/main/2026-12-14/multiplayer-software-factories-patrick-debois-tessl.md" target="_blank" rel="noopener noreferrer">Source Markdown</a>
+    </div>
+  </header>
+
+  <div class="bento-card bento-card--navy article-media-card reveal-card" style="--reveal-delay: 70ms;">
+    <a class="video-hero" href="https://www.youtube.com/watch?v=jff02Et8VvA" target="_blank" rel="noopener noreferrer">
+      <img src="https://i3.ytimg.com/vi/jff02Et8VvA/hqdefault.jpg" alt="Multiplayer Software Factories — Patrick Debois, Tessl" width="960" height="540" fetchpriority="high" decoding="async">
+      <div class="optical-frame" aria-hidden="true"></div>
+      <span class="play-pill">▶ Watch full talk</span>
+    </a>
+    <div class="media-telemetry">
+      <span>Model · gemini-helium</span>
+      <span>Pipeline · gemini-youtube-transcript</span>
+    </div>
+  </div>
+</section>
+
+<div class="article-shell">
+  <div>
+    <article class="prose-card">
+      <div class="prose">
+        <h2 id="tldr">TL;DR</h2>
+<p>When an entire organization runs coding agents in parallel, the core challenge shifts from solo productivity on a laptop to multiplayer coordination across one main branch and one shared backlog. Patrick Debois catalogs the emerging technical patterns—ownership partitioning, full-state isolation, combined-intent verification, and speculative merge queues—alongside the human, risk-management, and factory-maintenance practices required to run software factories safely at org scale.</p>
+<h2 id="key-learning-points">Key Learning Points</h2>
+<h3 id="1-single-player-shared-and-multiplayer-factory-failure-modes-0122">1. Single-player, shared, and multiplayer factory failure modes <code>[01:22]</code></h3>
+<p>Borrowing John Cutler's taxonomy, Debois distinguishes solo laptop factories, shared factories (reusing team skills, context, and MCPs), and multiplayer factories where engineering, sales, and product all submit work to a single pipeline. Turning on a multiplayer factory multiplies PR volume and triggers four immediate pains: cross-agent merge conflicts, 'agent turf wars' when stakeholders request contradictory features, CI pipeline saturation with spiraling rebase and testing costs, and a new class of 'agent incidents' plus factory maintenance tickets with unclear ownership.</p>
+<h3 id="2-granular-ownership-partitioning-at-planning-time-0529">2. Granular ownership partitioning at planning time <code>[05:29]</code></h3>
+<p>To prevent concurrent agents from colliding on main, teams borrow agile work-splitting practices and push them down to lower abstractions. Ownership can be carved by domain directory (for example, billing versus authentication), individual file, function, or even keystroke level. Before starting work, an agent pulls from the queue, claims the task, and records its declared file/scope ownership directly in the ticket.</p>
+<h3 id="3-isolating-more-than-code-by-freezing-the-world-0731">3. Isolating more than code by freezing the world <code>[07:31]</code></h3>
+<p>Running parallel agents in separate git worktrees is insufficient when shared test data, APIs, and context keep mutating mid-run. Teams need to snapshot and fork the agent's entire environment—test data, context views, memory, disk, APIs, and system versions—so tests remain deterministic while concurrent changes happen elsewhere in the organization.</p>
+<h3 id="4-runtime-scope-renegotiation-and-post-work-conflict-strategies-0837">4. Runtime scope renegotiation and post-work conflict strategies <code>[08:37]</code></h3>
+<p>Borrowing from concurrent programming, runtime agent collisions can be handled by waiting on locks, retrying blindly, or dynamically renegotiating scope—where agents update their ticket as they discover codebase constraints and overlapping work. After coding finishes, remaining git conflicts can be resolved via simple rebase/redo, logical function-level merging, or actively steering incoming PRs away from changes already landing.</p>
+<h3 id="5-validating-combined-intent-beyond-passing-pr-tests-1014">5. Validating combined intent beyond passing PR tests <code>[10:14]</code></h3>
+<p>Green CI on individual PRs fails to catch semantic conflicts across parallel agents. Debois gives a concrete example: Agent A changes a billing total() function from dollars to cents with passing tests, while Agent B concurrently builds an invoice page against frozen context assuming dollars. Both PRs pass individually, yet together they display cents as dollars—pushing teams to verify whether the combined intent of merged PRs remains valid.</p>
+<h3 id="6-speculative-merge-queues-cut-costly-rebase-cycles-1141">6. Speculative merge queues cut costly rebase cycles <code>[11:41]</code></h3>
+<p>As every landing PR forces queued PRs to rebase and re-run full test suites, sequential CI becomes slow and expensive. Speculative merge queues pre-test combinations of queued PRs in parallel so the system knows which sets can land cleanly together and only triggers costly rebases for true conflicts. Debois frames this as part of a new concurrency-first infrastructure layer re-imagining git, PRs, and planning boards for agents.</p>
+<h3 id="7-multiplayer-chat-intake-ide-handoffs-and-decision-ledgers-1320">7. Multiplayer chat intake, IDE handoffs, and decision ledgers <code>[13:20]</code></h3>
+<p>Routing non-engineering stakeholders (such as product owners who would otherwise vibe-code unmergeable prototypes) through the same engineering-grade factory unifies preview iteration with engineering standards. For slow async chat loops or stuck agents, teams are experimenting with opening preconfigured pair-programming IDEs for fast human clarification and having agents propose concrete options (A, B, C, or other) instead of open-ended questions. Org-wide traceability also outgrows local markdown/skill files, motivating a searchable decision ledger analogous to git log for ticket decisions.</p>
+<h3 id="8-risk-tiered-delivery-over-blind-dark-factories-1905">8. Risk-tiered delivery over blind dark factories <code>[19:05]</code></h3>
+<p>Because human review is the primary bottleneck, Debois warns that fully automated 'dark factories' pushing straight to production can be catastrophic depending on blast radius. Teams should combine three levers: lowering failure likelihood with better context and harnesses, explicitly classifying risk via file paths and code ownership (docs versus authentication), and limiting impact via canary releases, fast rollbacks, and recoverable data architecture—while generating role-specific factory digests for engineering, sales, and support.</p>
+<h2 id="technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</h2>
+<ul>
+<li>Single-player, shared, and multiplayer factories (John Cutler framework)</li>
+</ul>
+<h2 id="key-timestamps">Key Timestamps</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th scope="col">Timestamp</th>
+<th scope="col">Topic</th>
+<th scope="col">Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>01:22</code></td>
+<td><strong>Single-player vs. multiplayer factories</strong></td>
+<td>Defines the three factory tiers using John Cutler's model and frames the talk around dual concurrency: agents on main and humans on one board.</td>
+</tr>
+<tr>
+<td><code>02:37</code></td>
+<td><strong>Conflicts, CI bottlenecks, and agent incidents</strong></td>
+<td>Breaks down merge conflicts, agent turf wars, underestimated CI/testing costs, agent incidents, and recurring factory maintenance tickets.</td>
+</tr>
+<tr>
+<td><code>05:29</code></td>
+<td><strong>Splitting ownership and isolating agent environments</strong></td>
+<td>Covers directory/file/function ownership claims on tickets and freezing test data, context, APIs, and disk alongside git worktrees.</td>
+</tr>
+<tr>
+<td><code>08:37</code></td>
+<td><strong>Scope renegotiation and combined-intent verification</strong></td>
+<td>Contrasts locking, retries, and ticket renegotiation, then uses the billing dollars-to-cents invoice bug to show why passing unit tests miss semantic conflicts.</td>
+</tr>
+<tr>
+<td><code>11:41</code></td>
+<td><strong>Speculative merge queues and emerging infra</strong></td>
+<td>Explains testing PR combinations ahead of time to avoid expensive rebasing and describes git, PRs, and planning boards evolving for concurrency.</td>
+</tr>
+<tr>
+<td><code>13:20</code></td>
+<td><strong>Human collaboration, IDE handoffs, and ledgers</strong></td>
+<td>Connects Slack-based planning, unified vibe-coding pipelines, preconfigured IDE handoffs for stuck agents, option-based prompts, and searchable decision ledgers.</td>
+</tr>
+<tr>
+<td><code>19:05</code></td>
+<td><strong>Risk-based delivery and the factory engineer</strong></td>
+<td>Critiques unguarded dark factories using risk tiering, code owners, canaries, role-specific digests, and the emerging factory engineer role.</td>
+</tr>
+<tr>
+<td><code>27:12</code></td>
+<td><strong>Q&amp;A: budgets, maintenance loops, and incumbents</strong></td>
+<td>Details Tessl's current challenges—feature-level cost budgets for runaway agents and nightly/weekly holistic maintenance—plus how GitHub, CircleCI, and Subversion lessons apply.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</h2>
+<ul>
+<li>Add pre-merge combined-intent checks to CI, not just per-PR test runs, to catch semantic mismatches (such as unit or contract changes) created by parallel agents working from frozen context.</li>
+<li>Gate agent-authored changes by blast radius using path-based risk tiers and code ownership (e.g., auto-merge low-risk docs, require canary rollouts or human review for authentication and billing) instead of pursuing blanket 'dark factory' auto-deploys.</li>
+<li>Set per-feature cost and effort budgets to rein in runaway agents, and schedule periodic (nightly or weekly) holistic maintenance loops to detect stale context, drifting coding standards, and outdated skills that commit-level checks miss.</li>
+<li>Require agents in multiplayer channels to declare file/scope ownership on tickets, ask structured multiple-choice questions (A/B/C/other), and escalate into preconfigured IDE handoffs when ambiguity slows down async chat loops.</li>
+<li>Publish automated, role-tailored factory digests (technical summaries for engineering, feature updates for sales, doc changes for support) and assign explicit ownership for maintaining the factory itself as a platform-engineering function.</li>
+</ul>
+<h2 id="transcript-review-notes">Transcript Review Notes</h2>
+<p>Conference talk with audience Q&amp;A (approx. 32 minutes), conceptual/architectural overview rather than live demos; speaker cites ongoing community research collected at concurrent.cd.</p>
+      </div>
+    </article>
+    <nav class="pager" aria-label="Adjacent summaries"><a class="pager-link" href="../../2026-12-15/warning-this-pull-request-contains-graphic-content-stephen-chin-cassandra-chin/index.html">
+  <span class="pager-label">← Newer talk (2026-12-15)</span>
+  <span class="pager-title">Warning: This Pull Request Contains Graphic Content — Stephen Chin &amp; Cassandra Chin</span>
+</a><a class="pager-link" href="../../2026-12-14/do-it-all-with-devin-charlie-meyer-giovanni-d-antonio-cognition/index.html">
+  <span class="pager-label">Older talk (2026-12-14) →</span>
+  <span class="pager-title">Do it All with Devin — Charlie Meyer &amp; Giovanni D&#x27;Antonio, Cognition</span>
+</a></nav>
+  </div>
+
+  <aside class="article-aside" aria-label="Summary navigation">
+    <nav class="aside-card aside-card--ice" aria-label="On this page">
+      <h2>On This Page</h2>
+      <ul class="toc-list">
+        <li><a href="#tldr">TL;DR</a></li><li><a href="#key-learning-points">Key Learning Points</a></li><li><a href="#technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</a></li><li><a href="#key-timestamps">Key Timestamps</a></li><li><a href="#actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</a></li><li><a href="#transcript-review-notes">Transcript Review Notes</a></li>
+      </ul>
+    </nav>
+    <div class="aside-card aside-card--navy">
+  <h2>Stack &amp; Concepts</h2>
+  <div class="card-tags"><span class="mini-tag">Single-player, shared, and multiplayer factories (John Cutler framework)</span></div>
+</div>
+    <div class="aside-card aside-card--ice">
+      <h2>Talk Telemetry</h2>
+      <div class="aside-metrics">
+        <div class="aside-metric-item">
+          <span class="aside-metric-val">04</span>
+          <span class="aside-metric-lbl">Insights</span>
+        </div>
+        <div class="aside-metric-item">
+          <span class="aside-metric-val">06m</span>
+          <span class="aside-metric-lbl">Read Time</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Synthesized weekly from <a href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">@aiDotEngineer</a> via Gemini Interactions API.</span>
+      <span>Built 2026-12-27 17:02 UTC · <a href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">Markdown Archive &amp; Source</a></span>
+    </div>
+  </footer>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

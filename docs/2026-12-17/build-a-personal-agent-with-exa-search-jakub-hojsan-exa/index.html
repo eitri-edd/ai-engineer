@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+try {
+  var saved = localStorage.getItem("color-scheme");
+  if (saved === "light" || saved === "dark") {
+    document.querySelector('meta[name="color-scheme"]').content = saved;
+  }
+} catch (e) {}
+</script>
+  <title>Build a Personal Agent with Exa Search — Jakub Hojsan, Exa — AI Engineer Digest</title>
+  <meta name="description" content="Jakub Hojsan breaks down the underlying architecture of personal agents (like Instinct, Muse, and Grokbot) into four commodity building blocks—LLM inference, web search, memory, and browser use—paired with a messaging transport. Through a hands-on, prompt-driven workshop repo, he walks through wiring OpenRouter (Qwen), Exa Search highlights, Kernel, Mem0, and Linq (iMessage/RCS via ngrok webhooks), then closes with UX patterns for non-streaming chat apps and proactive alert loops.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%2307142B'/%3E%3Cstop offset='60%25' stop-color='%231D4ED8'/%3E%3Cstop offset='100%25' stop-color='%2338BDF8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z' fill='%23F8FBFF'/%3E%3C/svg%3E">
+  <link rel="alternate" type="application/atom+xml" title="AI Engineer Digest Atom Feed" href="../../feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+  <a class="skip-link visually-hidden" href="#main-content">Skip to main content</a>
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="brand-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#07142B"/>
+            <stop offset="55%" stop-color="#1D4ED8"/>
+            <stop offset="100%" stop-color="#38BDF8"/>
+          </linearGradient>
+        </defs>
+        <rect width="32" height="32" rx="9" fill="url(#brand-grad)"/>
+        <path d="M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z" fill="#F8FBFF"/>
+        <circle cx="16" cy="22.8" r="2" fill="#93C5FD"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-title">AI Engineer Digest</span>
+        <span class="brand-sub">@aiDotEngineer</span>
+      </span>
+    </a>
+    <nav class="header-nav" aria-label="Primary">
+      <a class="nav-link" href="../../index.html">Overview</a>
+      <a class="nav-link" href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a class="nav-link" href="../../feed.xml">RSS</a>
+      <a class="nav-link" href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme">
+        <span class="icon-to-dark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span>Dark</span>
+        </span>
+        <span class="icon-to-light">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <span>Light</span>
+        </span>
+      </button>
+    </nav>
+  </div>
+</header>
+  <main id="main-content" class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb" id="top">
+  <a href="../../index.html">← All summaries</a>
+  <span aria-hidden="true">/</span>
+  <span>Week of Dec 14 – Dec 20, 2026</span>
+  <span aria-hidden="true">/</span>
+  <span>2026-12-17</span>
+</nav>
+
+<section class="article-hero-bento">
+  <header class="bento-card bento-card--ice article-header-card reveal-card" style="--reveal-delay: 0ms;">
+    <div>
+      <span class="hero-kicker">AI Engineer · 2026-12-17</span>
+      <h1>Build a Personal Agent with Exa Search — Jakub Hojsan, Exa</h1>
+    </div>
+    <div class="article-meta">
+      <span>7 min read</span>
+      <span>Speakers: Jakub Hojsan — First Forward-Deployed Engineer, Exa</span>
+    </div>
+    <div class="card-tags"><span class="mini-tag">#browser-use</span><span class="mini-tag">#context-engineering</span><span class="mini-tag">#mcp</span><span class="mini-tag">#memory</span><span class="mini-tag">#personal-agents</span><span class="mini-tag">#web-search</span></div>
+    <div class="article-actions">
+      <a class="btn btn-primary" href="https://www.youtube.com/watch?v=ENfIOhcxbWg" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+      <a class="btn btn-secondary" href="https://github.com/eitri-edd/ai-engineer/blob/main/2026-12-17/build-a-personal-agent-with-exa-search-jakub-hojsan-exa.md" target="_blank" rel="noopener noreferrer">Source Markdown</a>
+    </div>
+  </header>
+
+  <div class="bento-card bento-card--navy article-media-card reveal-card" style="--reveal-delay: 70ms;">
+    <a class="video-hero" href="https://www.youtube.com/watch?v=ENfIOhcxbWg" target="_blank" rel="noopener noreferrer">
+      <img src="https://i2.ytimg.com/vi/ENfIOhcxbWg/hqdefault.jpg" alt="Build a Personal Agent with Exa Search — Jakub Hojsan, Exa" width="960" height="540" fetchpriority="high" decoding="async">
+      <div class="optical-frame" aria-hidden="true"></div>
+      <span class="play-pill">▶ Watch full talk</span>
+    </a>
+    <div class="media-telemetry">
+      <span>Model · gemini-helium</span>
+      <span>Pipeline · gemini-youtube-transcript</span>
+    </div>
+  </div>
+</section>
+
+<div class="article-shell">
+  <div>
+    <article class="prose-card">
+      <div class="prose">
+        <h2 id="tldr">TL;DR</h2>
+<p>Jakub Hojsan breaks down the underlying architecture of personal agents (like Instinct, Muse, and Grokbot) into four commodity building blocks—LLM inference, web search, memory, and browser use—paired with a messaging transport. Through a hands-on, prompt-driven workshop repo, he walks through wiring OpenRouter (Qwen), Exa Search highlights, Kernel, Mem0, and Linq (iMessage/RCS via ngrok webhooks), then closes with UX patterns for non-streaming chat apps and proactive alert loops.</p>
+<h2 id="key-learning-points">Key Learning Points</h2>
+<h3 id="1-the-8020-architecture-of-personal-agents-0830">1. The 80/20 Architecture of Personal Agents <code>[08:30]</code></h3>
+<p>Roughly 80% of a personal agent consists of combining memory, an LLM, web search, and browser use behind a messaging interface. In the reference stack, OpenRouter serves Qwen for inference and embeddings, Mem0 stores user memory (callable either as a tool or injected automatically at the start of every turn), Exa handles web search, Kernel handles browser automation, and Linq bridges iMessage/RCS. The remaining 20%—and the real differentiator—is proactivity: determining what is important enough to trigger an outbound message.</p>
+<h3 id="2-personal-agents-shift-web-search-query-distributions-0921">2. Personal Agents Shift Web Search Query Distributions <code>[09:21]</code></h3>
+<p>Exa indexes over 100 billion pages, tracks over 2 trillion URLs, and crawls tens of billions of pages daily, originally serving coding agents (Cursor, Cognition, OpenCode) and go-to-market enrichment. Over the last six months, personal agents surfaced very different retrieval demands, notably weather queries (frequently used as a vibe check during evaluations) and local point-of-interest recommendations backed by over 200 million indexed places. Exa also folded 3 million podcast transcripts and financial datasets directly into its main search index alongside external API connectors.</p>
+<h3 id="3-selecting-between-search-contents-agent-and-monitors-1022">3. Selecting Between Search, Contents, Agent, and Monitors <code>[10:22]</code></h3>
+<p>Exa exposes four distinct endpoints mapped to different orchestration needs: Search retrieves URLs and passages/highlights from a natural language query; Contents fetches static page content from one or more URLs via live crawl or cache; Agent executes multi-step, deep-research-style searches returning structured outputs with inline citations (suited for tasks like finding every Series B Bay Area role matching criteria); and Monitors wraps Search on a schedule to track topics or entity fields (fundraises, hiring, rebrands). Using raw Search for complex multi-hop LLM-style objectives often underperforms compared to Agent.</p>
+<h3 id="4-query-conditioned-extractive-highlights-preserve-context-1335">4. Query-Conditioned Extractive Highlights Preserve Context <code>[13:35]</code></h3>
+<p>Even with large context windows, passing fewer tokens reduces compaction frequency and preserves longer conversation history. Exa Highlights (now on v5/v6) is fully extractive with no LLM summarization: an ML model reads the query to pull exact matching snippets from each page (with a research preview mode that deduplicates and condenses across results). Because extraction is query-conditioned, agents should send descriptive queries rather than short Google-style keywords—for example, including 'official price range' pulls Yelp budget info instead of a restaurant menu, and querying 'spark plug interval maintenance' extracts the exact passage from a 50-page motorcycle manual.</p>
+<h3 id="5-static-contents-fetching-vs-cloud-browser-execution-1120">5. Static Contents Fetching vs. Cloud Browser Execution <code>[11:20]</code></h3>
+<p>Exa's Contents API works well for static pages and lets callers choose between live crawling and cached versions. For JavaScript-heavy, dynamically rendered, or interactive pages, the architecture delegates to a dedicated browser-use sandbox like Kernel (kernel.sh), while noting open-source browser-use tools as an alternative.</p>
+<h3 id="6-prompt-driven-workshop-setup-via-mcp-and-llmstxt-1823">6. Prompt-Driven Workshop Setup via MCP and llms.txt <code>[18:23]</code></h3>
+<p>Instead of manual coding, attendees drive Codex, Claude Code, or another agent harness using structured prompts tied to a starter repository. Connecting the Exa MCP server replaces the harness's built-in web search with faster documentation lookups, and pointing the agent directly at vendor llms.txt/llmfull.txt files (such as Linq's docs) automates API client and webhook wiring.</p>
+<h3 id="7-imessage-infrastructure-constraints-and-messaging-fallbacks-4530">7. iMessage Infrastructure Constraints and Messaging Fallbacks <code>[45:30]</code></h3>
+<p>During the workshop, Linq's sandbox onboarding unexpectedly hit a waitlist/A/B test for most attendees despite offering a 7-day free trial and phone number previously. Hojsan notes this reflects real physical constraints behind iMessage APIs: Apple tightly binds phone numbers and iCloud accounts to actual Mac hardware (such as Mac minis or costly AWS Mac instances). When iMessage onboarding is blocked or Twilio's 2FA/KYC friction is undesirable, Telegram's open Bot API and terminal simulation serve as immediate drop-in adapters, with WhatsApp's Meta API as another option.</p>
+<h3 id="8-non-streaming-chat-ux-and-proactive-alert-loops-5743">8. Non-Streaming Chat UX and Proactive Alert Loops <code>[57:43]</code></h3>
+<p>Because iMessage does not support token streaming, personal agents maintain perceived responsiveness with emoji reactions while thinking, typing indicators during generation, rich Open Graph preview cards (for weather/places), and audio voice notes (using OpenRouter's speech API or ElevenLabs). For proactivity, connect email and calendar streams to a monitor that runs inference over each incoming ping against the user's Mem0 memory before texting, capping outbound cadence (similar to Instinct's 1-2 daily messages unless urgent) to avoid alert fatigue.</p>
+<h2 id="technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</h2>
+<ul>
+<li>Exa Search API</li>
+<li>Exa Contents API</li>
+<li>Exa Agent API</li>
+<li>Exa Monitors</li>
+<li>Exa Highlights (v5/v6)</li>
+<li>Exa Connect</li>
+<li>Exa MCP</li>
+<li>OpenRouter</li>
+<li>Qwen (inference and embeddings)</li>
+<li>Mem0</li>
+<li>Kernel (kernel.sh)</li>
+<li>Linq (iMessage and RCS API v3)</li>
+<li>ngrok</li>
+<li>Codex</li>
+<li>Claude Code</li>
+<li>OpenCode</li>
+<li>Cursor</li>
+<li>Cognition</li>
+<li>Telegram Bot API</li>
+<li>WhatsApp API</li>
+<li>Twilio</li>
+<li>ElevenLabs</li>
+<li>Instinct</li>
+<li>Muse</li>
+<li>OpenClaw</li>
+<li>llms.txt / llmfull.txt</li>
+</ul>
+<h2 id="key-timestamps">Key Timestamps</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th scope="col">Timestamp</th>
+<th scope="col">Topic</th>
+<th scope="col">Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>07:08</code></td>
+<td><strong>Exa index scale and personal agent shift</strong></td>
+<td>Covers Exa's 100B+ page index, coding agent roots (Cursor, Cognition, OpenCode), and new personal-agent needs like weather and 200M+ POIs.</td>
+</tr>
+<tr>
+<td><code>10:22</code></td>
+<td><strong>Exa API surface overview</strong></td>
+<td>Contrasts Search, Contents (static crawl/cache), Agent (deep-research structured outputs), and Monitors (scheduled field/topic tracking).</td>
+</tr>
+<tr>
+<td><code>13:35</code></td>
+<td><strong>Extractive highlights for context efficiency</strong></td>
+<td>Explains query-conditioned extractive snippets, the token-dense deduplicated research preview, and the restaurant price-range and motorcycle manual examples.</td>
+</tr>
+<tr>
+<td><code>17:26</code></td>
+<td><strong>Full personal agent architecture</strong></td>
+<td>Walks through the Mem0, Qwen/OpenRouter, Exa Search, Kernel, and Linq stack and notes per-turn vs. tool-based memory retrieval.</td>
+</tr>
+<tr>
+<td><code>18:23</code></td>
+<td><strong>Hands-on setup: Exa MCP and OpenRouter</strong></td>
+<td>Guides attendees through attaching Exa MCP to their coding harness and generating OpenRouter keys for Qwen chat and embeddings.</td>
+</tr>
+<tr>
+<td><code>34:29</code></td>
+<td><strong>Kernel browser and Mem0 memory integration</strong></td>
+<td>Configures Kernel sandbox API keys for dynamic JS pages and wires up open-source Mem0 backed by Qwen embeddings.</td>
+</tr>
+<tr>
+<td><code>45:30</code></td>
+<td><strong>Linq iMessage waitlist and alternatives</strong></td>
+<td>Troubleshoots Linq sandbox onboarding waitlists, explains underlying Mac hardware constraints for iMessage, and pivots to Telegram and terminal testing.</td>
+</tr>
+<tr>
+<td><code>57:43</code></td>
+<td><strong>Rich OG cards, reactions, voice notes, and proactivity</strong></td>
+<td>Demos iMessage weather OG cards, thinking reactions, typing indicators, and an OpenRouter speech API voice note, then outlines memory-filtered proactive alerts.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</h2>
+<ul>
+<li>Instruct agent search tools to pass detailed, intent-rich queries when using extractive highlight APIs (like Exa Highlights) rather than terse keywords so the extraction model selects the exact relevant passage and saves context tokens.</li>
+<li>Split web retrieval into two tiers: use a fast search/contents endpoint with extractive highlights for static pages and reserve headless browser sandboxes (e.g., Kernel) strictly for JavaScript-rendered or interactive pages.</li>
+<li>Consider injecting Mem0 (or equivalent user memory) unconditionally at the start of every turn in addition to—or instead of—exposing it purely as an optional tool call to improve personalization reliability.</li>
+<li>Abstract the messaging layer behind a thin adapter so you can develop locally via terminal or Telegram's open Bot API and avoid blocking on iMessage hardware-backed waitlists or SMS KYC/2FA onboarding.</li>
+<li>In non-streaming messaging apps, pair typing indicators and thinking emoji reactions with rich OG link cards and short voice notes, and gate any proactive email/calendar monitors through a memory-aware importance check with a strict daily cap.</li>
+</ul>
+<h2 id="transcript-review-notes">Transcript Review Notes</h2>
+<p>61-minute hands-on workshop with live attendee setup pauses, Q&amp;A, and real-time troubleshooting of an unexpected Linq waitlist during onboarding; starter code and slides are linked in the GitHub repo (github.com/JakubHojsan/aie-code-personal-agent).</p>
+      </div>
+    </article>
+    <nav class="pager" aria-label="Adjacent summaries"><a class="pager-link" href="../../2026-12-26/eight-claude-code-sessions-one-conversation/index.html">
+  <span class="pager-label">← Newer talk (2026-12-26)</span>
+  <span class="pager-title">Eight Claude Code Sessions, One Conversation</span>
+</a><a class="pager-link" href="../../2026-12-16/hands-on-gitar-an-ai-code-verification-agent-for-your-ci-taylor-luttrell/index.html">
+  <span class="pager-label">Older talk (2026-12-16) →</span>
+  <span class="pager-title">Hands-on Gitar: An AI Code Verification Agent for Your CI — Taylor Luttrell-Williams, Sonar</span>
+</a></nav>
+  </div>
+
+  <aside class="article-aside" aria-label="Summary navigation">
+    <nav class="aside-card aside-card--ice" aria-label="On this page">
+      <h2>On This Page</h2>
+      <ul class="toc-list">
+        <li><a href="#tldr">TL;DR</a></li><li><a href="#key-learning-points">Key Learning Points</a></li><li><a href="#technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</a></li><li><a href="#key-timestamps">Key Timestamps</a></li><li><a href="#actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</a></li><li><a href="#transcript-review-notes">Transcript Review Notes</a></li>
+      </ul>
+    </nav>
+    <div class="aside-card aside-card--navy">
+  <h2>Stack &amp; Concepts</h2>
+  <div class="card-tags"><span class="mini-tag">Exa Search API</span><span class="mini-tag">Exa Contents API</span><span class="mini-tag">Exa Agent API</span><span class="mini-tag">Exa Monitors</span><span class="mini-tag">Exa Highlights (v5/v6)</span><span class="mini-tag">Exa Connect</span><span class="mini-tag">Exa MCP</span><span class="mini-tag">OpenRouter</span><span class="mini-tag">Qwen (inference and embeddings)</span><span class="mini-tag">Mem0</span><span class="mini-tag">Kernel (kernel.sh)</span><span class="mini-tag">Linq (iMessage and RCS API v3)</span></div>
+</div>
+    <div class="aside-card aside-card--ice">
+      <h2>Talk Telemetry</h2>
+      <div class="aside-metrics">
+        <div class="aside-metric-item">
+          <span class="aside-metric-val">04</span>
+          <span class="aside-metric-lbl">Insights</span>
+        </div>
+        <div class="aside-metric-item">
+          <span class="aside-metric-val">07m</span>
+          <span class="aside-metric-lbl">Read Time</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Synthesized weekly from <a href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">@aiDotEngineer</a> via Gemini Interactions API.</span>
+      <span>Built 2026-12-27 17:02 UTC · <a href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">Markdown Archive &amp; Source</a></span>
+    </div>
+  </footer>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>
