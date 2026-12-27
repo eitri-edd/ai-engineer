@@ -27,6 +27,9 @@ ai-engineer-summarizer = "ai_engineer_summarizer.cli:main"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+ai_engineer_summarizer = ["static/*.webp"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
