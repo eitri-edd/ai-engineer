@@ -302,6 +302,14 @@ def test_storage_and_site_builder_end_to_end(tmp_path: Path) -> None:
     assert "&amp;amp;" not in detail_html
     assert (site_dir / "2026-12-27" / "when-coding-agents-became-an-everyday-tool.md").exists()
 
+    assert (site_dir / "assets" / "hero-prism.webp").exists()
+    assert (site_dir / "assets" / "optical-core.webp").exists()
+    assert "hero-bento" in index_html
+    assert "talk-card--navy" in index_html
+    assert "talk-card--ice" in index_html
+    assert 'fetchpriority="high"' in index_html
+    assert 'href="#main-content"' in index_html
+
     catalog = json.loads((site_dir / "summaries.json").read_text(encoding="utf-8"))
     assert catalog["count"] == 2
 

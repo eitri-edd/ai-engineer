@@ -1,9 +1,10 @@
 (() => {
   const meta = document.querySelector('meta[name="color-scheme"]');
   const toggleBtn = document.getElementById("theme-toggle");
+  const systemMedia = window.matchMedia("(prefers-color-scheme: dark)");
 
   function getSystemScheme() {
-    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    return systemMedia.matches ? "dark" : "light";
   }
 
   function getRenderedScheme() {
@@ -36,6 +37,14 @@
       }
     });
   }
+
+  systemMedia.addEventListener("change", () => {
+    try {
+      if (!localStorage.getItem("color-scheme")) {
+        applyScheme("light dark");
+      }
+    } catch (e) {}
+  });
 
   window.addEventListener("storage", (event) => {
     if (event.key === "color-scheme") {
