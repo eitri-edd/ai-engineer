@@ -118,23 +118,25 @@ Use modern geometric sans-serif typography paired with a crisp technical monospa
 
 ### 4.3 Overview Page Composition (`docs/index.html`)
 
+The main page focuses strictly on derived AI Engineer talk content—pipeline, model, extraction, and build metadata are kept off the overview and placed on [`docs/how-it-works/index.html`](#45-how-it-works--pipeline-architecture-page-docshow-it-worksindexhtml).
+
 ```text
 +-------------------------------------------------------------------------+
-| Sticky Glass Navigation Bar: Brand Mark + Title | Overview YouTube RSS  |
-|                                                   GitHub [Theme Toggle] |
+| Sticky Glass Navigation Bar: Brand Mark + Title | Overview How It Works |
+|                                                   YouTube RSS GitHub ◐  |
 +-------------------------------------------------------------------------+
 | HERO BENTO GRID (12 Columns on Desktop)                                 |
 | +---------------------------------------+ +---------------------------+ |
 | | Cols 1-7, Rows 1-2 (Light Ice-Blue)   | | Cols 8-12, Row 1 (Navy)   | |
-| | Eyebrow + Concise H1 + Lead           | | 3D Glass Prism Visual +   | |
+| | Eyebrow + Concise H1 + Content Lead   | | 3D Glass Prism Visual +   | |
 | | Primary CTA + Secondary CTA           | | Optical Corner Reticle +  | |
 | | Integrated 3D Optical Core (bottom-R) | | Floating Latest Talk Card | |
-| | Floating Frosted Pipeline Chip        | +---------------------------+ |
+| |                                       | +---------------------------+ |
 | |                                       | +------------+ +------------+ |
 | |                                       | | Cols 8-9.5 | | Cols 9.5-12| |
 | |                                       | | Ice Card:  | | Navy Card: | |
-| |                                       | | 02 Talks   | | 12 Insights| |
-| |                                       | | + Sparkbar | | + Cadence  | |
+| |                                       | | 09 Talks   | | 36 Insights| |
+| |                                       | | + Sparkbar | | + Topics   | |
 | +---------------------------------------+ +------------+ +------------+ |
 +-------------------------------------------------------------------------+
 | Floating Glass Discovery Bar: Search Input | Week Select | Results Meta |
@@ -146,22 +148,29 @@ Use modern geometric sans-serif typography paired with a crisp technical monospa
 | | Talk #1: Integrated 16:9 Media + Scan   | | Talk #2: Ice Surface +  | |
 | | Frame + Floating Date Chip + Insights   | | Crisp Hierarchy + Tags  | |
 | +-----------------------------------------+ +-------------------------+ |
-| (When a week has 3+ talks, subsequent rows alternate 6/6 or 4/4/4       |
+| (When a week has 3+ talks, subsequent rows alternate 4/4/4, 6/6, or 5/7 |
 |  across Light Ice-Blue and occasional Midnight Navy anchors.)           |
 +-------------------------------------------------------------------------+
 ```
 
 ### 4.4 Talk Detail Page Composition (`docs/<date>/<slug>/index.html`)
-- **Breadcrumb Bar:** Minimal back-link to overview, week label, and ISO date.
+- **Semantic Breadcrumb Bar:** `<nav aria-label="Breadcrumbs"><ol>...</ol></nav>` linking Overview → Week anchor → Current Date (`aria-current="page"`).
 - **Asymmetrical 12-Column Article Hero Bento:**
-  - **Cols 1–7 (Light Ice-Blue Surface):** Date & reading-time chips, `<h1>` talk title, speaker attribution, topic tags, and action buttons (`Watch on YouTube`, `View Markdown`).
-  - **Cols 8–12 (Deep Midnight Navy Surface):** Integrated 16:9 YouTube preview framed with subtle optical recognition brackets, floating glass `Watch full talk` trigger pill, and Gemini extraction metadata (`model`, `method`).
+  - **Cols 1–7 (Light Ice-Blue Surface):** Date & reading-time chips, `<h1>` talk title, speaker attribution, topic tags, and action buttons (`Watch on YouTube`, `Source Markdown`).
+  - **Cols 8–12 (Deep Midnight Navy Surface):** Integrated 16:9 YouTube preview framed with subtle optical recognition brackets, floating glass `Watch full talk` trigger pill, and content counts (`key insights`, `concepts & tools`).
 - **Two-Column Content Shell (`minmax(0, 48rem) minmax(15rem, 18rem)` on desktop):**
   - **Main Reading Card:** Clean white/ice elevated card with generous margins, clear section borders, royal-blue accent blockquotes, and responsive horizontal-scroll timestamp tables (`<th scope="col">`).
   - **Sticky Aside Stack:**
     1. *On This Page* (Light ice glass TOC card)
     2. *Stack & Concepts* (Deep midnight navy contrast card with luminous sky-blue concept pills)
-    3. *Summary Telemetry* (Compact ice-blue metadata readout)
+    3. *At a Glance* (Compact ice-blue insights & read-time readout)
+
+### 4.5 How It Works / Pipeline Architecture Page (`docs/how-it-works/index.html`)
+Dedicated page housing all extraction, model, automation, and build provenance metadata removed from the main and talk pages:
+- **Asymmetrical 12-Column Hero Bento:** Narrative explanation (Ice, Cols 1–7) paired with a Midnight Navy *Pipeline Specifications* readout (Orchestrator, Schedule, Synthesis, Default Model, Last Build UTC).
+- **Visual Architecture Diagram Card (Full-Width Midnight Navy):** Accessible inline SVG flowchart (`role="img"`, `<title>`, `<desc>`, `<figure>`/`<figcaption>`) illustrating all 4 derivation stages (Weekly Trigger → Hybrid Discovery → 3-Tier Gemini Synthesis & Schema Validation → Markdown Archive & GitHub Pages Compiler) inside a touch-scrollable frame on narrow viewports.
+- **4-Stage Deep Dive Bento Grid:** 6/6 asymmetrical breakdown of Hybrid Discovery, the 3-Tier Gemini Interactions waterfall, Canonical Markdown archival, and Static Compilation.
+- **Archive Provenance & Build Telemetry Table:** Dynamic summary pills plus a semantic `<table>` (`<caption>`, `<th scope="col">`) listing each archived talk's model, extraction tier, synthesis timestamp, and source Markdown link alongside machine-readable artifact links (`summaries.json`, `feed.xml`).
 
 ---
 

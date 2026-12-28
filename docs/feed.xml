@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-  <title>AI Engineer Digest — Weekly YouTube Summaries</title>
-  <subtitle>Weekly transcript learning points from @aiDotEngineer powered by Gemini API.</subtitle>
+  <title>AI Engineer Digest — Talk Notes &amp; Takeaways</title>
+  <subtitle>Structured engineering notes and key takeaways from @aiDotEngineer talks.</subtitle>
   <id>https://eitri-edd.github.io/ai-engineer/feed.xml</id>
   <link href="https://eitri-edd.github.io/ai-engineer/feed.xml" rel="self"/>
   <link href="https://eitri-edd.github.io/ai-engineer/"/>
-  <updated>2026-12-27T17:02:15.578896+00:00</updated>
+  <updated>2026-12-28T03:00:23.137731+00:00</updated>
   <entry>
     <title>When Coding Agents Became an Everyday Tool</title>
     <id>https://eitri-edd.github.io/ai-engineer/2026-12-27/when-coding-agents-became-an-everyday-tool/</id>

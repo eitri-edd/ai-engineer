@@ -310,6 +310,39 @@ def test_storage_and_site_builder_end_to_end(tmp_path: Path) -> None:
     assert 'fetchpriority="high"' in index_html
     assert 'href="#main-content"' in index_html
 
+    # Main page and detail pages stay focused strictly on derived AI Engineer talk content
+    assert "./how-it-works/index.html" in index_html
+    assert 'aria-current="page"' in index_html
+    for distraction in (
+        "Gemini Interactions",
+        "3-Tier Synthesis",
+        "synthesized every week with Gemini",
+        "Optical Index",
+        "Sun 09:00 SGT",
+        "Built 202",
+    ):
+        assert distraction not in index_html, f"Unexpected pipeline metadata on main page: {distraction}"
+
+    assert "../../how-it-works/index.html" in detail_html
+    assert "Model ·" not in detail_html
+    assert "Pipeline ·" not in detail_html
+    assert "Gemini Interactions" not in detail_html
+
+    # Dedicated How It Works page holds the visual architecture diagram and extracted provenance metadata
+    how_page = site_dir / "how-it-works" / "index.html"
+    assert how_page.exists()
+    how_html = how_page.read_text(encoding="utf-8")
+    assert 'role="img"' in how_html
+    assert "AI Engineer Digest Content Derivation Pipeline" in how_html
+    assert "YouTube Atom RSS" in how_html
+    assert "Gemini Google Search" in how_html
+    assert "3-Tier" in how_html
+    assert "gemini-youtube-transcript" in how_html
+    assert "gemini-youtube-video" in how_html
+    assert "gemini-helium" in how_html
+    assert "Sun 09:00 SGT" in how_html
+    assert "../index.html" in how_html
+
     catalog = json.loads((site_dir / "summaries.json").read_text(encoding="utf-8"))
     assert catalog["count"] == 2
 
