@@ -5,7 +5,7 @@
   <id>https://eitri-edd.github.io/ai-engineer/feed.xml</id>
   <link href="https://eitri-edd.github.io/ai-engineer/feed.xml" rel="self"/>
   <link href="https://eitri-edd.github.io/ai-engineer/"/>
-  <updated>2026-12-28T03:00:23.137731+00:00</updated>
+  <updated>2026-12-28T08:41:52.182443+00:00</updated>
   <entry>
     <title>When Coding Agents Became an Everyday Tool</title>
     <id>https://eitri-edd.github.io/ai-engineer/2026-12-27/when-coding-agents-became-an-everyday-tool/</id>
@@ -52,6 +52,15 @@
     <summary>Arundeep Nagaraj and Dan Kiuna argue that session lists and chat windows break down for high-volume, multi-stage agent workflows, causing polling fatigue and lost context. They demonstrate Kiro Crew—an open-source harness built on Kiro CLI that packages skills, MCP servers, memory, cron jobs, and custom web UIs into shareable apps—by walking through a live Backlog Factory app that triages issues, reproduces bugs via CLI, runs parallel fixer-reviewer loops, and surfaces diffs for human merge approval.</summary>
   </entry>
   <entry>
+    <title>Our Agents Shipped 6,000 PRs. Now They Build Features — Alex Lebedev, PostHog</title>
+    <id>https://eitri-edd.github.io/ai-engineer/2026-12-15/our-agents-shipped-6-000-prs-now-they-build-features-alex-lebedev-posthog/</id>
+    <link href="https://eitri-edd.github.io/ai-engineer/2026-12-15/our-agents-shipped-6-000-prs-now-they-build-features-alex-lebedev-posthog/" rel="alternate" type="text/html"/>
+    <link href="https://www.youtube.com/watch?v=bQp756z71R0" rel="related" type="text/html"/>
+    <published>2026-12-15T20:00:32+00:00</published>
+    <updated>2026-12-28T08:25:51.290680+00:00</updated>
+    <summary>Alex Lebedev breaks down how PostHog built its open-source self-driving product pipeline—which surfaced 315k+ reports, created 66k+ PRs (23k+ merged), and launched 2.8M+ sandboxes between July and October across 10.7k orgs—and evolved it from reactive bug fixing into an autonomous feature factory. The core engineering thesis is that code generation is now cheap; the hard problems are deduplication, aggressive noise filtering, durable memory, rubric-based benchmarking at trillion-token scale, and post-merge verification so humans only spend attention on what matters.</summary>
+  </entry>
+  <entry>
     <title>Warning: This Pull Request Contains Graphic Content — Stephen Chin &amp; Cassandra Chin</title>
     <id>https://eitri-edd.github.io/ai-engineer/2026-12-15/warning-this-pull-request-contains-graphic-content-stephen-chin-cassandra-chin/</id>
     <link href="https://eitri-edd.github.io/ai-engineer/2026-12-15/warning-this-pull-request-contains-graphic-content-stephen-chin-cassandra-chin/" rel="alternate" type="text/html"/>
@@ -79,6 +88,24 @@
     <summary>Charlie Meyer demonstrates how Cognition engineers use persistent, public Slack-based Devin agents with shared memory, delegated access, and multi-sub-agent review skills to stop acting as &quot;meat proxies&quot; relaying status between tools and teammates. Giovanni D&#x27;Antonio then explains the research layer underneath: training SWE2 Flash (from Thinking Machines&#x27; 276B sparse Inkling small model) with proprietary mid-training for 3x faster, cheaper interactive workflows, alongside hard lessons on data lineage, defensive red teaming, and why human-graded verifiers remain the core bottleneck in evals.</summary>
   </entry>
   <entry>
+    <title>Agentic Code Review with Omnigent — Elise Gonzales &amp; Bradford Chang, Databricks</title>
+    <id>https://eitri-edd.github.io/ai-engineer/2026-12-13/agentic-code-review-with-omnigent-elise-gonzales-bradford-chang-databricks/</id>
+    <link href="https://eitri-edd.github.io/ai-engineer/2026-12-13/agentic-code-review-with-omnigent-elise-gonzales-bradford-chang-databricks/" rel="alternate" type="text/html"/>
+    <link href="https://www.youtube.com/watch?v=TqWEJhxcWzk" rel="related" type="text/html"/>
+    <published>2026-12-13T20:00:15+00:00</published>
+    <updated>2026-12-28T08:26:23.837729+00:00</updated>
+    <summary>Elise Gonzales and Bradford Chang run a hands-on workshop demonstrating how to build an end-to-end agentic code review and repair loop using Omnigent, an open-source meta-harness that wraps coding agents like Claude Code, Codex, and Cursor behind a unified YAML-driven layer. By fanning a single pull request diff across multiple harnesses, swapping models and review prompts declaratively, and enforcing cross-harness tool policies alongside manual repair triggers, teams can offload first-pass triage from overloaded human reviewers without sacrificing control or safety.</summary>
+  </entry>
+  <entry>
+    <title>Keep the Harness, Own Your Inference — Francisco Javier Arceo, Baseten</title>
+    <id>https://eitri-edd.github.io/ai-engineer/2026-12-13/keep-the-harness-own-your-inference-francisco-javier-arceo-baseten/</id>
+    <link href="https://eitri-edd.github.io/ai-engineer/2026-12-13/keep-the-harness-own-your-inference-francisco-javier-arceo-baseten/" rel="alternate" type="text/html"/>
+    <link href="https://www.youtube.com/watch?v=8qaJcrhTraA" rel="related" type="text/html"/>
+    <published>2026-12-13T14:00:29+00:00</published>
+    <updated>2026-12-28T08:20:18.558278+00:00</updated>
+    <summary>Coding harnesses like Codex and Claude Code rely on increasingly complex, opaque server-side runtimes that manage state, compaction, retrieval, and tool execution—not just raw token generation. Francisco Javier Arceo introduces vLLM Agentic API, an open-source middleware layer supporting both OpenAI Responses and Anthropic Messages contracts, so engineers can keep their preferred harnesses while owning open-weight inference, state persistence, and disaggregated serving via vLLM, SGLang, Dynamo, and llm-d.</summary>
+  </entry>
+  <entry>
     <title>What It Takes to Run a Company on Agent Swarms — Karan Vaidya, Composio</title>
     <id>https://eitri-edd.github.io/ai-engineer/2026-12-12/what-it-takes-to-run-a-company-on-agent-swarms-karan-vaidya-composio/</id>
     <link href="https://eitri-edd.github.io/ai-engineer/2026-12-12/what-it-takes-to-run-a-company-on-agent-swarms-karan-vaidya-composio/" rel="alternate" type="text/html"/>
@@ -86,5 +113,14 @@
     <published>2026-12-12T20:00:22+00:00</published>
     <updated>2026-12-27T16:46:51.388512+00:00</updated>
     <summary>Karan Vaidya shares a production case study of running Composio&#x27;s security defense, SRE, GTM, and hiring operations with swarms of AI agents built around triggers, isolated surface-area agents, and human-in-the-loop review. Because company-wide agents operate across 106+ apps without tests or git rollbacks—and must ingest untrusted external data—running them safely requires granular scoped credentials, bidirectional prompt-injection firewalls powered by small language models, and periodic pruning to curb linear token-cost sprawl.</summary>
+  </entry>
+  <entry>
+    <title>Earning Autonomy: From Missions to Workstreams — Luke Alvoeiro, Factory</title>
+    <id>https://eitri-edd.github.io/ai-engineer/2026-12-12/earning-autonomy-from-missions-to-workstreams-luke-alvoeiro-factory/</id>
+    <link href="https://eitri-edd.github.io/ai-engineer/2026-12-12/earning-autonomy-from-missions-to-workstreams-luke-alvoeiro-factory/" rel="alternate" type="text/html"/>
+    <link href="https://www.youtube.com/watch?v=PEkRWqhBbl4" rel="related" type="text/html"/>
+    <published>2026-12-12T14:00:33+00:00</published>
+    <updated>2026-12-28T08:22:09.024844+00:00</updated>
+    <summary>Factory&#x27;s Luke Alvoeiro explains why production teams get the most from coding agents by ramping autonomy gradually—checkpoint by checkpoint—rather than handing over full control on day one. Drawing lessons from their earlier Missions product, Factory rebuilt around Workstreams: an OS-inspired platform combining programmatic tool calling, pluggable VPC sandboxes, shared agent memory, policy-isolated risk judging, and regret-free merge rate tracking. Running Workstreams internally, Factory ships 52% of its PRs from autonomous workstreams and hit ~800 weekend PRs with Droid writing 99% and reviewing all of them.</summary>
   </entry>
 </feed>

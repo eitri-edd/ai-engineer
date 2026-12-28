@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-28T03:00:23.137731+00:00",
-  "count": 9,
+  "generated_at": "2026-12-28T08:41:52.182443+00:00",
+  "count": 13,
   "summaries": [
     {
       "title": "When Coding Agents Became an Everyday Tool",
@@ -214,6 +214,51 @@
       "model": "gemini-helium"
     },
     {
+      "title": "Our Agents Shipped 6,000 PRs. Now They Build Features \u2014 Alex Lebedev, PostHog",
+      "video_id": "bQp756z71R0",
+      "url": "https://www.youtube.com/watch?v=bQp756z71R0",
+      "published_at": "2026-12-15T20:00:32+00:00",
+      "published_date": "2026-12-15",
+      "week": "2026-W51",
+      "speakers": [
+        "Alex Lebedev \u2014 AI Research and Self-Driving Team, PostHog"
+      ],
+      "tags": [
+        "agent-memory",
+        "autonomous-agents",
+        "code-review",
+        "coding-agents",
+        "evals",
+        "observability"
+      ],
+      "tldr": "Alex Lebedev breaks down how PostHog built its open-source self-driving product pipeline\u2014which surfaced 315k+ reports, created 66k+ PRs (23k+ merged), and launched 2.8M+ sandboxes between July and October across 10.7k orgs\u2014and evolved it from reactive bug fixing into an autonomous feature factory. The core engineering thesis is that code generation is now cheap; the hard problems are deduplication, aggressive noise filtering, durable memory, rubric-based benchmarking at trillion-token scale, and post-merge verification so humans only spend attention on what matters.",
+      "learning_points_preview": [
+        "Six-stage signal-to-PR pipeline with batch buffering",
+        "Verified reports outweigh code generation as the product",
+        "Autonomous Scouts require durable markdown memory",
+        "Noise reduction via neural ranking and autoresearch"
+      ],
+      "concepts_and_tools": [
+        "PostHog Self-Driving",
+        "Replay Vision",
+        "PostHog Error Tracking",
+        "PostHog Data Warehouse",
+        "npx @posthog/wizard self-driving",
+        "Modal (long-living sandboxes)",
+        "Scouts",
+        "StampHog",
+        "Greptile",
+        "CodeRabbit",
+        "autoresearch",
+        "GEPA (rubric-guided optimization)"
+      ],
+      "thumbnail_url": "https://i3.ytimg.com/vi/bQp756z71R0/hqdefault.jpg",
+      "reading_time_minutes": 7,
+      "markdown_path": "2026-12-15/our-agents-shipped-6-000-prs-now-they-build-features-alex-lebedev-posthog.md",
+      "page_path": "2026-12-15/our-agents-shipped-6-000-prs-now-they-build-features-alex-lebedev-posthog/index.html",
+      "model": "gemini-helium"
+    },
+    {
       "title": "Warning: This Pull Request Contains Graphic Content \u2014 Stephen Chin & Cassandra Chin",
       "video_id": "8DEN90VhnRo",
       "url": "https://www.youtube.com/watch?v=8DEN90VhnRo",
@@ -328,6 +373,97 @@
       "model": "gemini-helium"
     },
     {
+      "title": "Agentic Code Review with Omnigent \u2014 Elise Gonzales & Bradford Chang, Databricks",
+      "video_id": "TqWEJhxcWzk",
+      "url": "https://www.youtube.com/watch?v=TqWEJhxcWzk",
+      "published_at": "2026-12-13T20:00:15+00:00",
+      "published_date": "2026-12-13",
+      "week": "2026-W50",
+      "speakers": [
+        "Elise Gonzales \u2014 Product Manager, Databricks (Omnigent)",
+        "Bradford Chang \u2014 Solution Architect, Databricks"
+      ],
+      "tags": [
+        "code-review",
+        "coding-agents",
+        "github-actions",
+        "multi-agent",
+        "sandboxing",
+        "tool-policies"
+      ],
+      "tldr": "Elise Gonzales and Bradford Chang run a hands-on workshop demonstrating how to build an end-to-end agentic code review and repair loop using Omnigent, an open-source meta-harness that wraps coding agents like Claude Code, Codex, and Cursor behind a unified YAML-driven layer. By fanning a single pull request diff across multiple harnesses, swapping models and review prompts declaratively, and enforcing cross-harness tool policies alongside manual repair triggers, teams can offload first-pass triage from overloaded human reviewers without sacrificing control or safety.",
+      "learning_points_preview": [
+        "Multi-harness cross-review catches bugs single models miss",
+        "Meta-harness architecture unifies routing, control, and native capabilities",
+        "Declarative YAML decouples review criteria and model selection from CI plumbing",
+        "Cross-harness tool policies block actions without crashing agent loops"
+      ],
+      "concepts_and_tools": [
+        "Omnigent (open-source meta-harness)",
+        "Poly (Omnigent multi-harness orchestrator agent)",
+        "Claude Code (Sonnet, Opus)",
+        "Codex (GPT)",
+        "Cursor",
+        "Pi",
+        "Model Context Protocol (MCP)",
+        "Neon AI Gateway",
+        "GitHub Actions",
+        "Declarative YAML policies & OS-level sandboxing",
+        "agentic-sdlc-workshop repository",
+        "omni-resolve agent"
+      ],
+      "thumbnail_url": "https://i1.ytimg.com/vi/TqWEJhxcWzk/hqdefault.jpg",
+      "reading_time_minutes": 6,
+      "markdown_path": "2026-12-13/agentic-code-review-with-omnigent-elise-gonzales-bradford-chang-databricks.md",
+      "page_path": "2026-12-13/agentic-code-review-with-omnigent-elise-gonzales-bradford-chang-databricks/index.html",
+      "model": "gemini-helium"
+    },
+    {
+      "title": "Keep the Harness, Own Your Inference \u2014 Francisco Javier Arceo, Baseten",
+      "video_id": "8qaJcrhTraA",
+      "url": "https://www.youtube.com/watch?v=8qaJcrhTraA",
+      "published_at": "2026-12-13T14:00:29+00:00",
+      "published_date": "2026-12-13",
+      "week": "2026-W50",
+      "speakers": [
+        "Francisco Javier Arceo \u2014 Forward Deployed Engineer (FDE) at Baseten, vLLM Agentic API maintainer (formerly Red Hat)"
+      ],
+      "tags": [
+        "agentic-apis",
+        "coding-agents",
+        "context-engineering",
+        "inference-serving",
+        "open-weights",
+        "vllm"
+      ],
+      "tldr": "Coding harnesses like Codex and Claude Code rely on increasingly complex, opaque server-side runtimes that manage state, compaction, retrieval, and tool execution\u2014not just raw token generation. Francisco Javier Arceo introduces vLLM Agentic API, an open-source middleware layer supporting both OpenAI Responses and Anthropic Messages contracts, so engineers can keep their preferred harnesses while owning open-weight inference, state persistence, and disaggregated serving via vLLM, SGLang, Dynamo, and llm-d.",
+      "learning_points_preview": [
+        "Stateful APIs and marginal turns split the agent loop",
+        "The Responses API has evolved into a full server-side runtime",
+        "Normalize OpenAI and Anthropic contracts with persistent state",
+        "Server-side RAG matches closed APIs on retrieval benchmarks"
+      ],
+      "concepts_and_tools": [
+        "vLLM Agentic API",
+        "vLLM",
+        "SGLang",
+        "Dynamo",
+        "llm-d",
+        "Ollama",
+        "Codex",
+        "Claude Code",
+        "OpenAI Responses API",
+        "Anthropic Messages API",
+        "Messages threads",
+        "Conversations API"
+      ],
+      "thumbnail_url": "https://i1.ytimg.com/vi/8qaJcrhTraA/hqdefault.jpg",
+      "reading_time_minutes": 7,
+      "markdown_path": "2026-12-13/keep-the-harness-own-your-inference-francisco-javier-arceo-baseten.md",
+      "page_path": "2026-12-13/keep-the-harness-own-your-inference-francisco-javier-arceo-baseten/index.html",
+      "model": "gemini-helium"
+    },
+    {
       "title": "What It Takes to Run a Company on Agent Swarms \u2014 Karan Vaidya, Composio",
       "video_id": "UexsaUJzmjg",
       "url": "https://www.youtube.com/watch?v=UexsaUJzmjg",
@@ -370,6 +506,51 @@
       "reading_time_minutes": 6,
       "markdown_path": "2026-12-12/what-it-takes-to-run-a-company-on-agent-swarms-karan-vaidya-composio.md",
       "page_path": "2026-12-12/what-it-takes-to-run-a-company-on-agent-swarms-karan-vaidya-composio/index.html",
+      "model": "gemini-helium"
+    },
+    {
+      "title": "Earning Autonomy: From Missions to Workstreams \u2014 Luke Alvoeiro, Factory",
+      "video_id": "PEkRWqhBbl4",
+      "url": "https://www.youtube.com/watch?v=PEkRWqhBbl4",
+      "published_at": "2026-12-12T14:00:33+00:00",
+      "published_date": "2026-12-12",
+      "week": "2026-W50",
+      "speakers": [
+        "Luke Alvoeiro (Core Agent Team Lead, Factory)"
+      ],
+      "tags": [
+        "agent-orchestration",
+        "coding-agents",
+        "evals",
+        "sandboxing",
+        "software-factory",
+        "tool-use"
+      ],
+      "tldr": "Factory's Luke Alvoeiro explains why production teams get the most from coding agents by ramping autonomy gradually\u2014checkpoint by checkpoint\u2014rather than handing over full control on day one. Drawing lessons from their earlier Missions product, Factory rebuilt around Workstreams: an OS-inspired platform combining programmatic tool calling, pluggable VPC sandboxes, shared agent memory, policy-isolated risk judging, and regret-free merge rate tracking. Running Workstreams internally, Factory ships 52% of its PRs from autonomous workstreams and hit ~800 weekend PRs with Droid writing 99% and reviewing all of them.",
+      "learning_points_preview": [
+        "Why Upfront Multi-Agent Plans (Missions) Hit a Ceiling",
+        "Programmatic Tool Calling Cuts Agent Token Spend by ~16x",
+        "Decouple Compute With Reusable, VPC-Pluggable Sandbox Environments",
+        "Replace Rigid Agent DAGs With OS-Style Workstream Orchestrators"
+      ],
+      "concepts_and_tools": [
+        "Factory",
+        "Droid",
+        "Missions",
+        "Workstreams",
+        "Environments (sandbox definitions)",
+        "Programmatic tool calling (code mode)",
+        "Risk judge (mainline policy evaluation)",
+        "Regret-free merge rate",
+        "Autonomy levels (L1-L4)",
+        "Linear",
+        "Sentry",
+        "Slack"
+      ],
+      "thumbnail_url": "https://i1.ytimg.com/vi/PEkRWqhBbl4/hqdefault.jpg",
+      "reading_time_minutes": 6,
+      "markdown_path": "2026-12-12/earning-autonomy-from-missions-to-workstreams-luke-alvoeiro-factory.md",
+      "page_path": "2026-12-12/earning-autonomy-from-missions-to-workstreams-luke-alvoeiro-factory/index.html",
       "model": "gemini-helium"
     }
   ]

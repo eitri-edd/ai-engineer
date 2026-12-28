@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+try {
+  var saved = localStorage.getItem("color-scheme");
+  if (saved === "light" || saved === "dark") {
+    document.querySelector('meta[name="color-scheme"]').content = saved;
+  }
+} catch (e) {}
+</script>
+  <title>Our Agents Shipped 6,000 PRs. Now They Build Features — Alex Lebedev, PostHog — AI Engineer Digest</title>
+  <meta name="description" content="Alex Lebedev breaks down how PostHog built its open-source self-driving product pipeline—which surfaced 315k+ reports, created 66k+ PRs (23k+ merged), and launched 2.8M+ sandboxes between July and October across 10.7k orgs—and evolved it from reactive bug fixing into an autonomous feature factory. The core engineering thesis is that code generation is now cheap; the hard problems are deduplication, aggressive noise filtering, durable memory, rubric-based benchmarking at trillion-token scale, and post-merge verification so humans only spend attention on what matters.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%2307142B'/%3E%3Cstop offset='60%25' stop-color='%231D4ED8'/%3E%3Cstop offset='100%25' stop-color='%2338BDF8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z' fill='%23F8FBFF'/%3E%3C/svg%3E">
+  <link rel="alternate" type="application/atom+xml" title="AI Engineer Digest Atom Feed" href="../../feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+  <a class="skip-link visually-hidden" href="#main-content">Skip to main content</a>
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="brand-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#07142B"/>
+            <stop offset="55%" stop-color="#1D4ED8"/>
+            <stop offset="100%" stop-color="#38BDF8"/>
+          </linearGradient>
+        </defs>
+        <rect width="32" height="32" rx="9" fill="url(#brand-grad)"/>
+        <path d="M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z" fill="#F8FBFF"/>
+        <circle cx="16" cy="22.8" r="2" fill="#93C5FD"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-title">AI Engineer Digest</span>
+        <span class="brand-sub">@aiDotEngineer</span>
+      </span>
+    </a>
+    <nav class="header-nav" aria-label="Primary">
+      <a class="nav-link" href="../../index.html">Overview</a>
+      <a class="nav-link" href="../../how-it-works/index.html">How It Works</a>
+      <a class="nav-link" href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a class="nav-link" href="../../feed.xml">RSS</a>
+      <a class="nav-link" href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme">
+        <span class="icon-to-dark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span>Dark</span>
+        </span>
+        <span class="icon-to-light">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <span>Light</span>
+        </span>
+      </button>
+    </nav>
+  </div>
+</header>
+  <main id="main-content" class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumbs" id="top">
+  <ol>
+    <li><a href="../../index.html">Overview</a></li>
+    <li><a href="../../index.html#week-2026-W51">Week of Dec 14 – Dec 20, 2026</a></li>
+    <li><a href="#top" aria-current="page">2026-12-15</a></li>
+  </ol>
+</nav>
+
+<section class="article-hero-bento">
+  <header class="bento-card bento-card--ice article-header-card reveal-card" style="--reveal-delay: 0ms;">
+    <div>
+      <span class="hero-kicker">AI Engineer · 2026-12-15</span>
+      <h1>Our Agents Shipped 6,000 PRs. Now They Build Features — Alex Lebedev, PostHog</h1>
+    </div>
+    <div class="article-meta">
+      <span>7 min read</span>
+      <span>Speakers: Alex Lebedev — AI Research and Self-Driving Team, PostHog</span>
+    </div>
+    <div class="card-tags"><span class="mini-tag">#agent-memory</span><span class="mini-tag">#autonomous-agents</span><span class="mini-tag">#code-review</span><span class="mini-tag">#coding-agents</span><span class="mini-tag">#evals</span><span class="mini-tag">#observability</span></div>
+    <div class="article-actions">
+      <a class="btn btn-primary" href="https://www.youtube.com/watch?v=bQp756z71R0" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+      <a class="btn btn-secondary" href="https://github.com/eitri-edd/ai-engineer/blob/main/2026-12-15/our-agents-shipped-6-000-prs-now-they-build-features-alex-lebedev-posthog.md" target="_blank" rel="noopener noreferrer">Source Markdown</a>
+    </div>
+  </header>
+
+  <div class="bento-card bento-card--navy article-media-card reveal-card" style="--reveal-delay: 70ms;">
+    <a class="video-hero" href="https://www.youtube.com/watch?v=bQp756z71R0" target="_blank" rel="noopener noreferrer">
+      <img src="https://i3.ytimg.com/vi/bQp756z71R0/hqdefault.jpg" alt="Our Agents Shipped 6,000 PRs. Now They Build Features — Alex Lebedev, PostHog" width="960" height="540" fetchpriority="high" decoding="async">
+      <div class="optical-frame" aria-hidden="true"></div>
+      <span class="play-pill">▶ Watch full talk</span>
+    </a>
+    <div class="media-telemetry">
+      <span>4 key insights</span>
+      <span>12 concepts &amp; tools</span>
+    </div>
+  </div>
+</section>
+
+<div class="article-shell">
+  <div>
+    <article class="prose-card">
+      <div class="prose">
+        <h2 id="tldr">TL;DR</h2>
+<p>Alex Lebedev breaks down how PostHog built its open-source self-driving product pipeline—which surfaced 315k+ reports, created 66k+ PRs (23k+ merged), and launched 2.8M+ sandboxes between July and October across 10.7k orgs—and evolved it from reactive bug fixing into an autonomous feature factory. The core engineering thesis is that code generation is now cheap; the hard problems are deduplication, aggressive noise filtering, durable memory, rubric-based benchmarking at trillion-token scale, and post-merge verification so humans only spend attention on what matters.</p>
+<h2 id="key-learning-points">Key Learning Points</h2>
+<h3 id="1-six-stage-signal-to-pr-pipeline-with-batch-buffering-0755">1. Six-stage signal-to-PR pipeline with batch buffering <code>[07:55]</code></h3>
+<p>PostHog ingests roughly 40 product and external signals (error tracking, session replays, Linear, GitHub Issues, Slack, PGAnalyze) through a six-stage pipeline: Ingest (polling, filtering, shared buffers), Group (semantic clustering and deduplication), Research (agentic root-cause analysis), Assess (LLM reasoning on whether a PR is warranted), Execute (sandboxed agent writes, tests, and opens a PR), and Follow-Up. A deliberate 15-minute buffer before PR generation aggregates duplicate reports from multiple users into one consolidated report and PR instead of spawning hundreds of redundant fixes.</p>
+<h3 id="2-verified-reports-outweigh-code-generation-as-the-product-1025">2. Verified reports outweigh code generation as the product <code>[10:25]</code></h3>
+<p>Between July and October, PostHog surfaced 315k+ reports but created only 66k+ PRs (with 23k+ merged across 3.1k+ organizations, and 399+ PRs merged by a single power user). At least half of customers pay primarily for accurate, prioritized reports rather than generated PRs, either handing them to their own coding agents or resolving non-code issues like churn risk manually.</p>
+<h3 id="3-autonomous-scouts-require-durable-markdown-memory-1753">3. Autonomous Scouts require durable markdown memory <code>[17:53]</code></h3>
+<p>PostHog runs 90+ scheduled, single-purpose Scouts internally covering web analytics, churn, ad spend, Discord feedback, feature flag cleanup, competitor comparison accuracy, CI flake fixes, and meta-scouts like agent-feedback that audit other scouts (fixing a CI secret leak autonomously in about 40 minutes). Before adding long-term memory—implemented as long-living sandboxes on Modal storing markdown scratchpads or Karpathy-style wikis of stack quirks, working recipes, and false positives—scouts repeated mistakes and yielded low value.</p>
+<h3 id="4-noise-reduction-via-neural-ranking-and-autoresearch-2823">4. Noise reduction via neural ranking and autoresearch <code>[28:23]</code></h3>
+<p>Flooding an inbox with hundreds of agent-generated findings breaks user trust and pushes teams to deploy yet another agent just to triage the output. PostHog trains a small neural ranking model (iterated with autoresearch) to predict open, action, and fixed rates for top-5 inbox items—lifting Team 2 (PostHog internal) open rate from a 20% random baseline to roughly 58%, compressing 1,600+ weekly org reports down to around 3 actionable items in a typical 3-day personal view.</p>
+<h3 id="5-replay-vision-captures-silent-ux-failures-without-exceptions-3239">5. Replay Vision captures silent UX failures without exceptions <code>[32:39]</code></h3>
+<p>Traditional error tracking misses confusing UI flows, dead clicks, and hidden form-validation errors that throw no exceptions. Replay Vision applies a visual encoder and cheap single-condition scanners to consented session replay videos; over the last 30 days it contributed 32% of all self-driving sources (236k triggers, 3.2k projects, 67k reports, and 1.3k merged PRs), including inbox session scanners that diagnose and fix PostHog's own self-driving UI.</p>
+<h3 id="6-rubric-benchmarking-replaces-vibes-at-trillion-token-scale-2602">6. Rubric benchmarking replaces vibes at trillion-token scale <code>[26:02]</code></h3>
+<p>At roughly 2 to 2.5 trillion tokens consumed per month, even a 5% gain in model selection saves significant spend, so vibe-based evaluation fails. PostHog evaluates Scout variations and models against domain-specific rubrics (for example, checking Salesforce and Clay data verification on account-outreach scouts) and evaluates code review agents by replaying 33 real PostHog incidents to measure how many incident-causing PRs defaults would have caught.</p>
+<h3 id="7-post-merge-follow-up-checks-close-the-agentic-loop-3600">7. Post-merge follow-up checks close the agentic loop <code>[36:00]</code></h3>
+<p>Across 10.7k diverse codebases, an agent opening and merging a green PR does not guarantee it resolved the root cause rather than chasing a red herring. Before merging, research binds a cheap metric or CI check and a monitoring window (30 minutes by default); if the check fails or regresses post-merge, the same signal automatically reopens a linked follow-up report.</p>
+<h3 id="8-three-layer-isolation-for-high-volume-automated-code-review-5040">8. Three-layer isolation for high-volume automated code review <code>[50:40]</code></h3>
+<p>Generating up to 10,000 PRs per month internally pushed PostHog to replace Greptile and CodeRabbit with an internal review pipeline (paired with StampHog for low-risk auto-approvals) that discards over 90% of raw LLM bug findings. To prevent self-confirmation bias, roles are isolated in separate sandboxes and across model families: a model never reviews code it wrote, never validates findings it reviewed, and never implements fixes from findings it validated.</p>
+<h2 id="technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</h2>
+<ul>
+<li>PostHog Self-Driving</li>
+<li>Replay Vision</li>
+<li>PostHog Error Tracking</li>
+<li>PostHog Data Warehouse</li>
+<li>npx @posthog/wizard self-driving</li>
+<li>Modal (long-living sandboxes)</li>
+<li>Scouts</li>
+<li>StampHog</li>
+<li>Greptile</li>
+<li>CodeRabbit</li>
+<li>autoresearch</li>
+<li>GEPA (rubric-guided optimization)</li>
+<li>Karpathy-style markdown wiki</li>
+<li>GitHub Issues</li>
+<li>Linear</li>
+<li>Slack</li>
+<li>Discord</li>
+<li>Salesforce</li>
+<li>Clay</li>
+<li>PGAnalyze</li>
+<li>Cloudflare</li>
+<li>Bit Wombat (demo app)</li>
+</ul>
+<h2 id="key-timestamps">Key Timestamps</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th scope="col">Timestamp</th>
+<th scope="col">Topic</th>
+<th scope="col">Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>03:08</code></td>
+<td><strong>Production scale metrics</strong></td>
+<td>Shares July-October self-driving numbers: 315k+ reports surfaced, 66k+ PRs created, 23k+ PRs merged, 2.8M+ sandboxes launched, 10.7k orgs reached, and 399+ PRs merged by one customer.</td>
+</tr>
+<tr>
+<td><code>04:06</code></td>
+<td><strong>Live bug-to-PR demo</strong></td>
+<td>Demonstrates clicking a broken tab on his Bit Wombat pet project, correlating the DOM exception and Replay Vision recording, merging the generated PR, and deploying to Cloudflare.</td>
+</tr>
+<tr>
+<td><code>07:55</code></td>
+<td><strong>Signal-to-PR pipeline architecture</strong></td>
+<td>Walks through the open-source 6-stage pipeline (Ingest, Group, Research, Assess, Execute, PR) and why deduplication and skipping low-value issues matter more than generating code.</td>
+</tr>
+<tr>
+<td><code>11:47</code></td>
+<td><strong>Inside PostHog's production inbox</strong></td>
+<td>Shows the live internal inbox where 1,600+ weekly org reports are filtered down to a few personal priority items, plus real signup and feature-flag validation fixes.</td>
+</tr>
+<tr>
+<td><code>17:53</code></td>
+<td><strong>Scouts and durable memory</strong></td>
+<td>Introduces 90+ scheduled Scouts backed by markdown scratchpad memory, covering examples from competitor comparison audits to a meta-scout fixing CI secret leaks in 40 minutes.</td>
+</tr>
+<tr>
+<td><code>26:02</code></td>
+<td><strong>Rubric benchmarking and inbox ranking</strong></td>
+<td>Demonstrates trial-based rubric evaluation for Scout model selection and the neural ranking dashboard tracking open, action, and fixed rates against a 20% random baseline.</td>
+</tr>
+<tr>
+<td><code>32:39</code></td>
+<td><strong>Replay Vision and post-merge monitoring</strong></td>
+<td>Details Replay Vision driving 32% of all sources (67k reports in 30 days) and follow-up monitoring windows (30-minute default) that verify fixes after merge.</td>
+</tr>
+<tr>
+<td><code>47:16</code></td>
+<td><strong>Q&amp;A on code review, benchmarks, and memory</strong></td>
+<td>Covers PostHog's 33-incident code review benchmark, isolated three-layer review/validation/fix sandboxes discarding 90%+ of LLM findings, and Modal-hosted markdown memory.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</h2>
+<ul>
+<li>Add a 15-minute ingestion buffer and semantic clustering before spawning coding agents so concurrent user complaints produce one consolidated report and PR rather than duplicate token burn.</li>
+<li>Give scheduled background agents durable markdown scratchpads (or a small wiki) of stack quirks, working recipes, and false positives, and require them to read it before every run.</li>
+<li>Build a small ranking layer and report cap based on real open/action/fix telemetry—earning trust depends more on what your agents suppress than on how many PRs they open.</li>
+<li>Attach a cheap post-merge CI or metric check with a default monitoring window to every agent PR, and automatically reopen a linked report if the underlying issue persists or returns.</li>
+<li>Isolate review, validation, and implementation into separate sandboxes (ideally across model families) so no model reviews its own code, validates its own findings, or implements fixes for findings it validated.</li>
+</ul>
+<h2 id="transcript-review-notes">Transcript Review Notes</h2>
+<p>Interactive workshop and live demo recorded at AI Engineer Code Summit (November 10, 2026, Workshop Room 2, ~58 min) featuring live production PostHog dashboards, audience-submitted feature requests on a personal app, slide walkthroughs, and audience Q&amp;A. Slide metrics were cross-verified directly against on-screen frames where ASR slightly garbled numbers (e.g., 66k+ PRs created, 315k+ reports, 399+ PRs by one user, 90+ scouts, 32% Replay Vision share).</p>
+      </div>
+    </article>
+    <nav class="pager" aria-label="Adjacent summaries"><a class="pager-link" href="../../2026-12-16/build-your-first-kiro-crew-app-arundeep-nagaraj-dan-kiuna-aws/index.html">
+  <span class="pager-label">← Newer talk (2026-12-16)</span>
+  <span class="pager-title">Build Your First Kiro Crew App — Arundeep Nagaraj &amp; Dan Kiuna, AWS</span>
+</a><a class="pager-link" href="../../2026-12-15/warning-this-pull-request-contains-graphic-content-stephen-chin-cassandra-chin/index.html">
+  <span class="pager-label">Older talk (2026-12-15) →</span>
+  <span class="pager-title">Warning: This Pull Request Contains Graphic Content — Stephen Chin &amp; Cassandra Chin</span>
+</a></nav>
+  </div>
+
+  <aside class="article-aside" aria-label="Talk navigation">
+    <nav class="aside-card aside-card--ice" aria-label="On this page">
+      <h2>On This Page</h2>
+      <ul class="toc-list">
+        <li><a href="#tldr">TL;DR</a></li><li><a href="#key-learning-points">Key Learning Points</a></li><li><a href="#technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</a></li><li><a href="#key-timestamps">Key Timestamps</a></li><li><a href="#actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</a></li><li><a href="#transcript-review-notes">Transcript Review Notes</a></li>
+      </ul>
+    </nav>
+    <div class="aside-card aside-card--navy">
+  <h2>Stack &amp; Concepts</h2>
+  <div class="card-tags"><span class="mini-tag">PostHog Self-Driving</span><span class="mini-tag">Replay Vision</span><span class="mini-tag">PostHog Error Tracking</span><span class="mini-tag">PostHog Data Warehouse</span><span class="mini-tag">npx @posthog/wizard self-driving</span><span class="mini-tag">Modal (long-living sandboxes)</span><span class="mini-tag">Scouts</span><span class="mini-tag">StampHog</span><span class="mini-tag">Greptile</span><span class="mini-tag">CodeRabbit</span><span class="mini-tag">autoresearch</span><span class="mini-tag">GEPA (rubric-guided optimization)</span></div>
+</div>
+    <div class="aside-card aside-card--ice">
+      <h2>At a Glance</h2>
+      <div class="aside-metrics">
+        <div class="aside-metric-item">
+          <span class="aside-metric-val">04</span>
+          <span class="aside-metric-lbl">Insights</span>
+        </div>
+        <div class="aside-metric-item">
+          <span class="aside-metric-val">07m</span>
+          <span class="aside-metric-lbl">Read Time</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Engineering notes from <a href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">@aiDotEngineer</a> talks.</span>
+      <span><a href="../../how-it-works/index.html">How it works</a> · <a href="../../feed.xml">RSS</a> · <a href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>
