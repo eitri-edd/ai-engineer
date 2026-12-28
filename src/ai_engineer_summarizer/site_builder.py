@@ -1478,6 +1478,108 @@ STYLES_CSS = """@layer reset, tokens, base, layout, components, utilities;
     }
   }
 
+  /* Desktop archive: size rows by the number of visible talks after filtering. */
+  @media (min-width: 64rem) {
+    .week-section .bento-grid {
+      gap: 1.25rem;
+    }
+
+    .talk-card {
+      grid-column: span 4;
+      border-radius: var(--radius-lg);
+    }
+
+    .card-body {
+      padding: 1rem;
+      gap: 0.5rem;
+    }
+
+    .card-title {
+      font-size: 1.125rem;
+      text-wrap: pretty;
+    }
+
+    .card-points {
+      display: none;
+    }
+
+    .card-footer {
+      padding: 0.75rem 1rem;
+    }
+
+    /* Short weeks use the full row with smaller, side-by-side previews. */
+    .week-section .bento-grid:not(:has(:nth-child(3 of .talk-card:not([hidden])))) {
+      .talk-card {
+        grid-column: span 6;
+      }
+
+      .talk-card:nth-child(1 of :not([hidden])):nth-last-child(1 of :not([hidden])) {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @container talk-card (inline-size >= 26rem) {
+      .talk-card-inner {
+        display: grid;
+        grid-template-columns: 40% minmax(0, 1fr);
+        grid-template-rows: auto auto auto auto 1fr auto;
+        gap: 0.5rem 1rem;
+        padding: 1rem 1rem 0;
+      }
+
+      .card-thumb-link {
+        grid-row: 1 / 4;
+        align-self: start;
+        border-radius: var(--radius-md);
+      }
+
+      .card-floating-meta {
+        inset-inline: 0.375rem;
+        inset-block-end: 0.375rem;
+      }
+
+      .card-badge {
+        padding: 0.125rem 0.375rem;
+      }
+
+      .card-content,
+      .card-body {
+        display: contents;
+      }
+
+      .card-tldr {
+        align-self: start;
+      }
+
+      .card-tldr,
+      .card-tags,
+      .card-footer {
+        grid-column: 1 / -1;
+      }
+
+      .card-footer {
+        margin: 0.25rem -1rem 0;
+      }
+    }
+
+    @container talk-card (inline-size >= 48rem) {
+      .talk-card-inner {
+        grid-template-columns: 30% minmax(0, 1fr);
+      }
+
+      .card-thumb-link {
+        grid-row: 1 / 6;
+        aspect-ratio: 16 / 9;
+        min-block-size: 0;
+      }
+
+      .card-tldr,
+      .card-tags {
+        grid-column: 2;
+      }
+    }
+  }
+
   /* Empty state */
   .empty-state {
     padding: 3.5rem 2rem;

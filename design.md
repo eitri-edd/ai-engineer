@@ -113,7 +113,7 @@ Use modern geometric sans-serif typography paired with a crisp technical monospa
 - **Mobile (`< 44rem` / `< 704px`):** Single-column vertical stack with full-width bento cards, streamlined navigation, and generous touch targets (`min-block-size: 44px` under `@media (pointer: coarse)`).
 - **Tablet (`44rem` – `63.99rem`):** 6-column asymmetrical grid; hero and featured cards adapt cleanly without crowding.
 - **Desktop (`>= 64rem` / `>= 1024px`):** Full **12-column asymmetrical bento grid** with `1.25rem` (`20px`) gaps.
-- **Component Container Queries:** Every talk card establishes `container: talk-card / inline-size;`. When a card spans wide tracks (`inline-size >= 42rem`), it shifts smoothly into an editorial horizontal split composition (media + narrative side-by-side) rather than stretching a single vertical column.
+- **Component Container Queries:** Every talk card establishes `container: talk-card / inline-size;`. On desktop, cards at least 26rem wide place the thumbnail beside the title. At 48rem, the summary and tags also move beside the thumbnail.
 - **DOM Order Guarantee:** Never use `grid-auto-flow: dense` on interactive cards so keyboard focus order always matches visual reading order.
 
 ### 4.3 Overview Page Composition (`docs/index.html`)
@@ -143,13 +143,11 @@ The main page focuses strictly on derived AI Engineer talk content—pipeline, m
 | Balanced Topic Filter Pills (`flex-wrap: wrap; flex-wrap: balance;`)    |
 +-------------------------------------------------------------------------+
 | WEEKLY ARCHIVE BENTO GRID (Repeated per ISO Week)                       |
-| +-----------------------------------------+ +-------------------------+ |
-| | Cols 1-7 (Deep Midnight Navy Featured)  | | Cols 8-12 (Light Ice)   | |
-| | Talk #1: Integrated 16:9 Media + Scan   | | Talk #2: Ice Surface +  | |
-| | Frame + Floating Date Chip + Insights   | | Crisp Hierarchy + Tags  | |
-| +-----------------------------------------+ +-------------------------+ |
-| (When a week has 3+ talks, subsequent rows alternate 4/4/4, 6/6, or 5/7 |
-|  across Light Ice-Blue and occasional Midnight Navy anchors.)           |
+| Desktop rows adapt to the visible talks after filtering.               |
+| 1 talk     | 12 columns with the summary beside the thumbnail          |
+| 2 talks    | 6/6 columns with compact side-by-side previews            |
+| 3+ talks   | 4/4/4 columns with 16:9 thumbnails above the titles       |
+| Show the insight count on desktop. Keep the full list on detail pages. |
 +-------------------------------------------------------------------------+
 ```
 
