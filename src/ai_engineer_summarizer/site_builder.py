@@ -376,12 +376,20 @@ STYLES_CSS = """@layer reset, tokens, base, layout, components, utilities;
     font-weight: 500;
     color: var(--ink-secondary);
     text-decoration: none;
+    border: 1px solid transparent;
     border-radius: var(--radius-pill);
-    transition: background-color var(--transition-fast), color var(--transition-fast);
+    transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
 
     &:hover {
       background: var(--accent-soft);
       color: var(--ink-primary);
+    }
+
+    &[aria-current="page"] {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--ink-primary);
+      font-weight: 600;
     }
   }
 
@@ -571,6 +579,12 @@ STYLES_CSS = """@layer reset, tokens, base, layout, components, utilities;
     box-shadow: var(--shadow-navy);
   }
 
+  :is(.bento-card--navy, .talk-card--navy, .aside-card--navy) code {
+    background: rgba(96, 165, 250, 0.16);
+    border-color: rgba(147, 197, 253, 0.28);
+    color: #e0f2fe;
+  }
+
   /* Hero Primary Narrative Card */
   .hero-primary {
     display: flex;
@@ -675,29 +689,6 @@ STYLES_CSS = """@layer reset, tokens, base, layout, components, utilities;
     inline-size: 100%;
     block-size: 100%;
     object-fit: cover;
-  }
-
-  .hero-float-pill {
-    position: relative;
-    z-index: 2;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-    align-self: flex-start;
-    padding: 0.45rem 0.85rem;
-    border-radius: var(--radius-pill);
-    background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    box-shadow: 0 8px 20px -8px rgba(15, 39, 82, 0.14);
-    backdrop-filter: blur(12px);
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--ink-secondary);
-  }
-
-  .hero-float-pill strong {
-    color: var(--ink-primary);
-    font-weight: 600;
   }
 
   /* Hero Midnight Navy Visual Spotlight Card */
@@ -1513,21 +1504,46 @@ STYLES_CSS = """@layer reset, tokens, base, layout, components, utilities;
 
   /* Detail / Talk Notes Page */
   .breadcrumb {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem;
     font-size: 0.84rem;
     color: var(--ink-muted);
     margin-block-end: 1.4rem;
+
+    ol {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    li {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    & > ol > li + li::before {
+      content: "/" / "";
+      color: var(--ink-muted);
+    }
 
     a {
       color: var(--ink-secondary);
       font-weight: 500;
       text-decoration: none;
 
-      &:hover {
+      &:hover,
+      &:focus-visible {
         color: var(--accent);
+        text-decoration: underline;
+      }
+
+      &[aria-current="page"] {
+        color: var(--ink-primary);
+        font-weight: 600;
+        text-decoration: none;
       }
     }
   }
@@ -1897,6 +1913,447 @@ STYLES_CSS = """@layer reset, tokens, base, layout, components, utilities;
     letter-spacing: -0.015em;
   }
 
+  /* How It Works / Pipeline Architecture Page */
+  .pipeline-hero-bento {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    margin-block-end: 2.25rem;
+  }
+
+  @media (min-width: 60rem) {
+    .pipeline-hero-bento {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+  }
+
+  .pipeline-intro-card {
+    padding: 1.85rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.4rem;
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.8vw, 3rem);
+      line-height: 1.08;
+      letter-spacing: -0.032em;
+      font-weight: 700;
+      text-wrap: balance;
+      margin-block-start: 0.45rem;
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .pipeline-intro-card {
+      grid-column: 1 / span 7;
+      padding: 2.4rem 2.4rem 2.15rem;
+    }
+  }
+
+  .pipeline-specs-card {
+    padding: 1.75rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 60rem) {
+    .pipeline-specs-card {
+      grid-column: 8 / span 5;
+      padding: 2rem 2rem;
+    }
+  }
+
+  .specs-heading {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #93c5fd;
+  }
+
+  .spec-list {
+    margin: 0;
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .spec-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block-end: 0.7rem;
+    border-block-end: 1px solid rgba(147, 197, 253, 0.14);
+
+    &:last-child {
+      padding-block-end: 0;
+      border-block-end: none;
+    }
+
+    dt {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: #9ec0ed;
+    }
+
+    dd {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #f8fbff;
+      text-align: end;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  .diagram-section {
+    margin-block-end: 2.5rem;
+  }
+
+  .diagram-card {
+    padding: 1.65rem 1.5rem 1.5rem;
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 48rem) {
+    .diagram-card {
+      padding: 2.15rem 2.25rem 1.9rem;
+    }
+  }
+
+  .diagram-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+
+    h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      font-weight: 700;
+      color: #f8fbff;
+      margin-block-start: 0.35rem;
+    }
+  }
+
+  .diagram-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #93c5fd;
+  }
+
+  .diagram-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.15rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: #bfd7f8;
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .legend-swatch {
+    inline-size: 0.85rem;
+    block-size: 0.25rem;
+    border-radius: 99px;
+    background: #38bdf8;
+  }
+
+  .legend-swatch--dashed {
+    background: repeating-linear-gradient(
+      90deg,
+      #93c5fd 0 4px,
+      transparent 4px 7px
+    );
+  }
+
+  .diagram-figure {
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .diagram-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: var(--radius-lg);
+    background: rgba(5, 14, 32, 0.58);
+    border: 1px solid rgba(147, 197, 253, 0.18);
+    padding: 0.75rem;
+  }
+
+  .pipeline-svg {
+    inline-size: 100%;
+    min-inline-size: 52rem;
+    block-size: auto;
+  }
+
+  .diagram-caption {
+    font-size: 0.86rem;
+    line-height: 1.55;
+    color: #bfd7f8;
+  }
+
+  .stages-section {
+    margin-block-end: 2.5rem;
+  }
+
+  .section-intro {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    margin-block-end: 1.25rem;
+    padding-block-end: 0.75rem;
+    border-block-end: 1px solid var(--border-subtle);
+
+    h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+  }
+
+  .stage-card {
+    padding: 1.65rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+
+    h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      line-height: 1.24;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+    }
+
+    p {
+      font-size: 0.93rem;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+    }
+  }
+
+  .bento-card--navy.stage-card {
+    h3 {
+      color: #ffffff;
+    }
+
+    p {
+      color: #d6e6fb;
+    }
+  }
+
+  .stage-num {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .bento-card--navy .stage-num {
+    color: #93c5fd;
+  }
+
+  .stage-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.55rem;
+    font-size: 0.88rem;
+    color: var(--ink-secondary);
+
+    li {
+      position: relative;
+      padding-inline-start: 1.05rem;
+      line-height: 1.5;
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset-inline-start: 0.1rem;
+        inset-block-start: 0.55em;
+        inline-size: 0.38rem;
+        block-size: 0.38rem;
+        border-radius: 50%;
+        background: var(--accent-bright);
+      }
+    }
+  }
+
+  .bento-card--navy .stage-list {
+    color: #c7dcf8;
+
+    li::before {
+      background: #60a5fa;
+    }
+  }
+
+  .tier-ladder {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .tier-step {
+    padding: 0.75rem 0.9rem;
+    border-radius: var(--radius-md);
+    background: rgba(6, 18, 38, 0.48);
+    border: 1px solid rgba(147, 197, 253, 0.2);
+    display: grid;
+    gap: 0.2rem;
+  }
+
+  .tier-step-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: #93c5fd;
+
+    strong {
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      color: #ffffff;
+    }
+  }
+
+  .tier-step-desc {
+    font-size: 0.82rem;
+    color: #bfd7f8;
+    line-height: 1.45;
+  }
+
+  .provenance-card {
+    padding: 1.75rem 1.5rem;
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 48rem) {
+    .provenance-card {
+      padding: 2rem 2.25rem;
+    }
+  }
+
+  .provenance-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.38rem 0.8rem;
+    border-radius: var(--radius-pill);
+    background: var(--bg-surface-subtle);
+    border: 1px solid var(--border-subtle);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--ink-secondary);
+
+    strong {
+      color: var(--ink-primary);
+    }
+  }
+
+  .provenance-table-wrap {
+    inline-size: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+
+    table {
+      inline-size: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+    }
+
+    caption {
+      text-align: start;
+      padding: 0.75rem 0.95rem;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      border-block-end: 1px solid var(--border-subtle);
+      background: var(--bg-surface-subtle);
+    }
+
+    th, td {
+      text-align: start;
+      padding: 0.7rem 0.95rem;
+      border-block-end: 1px solid var(--border-subtle);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-block-end: none;
+    }
+
+    th {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      background: var(--bg-surface-subtle);
+      white-space: nowrap;
+    }
+
+    td {
+      color: var(--ink-secondary);
+    }
+
+    .mono-cell {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  .provenance-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+    padding-block-start: 0.5rem;
+    border-block-start: 1px solid var(--border-subtle);
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+  }
+
+  .provenance-link-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.15rem;
+  }
+
   /* Restrained entrance motion (strictly opt-in for reduced-motion safety) */
   @media (prefers-reduced-motion: no-preference) {
     .reveal-card {
@@ -1911,6 +2368,13 @@ STYLES_CSS = """@layer reset, tokens, base, layout, components, utilities;
     .tag-chip,
     .btn {
       min-block-size: 2.75rem;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .nav-link[aria-current="page"],
+    .breadcrumb a[aria-current="page"] {
+      text-decoration: underline;
     }
   }
 }
@@ -2051,8 +2515,8 @@ APP_JS = """(() => {
     const hasFilters = Boolean(query || activeTag || selectedWeek);
     if (resultsCount) {
       resultsCount.textContent = hasFilters
-        ? `Showing ${visibleCount} of ${cards.length} summaries`
-        : `${cards.length} ${cards.length === 1 ? "summary" : "summaries"} archived`;
+        ? `Showing ${visibleCount} of ${cards.length} talks`
+        : `${cards.length} ${cards.length === 1 ? "talk" : "talks"}`;
     }
     if (clearBtn) {
       clearBtn.hidden = !hasFilters;
@@ -2235,7 +2699,15 @@ def _render_sparkbar_svg(docs: list[SummaryDocument]) -> str:
     )
 
 
-def _render_header(prefix: str, repo_url: str, channel_url: str) -> str:
+def _render_header(
+    prefix: str,
+    repo_url: str,
+    channel_url: str,
+    *,
+    active_page: str = "",
+) -> str:
+    overview_current = ' aria-current="page"' if active_page == "overview" else ""
+    how_current = ' aria-current="page"' if active_page == "how-it-works" else ""
     return f"""<header class="site-header">
   <a class="skip-link visually-hidden" href="#main-content">Skip to main content</a>
   <div class="container header-inner">
@@ -2258,7 +2730,8 @@ def _render_header(prefix: str, repo_url: str, channel_url: str) -> str:
       </span>
     </a>
     <nav class="header-nav" aria-label="Primary">
-      <a class="nav-link" href="{prefix}index.html">Overview</a>
+      <a class="nav-link" href="{prefix}index.html"{overview_current}>Overview</a>
+      <a class="nav-link" href="{prefix}how-it-works/index.html"{how_current}>How It Works</a>
       <a class="nav-link" href="{_esc(channel_url)}" target="_blank" rel="noopener noreferrer">YouTube</a>
       <a class="nav-link" href="{prefix}feed.xml">RSS</a>
       <a class="nav-link" href="{_esc(repo_url)}" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -2285,7 +2758,7 @@ def _render_page_shell(
     main_html: str,
     repo_url: str,
     channel_url: str,
-    generated_at: str,
+    active_page: str = "",
 ) -> str:
     favicon = (
         "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E"
@@ -2312,14 +2785,14 @@ def _render_page_shell(
   <link rel="stylesheet" href="{prefix}assets/styles.css">
 </head>
 <body>
-  {_render_header(prefix, repo_url, channel_url)}
+  {_render_header(prefix, repo_url, channel_url, active_page=active_page)}
   <main id="main-content" class="container">
     {main_html}
   </main>
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>Synthesized weekly from <a href="{_esc(channel_url)}" target="_blank" rel="noopener noreferrer">@aiDotEngineer</a> via Gemini Interactions API.</span>
-      <span>Built {_esc(generated_at)} UTC · <a href="{_esc(repo_url)}" target="_blank" rel="noopener noreferrer">Markdown Archive &amp; Source</a></span>
+      <span>Engineering notes from <a href="{_esc(channel_url)}" target="_blank" rel="noopener noreferrer">@aiDotEngineer</a> talks.</span>
+      <span><a href="{prefix}how-it-works/index.html">How it works</a> · <a href="{prefix}feed.xml">RSS</a> · <a href="{_esc(repo_url)}" target="_blank" rel="noopener noreferrer">GitHub</a></span>
     </div>
   </footer>
   <script src="{prefix}assets/app.js" defer></script>
@@ -2333,7 +2806,6 @@ def _render_index_html(
     *,
     repo_url: str,
     channel_url: str,
-    generated_at: str,
 ) -> str:
     grouped: dict[tuple[str, str], list[SummaryDocument]] = defaultdict(list)
     tag_counter: Counter[str] = Counter()
@@ -2355,36 +2827,38 @@ def _render_index_html(
     )
     talks_metric = f"{len(docs):02d}" if len(docs) < 100 else str(len(docs))
     points_metric = f"{total_points:02d}" if total_points < 100 else str(total_points)
+    topic_count = len(tag_counter)
     spark_svg = _render_sparkbar_svg(docs)
 
     if latest_doc is not None:
+        spotlight_meta = (
+            ", ".join(latest_doc.speakers[:2])
+            if latest_doc.speakers
+            else f"{latest_doc.reading_time_minutes} min read"
+        )
         spotlight_html = f"""<a class="spotlight-chip" href="{_esc(latest_href)}">
-      <span class="spotlight-label">Latest Indexed · {_esc(latest_doc.published_date)}</span>
+      <span class="spotlight-label">{_esc(spotlight_meta)}</span>
       <span class="spotlight-title">{_esc(latest_doc.title)}</span>
     </a>"""
     else:
         spotlight_html = """<div class="spotlight-chip">
-      <span class="spotlight-label">Automation Schedule</span>
-      <span class="spotlight-title">Sundays · 09:00 SGT via Antigravity</span>
+      <span class="spotlight-label">@aiDotEngineer</span>
+      <span class="spotlight-title">First talk notes arriving soon</span>
     </div>"""
 
     hero_bento = f"""<section class="hero-bento">
   <div class="bento-card bento-card--ice hero-primary reveal-card" style="--reveal-delay: 0ms;">
     <div class="hero-copy">
-      <span class="hero-kicker">Weekly Transcript Intelligence · @aiDotEngineer</span>
+      <span class="hero-kicker">AI Engineer · @aiDotEngineer</span>
       <h1>AI Engineering, Distilled.</h1>
       <p class="hero-lead">
-        New talks from <a href="{_esc(channel_url)}" target="_blank" rel="noopener noreferrer">AI Engineer</a>
-        synthesized every week with Gemini into structured architectures, workflows, and engineering takeaways.
+        Architectures, agent workflows, benchmarks, and engineering takeaways from
+        <a href="{_esc(channel_url)}" target="_blank" rel="noopener noreferrer">AI Engineer</a> talks.
       </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="{_esc(latest_href)}">Explore latest talk →</a>
-        <a class="btn btn-secondary" href="./feed.xml">Subscribe Atom RSS</a>
-      </div>
     </div>
-    <div class="hero-float-pill">
-      <span>Pipeline</span>
-      <strong>Gemini Interactions · 3-Tier Synthesis</strong>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{_esc(latest_href)}">Explore latest talk →</a>
+      <a class="btn btn-secondary" href="#archive">Browse all talks</a>
     </div>
     <div class="hero-art-light" aria-hidden="true">
       <img src="./assets/optical-core.webp" alt="" width="1152" height="864" decoding="async">
@@ -2399,7 +2873,7 @@ def _render_index_html(
     <div class="optical-frame" aria-hidden="true"></div>
     <div class="optical-scan-line" aria-hidden="true"></div>
     <div class="hero-visual-top">
-      <span>Optical Index</span>
+      <span>Latest Talk</span>
       <span>{_esc(latest_date)}</span>
     </div>
     {spotlight_html}
@@ -2408,7 +2882,7 @@ def _render_index_html(
   <div class="hero-metrics-pair">
     <div class="bento-card bento-card--ice metric-card reveal-card" style="--reveal-delay: 120ms;">
       <div class="metric-header">
-        <span class="metric-label">Talks Archived</span>
+        <span class="metric-label">Talks</span>
         {spark_svg}
       </div>
       <div class="metric-value">{_esc(talks_metric)}</div>
@@ -2420,24 +2894,24 @@ def _render_index_html(
         <span class="metric-label">Key Insights</span>
       </div>
       <div class="metric-value">{_esc(points_metric)}</div>
-      <div class="metric-foot">Sun 09:00 SGT · Automated</div>
+      <div class="metric-foot">{topic_count} engineering {"topic" if topic_count == 1 else "topics"}</div>
     </div>
   </div>
 </section>"""
 
     if not docs:
         body = hero_bento + """<section id="archive" class="empty-state">
-  <h2>Waiting for the first weekly digest</h2>
-  <p>No <code>/&lt;date&gt;/&lt;video&gt;.md</code> summaries have been committed yet. Enable the weekly <strong>Antigravity Automation</strong> (every Sunday at 09:00 SGT) with the <code>gemini-api</code> plugin and <code>GEMINI_API_KEY</code> secret to populate and publish this archive.</p>
+  <h2>No talk notes published yet</h2>
+  <p>Structured engineering notes for recent AI Engineer talks will appear here as soon as the archive is populated. See <a href="./how-it-works/index.html">How It Works</a> for details on how notes are derived.</p>
 </section>"""
         return _render_page_shell(
-            title="AI Engineer Digest — Weekly YouTube Learning Notes",
-            description="Weekly Gemini-powered transcript summaries and learning points from the AI Engineer YouTube channel.",
+            title="AI Engineer Digest — Talk Notes & Engineering Takeaways",
+            description="Structured architectures, workflows, and engineering takeaways from AI Engineer (@aiDotEngineer) talks.",
             prefix="./",
             main_html=body,
             repo_url=repo_url,
             channel_url=channel_url,
-            generated_at=generated_at,
+            active_page="overview",
         )
 
     week_options = "\n".join(
@@ -2449,7 +2923,7 @@ def _render_index_html(
         for tag in top_tags
     )
 
-    toolbar = f"""<section class="toolbar" id="archive" aria-label="Filter summaries">
+    toolbar = f"""<section class="toolbar" id="archive" aria-label="Filter talks">
   <div class="toolbar-controls">
     <div class="search-field">
       <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
@@ -2464,7 +2938,7 @@ def _render_index_html(
   </div>
   {f'<div class="tag-bar" role="group" aria-label="Filter by topic">{tag_chips}</div>' if tag_chips else ''}
   <div class="results-meta">
-    <span id="results-count" aria-live="polite">{len(docs)} {"summary" if len(docs) == 1 else "summaries"} archived</span>
+    <span id="results-count" aria-live="polite">{len(docs)} {"talk" if len(docs) == 1 else "talks"}</span>
     <button type="button" id="clear-filters" class="clear-btn" hidden>Clear filters</button>
   </div>
 </section>"""
@@ -2558,13 +3032,13 @@ def _render_index_html(
 </section>"""
 
     return _render_page_shell(
-        title="AI Engineer Digest — Weekly YouTube Learning Notes",
-        description="Weekly Gemini-powered transcript summaries and engineering learning points from AI Engineer (@aiDotEngineer).",
+        title="AI Engineer Digest — Talk Notes & Engineering Takeaways",
+        description="Structured architectures, workflows, and engineering takeaways from AI Engineer (@aiDotEngineer) talks.",
         prefix="./",
         main_html=hero_bento + toolbar + "\n".join(sections_html) + no_matches,
         repo_url=repo_url,
         channel_url=channel_url,
-        generated_at=generated_at,
+        active_page="overview",
     )
 
 
@@ -2575,18 +3049,15 @@ def _render_detail_html(
     next_doc: SummaryDocument | None,
     repo_url: str,
     channel_url: str,
-    generated_at: str,
 ) -> str:
     prefix = "../../"
     body_html, toc_items = _render_markdown_with_toc(doc.body_markdown)
-    _, week_label = week_bucket(doc.published_date)
+    week_key, week_label = week_bucket(doc.published_date)
     raw_md_url = f"{repo_url.rstrip('/')}/blob/main/{doc.relative_path}"
 
     speakers_meta = (
         f"<span>Speakers: {_esc(', '.join(doc.speakers))}</span>" if doc.speakers else ""
     )
-    model_meta = _esc(doc.model or "gemini-helium")
-    method_meta = _esc(doc.method or "transcript")
     tags_html = "".join(f'<span class="mini-tag">#{_esc(t)}</span>' for t in doc.tags)
 
     toc_html = (
@@ -2622,12 +3093,15 @@ def _render_detail_html(
         )
     pager_html = f'<nav class="pager" aria-label="Adjacent summaries">{"".join(pager_items)}</nav>' if pager_items else ""
 
-    main_html = f"""<nav class="breadcrumb" aria-label="Breadcrumb" id="top">
-  <a href="{prefix}index.html">← All summaries</a>
-  <span aria-hidden="true">/</span>
-  <span>{_esc(week_label)}</span>
-  <span aria-hidden="true">/</span>
-  <span>{_esc(doc.published_date)}</span>
+    insights_count = len(doc.learning_points_preview)
+    concepts_count = len(doc.concepts_and_tools)
+
+    main_html = f"""<nav class="breadcrumb" aria-label="Breadcrumbs" id="top">
+  <ol>
+    <li><a href="{prefix}index.html">Overview</a></li>
+    <li><a href="{prefix}index.html#week-{_esc(week_key)}">{_esc(week_label)}</a></li>
+    <li><a href="#top" aria-current="page">{_esc(doc.published_date)}</a></li>
+  </ol>
 </nav>
 
 <section class="article-hero-bento">
@@ -2654,8 +3128,8 @@ def _render_detail_html(
       <span class="play-pill">▶ Watch full talk</span>
     </a>
     <div class="media-telemetry">
-      <span>Model · {model_meta}</span>
-      <span>Pipeline · {method_meta}</span>
+      <span>{insights_count} key {"insight" if insights_count == 1 else "insights"}</span>
+      <span>{concepts_count} {"concept &amp; tool" if concepts_count == 1 else "concepts &amp; tools"}</span>
     </div>
   </div>
 </section>
@@ -2670,7 +3144,7 @@ def _render_detail_html(
     {pager_html}
   </div>
 
-  <aside class="article-aside" aria-label="Summary navigation">
+  <aside class="article-aside" aria-label="Talk navigation">
     <nav class="aside-card aside-card--ice" aria-label="On this page">
       <h2>On This Page</h2>
       <ul class="toc-list">
@@ -2679,10 +3153,10 @@ def _render_detail_html(
     </nav>
     {tools_html}
     <div class="aside-card aside-card--ice">
-      <h2>Talk Telemetry</h2>
+      <h2>At a Glance</h2>
       <div class="aside-metrics">
         <div class="aside-metric-item">
-          <span class="aside-metric-val">{len(doc.learning_points_preview):02d}</span>
+          <span class="aside-metric-val">{insights_count:02d}</span>
           <span class="aside-metric-lbl">Insights</span>
         </div>
         <div class="aside-metric-item">
@@ -2696,12 +3170,411 @@ def _render_detail_html(
 
     return _render_page_shell(
         title=f"{doc.title} — AI Engineer Digest",
-        description=doc.tldr or f"Transcript summary and learning points for {doc.title}.",
+        description=doc.tldr or f"Engineering notes and key takeaways for {doc.title}.",
         prefix=prefix,
         main_html=main_html,
         repo_url=repo_url,
         channel_url=channel_url,
-        generated_at=generated_at,
+    )
+
+
+def _render_pipeline_diagram_svg() -> str:
+    """Render an accessible, theme-consistent inline SVG architecture diagram of the derivation pipeline."""
+    return """<svg class="pipeline-svg" viewBox="0 0 1080 444" role="img" aria-labelledby="pipeline-svg-title pipeline-svg-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="pipeline-svg-title">AI Engineer Digest Content Derivation Pipeline</title>
+  <desc id="pipeline-svg-desc">Four-stage architecture flowchart: Stage 1 weekly Antigravity cron trigger monitoring the @aiDotEngineer YouTube channel; Stage 2 hybrid discovery combining YouTube Atom RSS with Gemini Google Search fallback and video ID deduplication; Stage 3 three-tier Gemini Interactions API synthesis using gemini-helium (Tier 1 YouTube transcript layer, Tier 2 native YouTube video URI, Tier 3 local caption fallback) producing a validated Pydantic JSON schema; Stage 4 canonical Markdown archival, static site compilation into docs, and GitHub Pages publishing.</desc>
+  <defs>
+    <linearGradient id="diag-bg" x1="0" y1="0" x2="1080" y2="444" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#061226"/>
+      <stop offset="55%" stop-color="#0b1f44"/>
+      <stop offset="100%" stop-color="#112f66"/>
+    </linearGradient>
+    <radialGradient id="diag-glow" cx="85%" cy="15%" r="55%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="diag-accent-node" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1d4ed8"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <marker id="arrow-primary" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrow-fallback" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#93c5fd"/>
+    </marker>
+  </defs>
+
+  <rect width="1080" height="444" rx="16" fill="url(#diag-bg)"/>
+  <rect width="1080" height="444" rx="16" fill="url(#diag-glow)"/>
+
+  <!-- Stage Lanes -->
+  <g fill="#0e244d" fill-opacity="0.46" stroke="#93c5fd" stroke-opacity="0.16" stroke-width="1">
+    <rect x="16" y="14" width="194" height="416" rx="14"/>
+    <rect x="244" y="14" width="232" height="416" rx="14"/>
+    <rect x="512" y="14" width="282" height="416" rx="14"/>
+    <rect x="830" y="14" width="234" height="416" rx="14"/>
+  </g>
+
+  <!-- Stage Lane Titles -->
+  <g font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="600" letter-spacing="0.8" fill="#93c5fd">
+    <text x="30" y="38">01 · TRIGGER</text>
+    <text x="258" y="38">02 · HYBRID DISCOVERY</text>
+    <text x="526" y="38">03 · 3-TIER GEMINI SYNTHESIS</text>
+    <text x="844" y="38">04 · ARCHIVE &amp; PUBLISH</text>
+  </g>
+
+  <!-- Stage 1 Nodes -->
+  <g>
+    <rect x="28" y="58" width="170" height="96" rx="12" fill="#091a38" stroke="#60a5fa" stroke-opacity="0.42" stroke-width="1.2"/>
+    <text x="42" y="80" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" fill="#7dd3fc">WEEKLY SCHEDULE</text>
+    <text x="42" y="103" font-family="Manrope, Inter, sans-serif" font-size="14" font-weight="700" fill="#f8fbff">Antigravity Cron</text>
+    <text x="42" y="123" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" fill="#bfd7f8">Sun 09:00 SGT</text>
+    <text x="42" y="140" font-family="Inter, sans-serif" font-size="10.5" fill="#9ec0ed">7-day lookback window</text>
+
+    <rect x="28" y="198" width="170" height="108" rx="12" fill="#091a38" stroke="#93c5fd" stroke-opacity="0.32" stroke-width="1.2"/>
+    <text x="42" y="220" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" fill="#93c5fd">SOURCE CHANNEL</text>
+    <text x="42" y="243" font-family="Manrope, Inter, sans-serif" font-size="14" font-weight="700" fill="#f8fbff">@aiDotEngineer</text>
+    <text x="42" y="264" font-family="Inter, sans-serif" font-size="11" fill="#bfd7f8">AI Engineer YouTube</text>
+    <text x="42" y="282" font-family="Inter, sans-serif" font-size="10.5" fill="#9ec0ed">Talks, demos &amp; keynotes</text>
+
+    <rect x="28" y="340" width="170" height="68" rx="11" fill="#07152e" stroke="#93c5fd" stroke-opacity="0.2" stroke-width="1"/>
+    <text x="42" y="364" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" fill="#93c5fd">AUTH &amp; SECRETS</text>
+    <text x="42" y="384" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" fill="#e2eeff">x-goog-api-key</text>
+    <text x="42" y="399" font-family="Inter, sans-serif" font-size="10" fill="#9ec0ed">Network secret · never logged</text>
+  </g>
+
+  <!-- Stage 2 Nodes -->
+  <g>
+    <rect x="258" y="58" width="204" height="96" rx="12" fill="#0b2047" stroke="#38bdf8" stroke-opacity="0.68" stroke-width="1.4"/>
+    <text x="272" y="80" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" fill="#7dd3fc">PRIMARY FEED</text>
+    <text x="272" y="103" font-family="Manrope, Inter, sans-serif" font-size="14" font-weight="700" fill="#f8fbff">YouTube Atom RSS</text>
+    <text x="272" y="123" font-family="Inter, sans-serif" font-size="11" fill="#bfd7f8">Authoritative channel feed</text>
+    <text x="272" y="140" font-family="Inter, sans-serif" font-size="10.5" fill="#9ec0ed">Exact titles &amp; timestamps</text>
+
+    <rect x="258" y="188" width="204" height="94" rx="12" fill="#091a38" stroke="#93c5fd" stroke-opacity="0.52" stroke-width="1.2" stroke-dasharray="5 4"/>
+    <text x="272" y="210" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" fill="#93c5fd">FALLBACK &amp; OVERFLOW</text>
+    <text x="272" y="233" font-family="Manrope, Inter, sans-serif" font-size="14" font-weight="700" fill="#f8fbff">Gemini Google Search</text>
+    <text x="272" y="253" font-family="Inter, sans-serif" font-size="11" fill="#bfd7f8">Grounded video lookup</text>
+    <text x="272" y="270" font-family="Inter, sans-serif" font-size="10.5" fill="#9ec0ed">Triggers on RSS error / ≥15</text>
+
+    <rect x="258" y="320" width="204" height="88" rx="12" fill="#091a38" stroke="#60a5fa" stroke-opacity="0.4" stroke-width="1.2"/>
+    <text x="272" y="342" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" fill="#7dd3fc">IDEMPOTENT FILTER</text>
+    <text x="272" y="365" font-family="Manrope, Inter, sans-serif" font-size="14" font-weight="700" fill="#f8fbff">Deduplicate Queue</text>
+    <text x="272" y="385" font-family="Inter, sans-serif" font-size="11" fill="#bfd7f8">Skip archived video_ids</text>
+  </g>
+
+  <!-- Stage 3 Nodes -->
+  <g>
+    <rect x="526" y="58" width="254" height="76" rx="12" fill="#0b2047" stroke="#38bdf8" stroke-opacity="0.72" stroke-width="1.4"/>
+    <rect x="538" y="69" width="48" height="17" rx="8.5" fill="#0284c7" fill-opacity="0.35" stroke="#38bdf8" stroke-opacity="0.6"/>
+    <text x="562" y="81" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" font-weight="600" fill="#e0f2fe">TIER 1</text>
+    <text x="768" y="81" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" fill="#7dd3fc">PRIMARY</text>
+    <text x="538" y="106" font-family="Manrope, Inter, sans-serif" font-size="13.5" font-weight="700" fill="#f8fbff">YouTube Transcript Layer</text>
+    <text x="538" y="123" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" fill="#bfd7f8">content_layers: ["transcript"]</text>
+
+    <rect x="526" y="156" width="254" height="74" rx="12" fill="#091a38" stroke="#60a5fa" stroke-opacity="0.52" stroke-width="1.2" stroke-dasharray="5 4"/>
+    <rect x="538" y="167" width="48" height="17" rx="8.5" fill="#1d4ed8" fill-opacity="0.32" stroke="#60a5fa" stroke-opacity="0.55"/>
+    <text x="562" y="179" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" font-weight="600" fill="#dbeafe">TIER 2</text>
+    <text x="768" y="179" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" fill="#93c5fd">FALLBACK</text>
+    <text x="538" y="203" font-family="Manrope, Inter, sans-serif" font-size="13.5" font-weight="700" fill="#f8fbff">Native YouTube Video URI</text>
+    <text x="538" y="220" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" fill="#bfd7f8">gemini-youtube-video</text>
+
+    <rect x="526" y="252" width="254" height="74" rx="12" fill="#091a38" stroke="#93c5fd" stroke-opacity="0.46" stroke-width="1.2" stroke-dasharray="5 4"/>
+    <rect x="538" y="263" width="48" height="17" rx="8.5" fill="#1e3a8a" fill-opacity="0.38" stroke="#93c5fd" stroke-opacity="0.5"/>
+    <text x="562" y="275" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" font-weight="600" fill="#dbeafe">TIER 3</text>
+    <text x="768" y="275" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" fill="#93c5fd">FALLBACK</text>
+    <text x="538" y="299" font-family="Manrope, Inter, sans-serif" font-size="13.5" font-weight="700" fill="#f8fbff">Local Caption Extraction</text>
+    <text x="538" y="316" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" fill="#bfd7f8">youtube-transcript-api → text</text>
+
+    <rect x="526" y="348" width="254" height="64" rx="12" fill="url(#diag-accent-node)" stroke="#93c5fd" stroke-opacity="0.55" stroke-width="1.2"/>
+    <text x="540" y="373" font-family="Manrope, Inter, sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">Structured JSON Schema</text>
+    <text x="540" y="393" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" fill="#e0f2fe">gemini-helium · VideoSummary</text>
+  </g>
+
+  <!-- Stage 4 Nodes -->
+  <g>
+    <rect x="844" y="58" width="206" height="96" rx="12" fill="#091a38" stroke="#60a5fa" stroke-opacity="0.45" stroke-width="1.2"/>
+    <text x="858" y="80" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" fill="#7dd3fc">CANONICAL ARCHIVE</text>
+    <text x="858" y="103" font-family="Manrope, Inter, sans-serif" font-size="14" font-weight="700" fill="#f8fbff">Markdown &amp; YAML</text>
+    <text x="858" y="123" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" fill="#bfd7f8">/&lt;date&gt;/&lt;slug&gt;.md</text>
+    <text x="858" y="140" font-family="Inter, sans-serif" font-size="10.5" fill="#9ec0ed">Updates root INDEX.md</text>
+
+    <rect x="844" y="188" width="206" height="94" rx="12" fill="#091a38" stroke="#60a5fa" stroke-opacity="0.45" stroke-width="1.2"/>
+    <text x="858" y="210" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" fill="#7dd3fc">STATIC COMPILER</text>
+    <text x="858" y="233" font-family="Manrope, Inter, sans-serif" font-size="14" font-weight="700" fill="#f8fbff">site_builder.py</text>
+    <text x="858" y="253" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" fill="#bfd7f8">HTML · feed.xml · JSON</text>
+    <text x="858" y="270" font-family="Inter, sans-serif" font-size="10.5" fill="#9ec0ed">Compiles directly to docs/</text>
+
+    <rect x="844" y="320" width="206" height="88" rx="12" fill="#0b2047" stroke="#38bdf8" stroke-opacity="0.72" stroke-width="1.4"/>
+    <text x="858" y="342" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" fill="#7dd3fc">LIVE SITE</text>
+    <text x="858" y="365" font-family="Manrope, Inter, sans-serif" font-size="14" font-weight="700" fill="#f8fbff">GitHub Pages</text>
+    <text x="858" y="385" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" fill="#e0f2fe">main → / · dev → /dev/</text>
+  </g>
+
+  <!-- Primary Flow Connectors -->
+  <g fill="none" stroke="#38bdf8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 113 154 V 192" marker-end="url(#arrow-primary)"/>
+    <path d="M 198 252 H 222 Q 227 252 227 247 V 111 Q 227 106 232 106 H 252" marker-end="url(#arrow-primary)"/>
+    <path d="M 360 282 V 314" marker-end="url(#arrow-primary)"/>
+    <path d="M 462 364 H 489 Q 494 364 494 359 V 101 Q 494 96 499 96 H 520" marker-end="url(#arrow-primary)"/>
+    <path d="M 653 326 V 342" marker-end="url(#arrow-primary)"/>
+    <path d="M 780 380 H 807 Q 812 380 812 375 V 111 Q 812 106 817 106 H 838" marker-end="url(#arrow-primary)"/>
+    <path d="M 947 154 V 182" marker-end="url(#arrow-primary)"/>
+    <path d="M 947 282 V 314" marker-end="url(#arrow-primary)"/>
+  </g>
+
+  <!-- Fallback / Secondary Connectors -->
+  <g fill="none" stroke="#93c5fd" stroke-width="1.4" stroke-dasharray="4 3.5" stroke-linecap="round">
+    <path d="M 227 235 H 252" marker-end="url(#arrow-fallback)"/>
+    <path d="M 360 154 V 182" marker-end="url(#arrow-fallback)"/>
+    <path d="M 653 134 V 150" marker-end="url(#arrow-fallback)"/>
+    <path d="M 653 230 V 246" marker-end="url(#arrow-fallback)"/>
+  </g>
+</svg>"""
+
+
+def _render_how_it_works_html(
+    docs: list[SummaryDocument],
+    *,
+    repo_url: str,
+    channel_url: str,
+    generated_at: str,
+) -> str:
+    prefix = "../"
+    model_counts: Counter[str] = Counter()
+    method_counts: Counter[str] = Counter()
+    for doc in docs:
+        model_counts[doc.model or "gemini-helium"] += 1
+        method_counts[doc.method or "gemini-youtube-transcript"] += 1
+
+    primary_model = model_counts.most_common(1)[0][0] if model_counts else "gemini-helium"
+    methods_summary = (
+        ", ".join(f"{count}× {method}" for method, count in method_counts.most_common())
+        if method_counts
+        else "Pending first run"
+    )
+
+    if docs:
+        rows_html: list[str] = []
+        for doc in docs:
+            detail_href = f"{prefix}{doc.date_folder}/{doc.slug}/index.html"
+            raw_md_url = f"{repo_url.rstrip('/')}/blob/main/{doc.relative_path}"
+            summarized_short = doc.summarized_at[:19].replace("T", " ") + " UTC" if doc.summarized_at else "—"
+            rows_html.append(
+                f"""<tr>
+  <td class="mono-cell">{_esc(doc.published_date)}</td>
+  <td><a href="{_esc(detail_href)}">{_esc(doc.title)}</a></td>
+  <td class="mono-cell">{_esc(doc.model or "gemini-helium")}</td>
+  <td class="mono-cell">{_esc(doc.method or "transcript")}</td>
+  <td class="mono-cell">{_esc(summarized_short)}</td>
+  <td class="mono-cell"><a href="{_esc(raw_md_url)}" target="_blank" rel="noopener noreferrer">.md ↗</a></td>
+</tr>"""
+            )
+        provenance_table_html = f"""<div class="provenance-table-wrap">
+  <table>
+    <caption>Extraction model, pipeline tier, and synthesis timestamp recorded in each talk's YAML frontmatter.</caption>
+    <thead>
+      <tr>
+        <th scope="col">Published</th>
+        <th scope="col">Talk</th>
+        <th scope="col">Model</th>
+        <th scope="col">Pipeline Tier</th>
+        <th scope="col">Synthesized</th>
+        <th scope="col">Source</th>
+      </tr>
+    </thead>
+    <tbody>
+      {"".join(rows_html)}
+    </tbody>
+  </table>
+</div>"""
+    else:
+        provenance_table_html = (
+            "<p>No talk summaries have been archived yet. Enable the weekly Antigravity automation "
+            "(Sundays 09:00 SGT) with <code>GEMINI_API_KEY</code> to populate the archive.</p>"
+        )
+
+    diagram_svg = _render_pipeline_diagram_svg()
+
+    main_html = f"""<nav class="breadcrumb" aria-label="Breadcrumbs" id="top">
+  <ol>
+    <li><a href="{prefix}index.html">Overview</a></li>
+    <li><a href="#top" aria-current="page">How It Works</a></li>
+  </ol>
+</nav>
+
+<section class="pipeline-hero-bento">
+  <header class="bento-card bento-card--ice pipeline-intro-card reveal-card" style="--reveal-delay: 0ms;">
+    <div>
+      <span class="hero-kicker">Architecture &amp; Provenance</span>
+      <h1>How the Digest Is Derived.</h1>
+      <p class="hero-lead">
+        New talks from <a href="{_esc(channel_url)}" target="_blank" rel="noopener noreferrer">AI Engineer</a>
+        are discovered and synthesized every week with the Gemini Interactions API into structured architectures,
+        workflows, and engineering takeaways—keeping the main page strictly focused on the talks themselves.
+      </p>
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{prefix}index.html">← Back to talk notes</a>
+      <a class="btn btn-secondary" href="{_esc(repo_url)}" target="_blank" rel="noopener noreferrer">Inspect source on GitHub ↗</a>
+    </div>
+  </header>
+
+  <aside class="bento-card bento-card--navy pipeline-specs-card reveal-card" style="--reveal-delay: 70ms;" aria-label="Pipeline specifications">
+    <span class="specs-heading">Pipeline Specifications</span>
+    <dl class="spec-list">
+      <div class="spec-row">
+        <dt>Orchestrator</dt>
+        <dd>Google Antigravity</dd>
+      </div>
+      <div class="spec-row">
+        <dt>Schedule</dt>
+        <dd>Sun 09:00 SGT (Weekly)</dd>
+      </div>
+      <div class="spec-row">
+        <dt>Synthesis</dt>
+        <dd>Gemini Interactions · 3-Tier</dd>
+      </div>
+      <div class="spec-row">
+        <dt>Default Model</dt>
+        <dd>{_esc(primary_model)}</dd>
+      </div>
+      <div class="spec-row">
+        <dt>Last Build</dt>
+        <dd>{_esc(generated_at)} UTC</dd>
+      </div>
+    </dl>
+  </aside>
+</section>
+
+<section class="diagram-section">
+  <div class="bento-card bento-card--navy diagram-card reveal-card" style="--reveal-delay: 110ms;">
+    <div class="diagram-header">
+      <div>
+        <span class="diagram-kicker">Visual Architecture</span>
+        <h2>From YouTube Talk to Structured Notes</h2>
+      </div>
+      <div class="diagram-legend" aria-hidden="true">
+        <span class="legend-item"><span class="legend-swatch"></span>Primary flow</span>
+        <span class="legend-item"><span class="legend-swatch legend-swatch--dashed"></span>Resilient fallback</span>
+      </div>
+    </div>
+    <figure class="diagram-figure">
+      <div class="diagram-scroll">
+        {diagram_svg}
+      </div>
+      <figcaption class="diagram-caption">
+        End-to-end weekly derivation pipeline: Antigravity runs hybrid RSS + Google Search discovery, routes each unseen
+        <code>@aiDotEngineer</code> video through a 3-tier Gemini Interactions synthesis waterfall validated by a Pydantic JSON schema,
+        archives canonical Markdown files, and compiles static HTML, Atom RSS, and JSON artifacts directly into <code>docs/</code>.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="stages-section">
+  <div class="section-intro">
+    <h2>Pipeline Stages</h2>
+    <span class="week-code">4 deterministic phases</span>
+  </div>
+  <div class="bento-grid">
+    <article class="bento-card bento-card--ice stage-card bento-span-6 reveal-card" style="--reveal-delay: 0ms;">
+      <span class="stage-num">Stage 01 · Hybrid Discovery</span>
+      <h3>YouTube Atom RSS + Search Grounding</h3>
+      <p>
+        Every Sunday at 09:00 SGT (<code>CRON_TZ=Asia/Singapore</code>), the pipeline checks the trailing 7-day window
+        for new <code>@aiDotEngineer</code> uploads.
+      </p>
+      <ul class="stage-list">
+        <li>Reads YouTube&rsquo;s authoritative Atom RSS feed first for exact titles, video IDs, and UTC publish timestamps.</li>
+        <li>Automatically invokes Gemini Google Search grounding if RSS fails or hits the 15-item cap during conference drops.</li>
+        <li>Deduplicates against existing <code>video_id</code> frontmatter across <code>/&lt;YYYY-MM-DD&gt;/*.md</code> so runs remain idempotent.</li>
+      </ul>
+    </article>
+
+    <article class="bento-card bento-card--navy stage-card bento-span-6 reveal-card" style="--reveal-delay: 60ms;">
+      <span class="stage-num">Stage 02 · Resilient Synthesis</span>
+      <h3>3-Tier Gemini Interactions Waterfall</h3>
+      <p>
+        Each unseen talk is analyzed with exponential-backoff retries through <code>gemini-helium</code> using strict
+        structured JSON output enforcement.
+      </p>
+      <ol class="tier-ladder">
+        <li class="tier-step">
+          <div class="tier-step-head"><strong>Tier 1 · YouTube Transcript Layer</strong><span>gemini-youtube-transcript</span></div>
+          <span class="tier-step-desc">Passes the YouTube URI natively with <code>content_layers: ["transcript"]</code> for fast, high-fidelity extraction.</span>
+        </li>
+        <li class="tier-step">
+          <div class="tier-step-head"><strong>Tier 2 · Native Video Understanding</strong><span>gemini-youtube-video</span></div>
+          <span class="tier-step-desc">Falls back to full native YouTube URI video ingestion if the transcript layer is unavailable.</span>
+        </li>
+        <li class="tier-step">
+          <div class="tier-step-head"><strong>Tier 3 · Local Caption Fallback</strong><span>transcript-text-fallback</span></div>
+          <span class="tier-step-desc">Fetches captions locally via <code>youtube-transcript-api</code> and synthesizes directly from text.</span>
+        </li>
+      </ol>
+    </article>
+
+    <article class="bento-card bento-card--ice stage-card bento-span-6 reveal-card" style="--reveal-delay: 110ms;">
+      <span class="stage-num">Stage 03 · Canonical Markdown</span>
+      <h3>Schema-Validated Archive</h3>
+      <p>
+        Gemini outputs are validated against a Pydantic <code>VideoSummary</code> contract before anything is written to Git.
+      </p>
+      <ul class="stage-list">
+        <li>Extracts speakers, TL;DR thesis, 5&ndash;8 timestamped learning points, stack &amp; tools, highlight table, and actionable takeaways.</li>
+        <li>Persists human-readable Markdown with YAML frontmatter at <code>/&lt;YYYY-MM-DD&gt;/&lt;video-slug&gt;.md</code>.</li>
+        <li>Regenerates the root <code>INDEX.md</code> weekly lookup table alongside every commit.</li>
+      </ul>
+    </article>
+
+    <article class="bento-card bento-card--ice stage-card bento-span-6 reveal-card" style="--reveal-delay: 150ms;">
+      <span class="stage-num">Stage 04 · Static Publishing</span>
+      <h3>Zero-Dependency Site Compiler</h3>
+      <p>
+        <code>site_builder.py</code> compiles the Markdown archive into static pages with zero runtime frameworks or trackers.
+      </p>
+      <ul class="stage-list">
+        <li>Generates the main overview, per-talk note pages, raw <code>.md</code> copies, Atom <code>feed.xml</code>, and <code>summaries.json</code>.</li>
+        <li>Publishes <code>main</code> directly from <code>/docs</code> at the root URL and previews <code>dev</code> automatically at <code>/dev/</code>.</li>
+        <li>Verified with <code>pytest -q</code> before every push and pull request.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section aria-labelledby="provenance-heading">
+  <div class="bento-card bento-card--ice provenance-card reveal-card" style="--reveal-delay: 160ms;">
+    <div class="section-intro" style="margin-block-end: 0;">
+      <h2 id="provenance-heading">Archive Provenance &amp; Build Telemetry</h2>
+      <span class="week-code">Built {_esc(generated_at)} UTC</span>
+    </div>
+    <div class="provenance-stats">
+      <span class="stat-pill"><span>Archived Talks</span><strong>{len(docs)}</strong></span>
+      <span class="stat-pill"><span>Primary Model</span><strong>{_esc(primary_model)}</strong></span>
+      <span class="stat-pill"><span>Extraction Tiers</span><strong>{_esc(methods_summary)}</strong></span>
+    </div>
+    {provenance_table_html}
+    <div class="provenance-links">
+      <span>Machine-readable artifacts compiled alongside HTML pages:</span>
+      <div class="provenance-link-group">
+        <a href="{prefix}summaries.json">summaries.json</a>
+        <a href="{prefix}feed.xml">feed.xml (Atom)</a>
+        <a href="{_esc(repo_url)}" target="_blank" rel="noopener noreferrer">Markdown Archive &amp; Source ↗</a>
+      </div>
+    </div>
+  </div>
+</section>"""
+
+    return _render_page_shell(
+        title="How It Works — AI Engineer Digest",
+        description="Visual architecture diagram and provenance metadata showing how AI Engineer Digest derives structured notes from @aiDotEngineer talks.",
+        prefix=prefix,
+        main_html=main_html,
+        repo_url=repo_url,
+        channel_url=channel_url,
+        active_page="how-it-works",
     )
 
 
@@ -2730,8 +3603,8 @@ def _render_atom_feed(
 
     return f"""<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-  <title>AI Engineer Digest — Weekly YouTube Summaries</title>
-  <subtitle>Weekly transcript learning points from @aiDotEngineer powered by Gemini API.</subtitle>
+  <title>AI Engineer Digest — Talk Notes &amp; Takeaways</title>
+  <subtitle>Structured engineering notes and key takeaways from @aiDotEngineer talks.</subtitle>
   <id>{_esc(base)}/feed.xml</id>
   <link href="{_esc(base)}/feed.xml" rel="self"/>
   <link href="{_esc(base)}/"/>
@@ -2773,14 +3646,24 @@ def build_site(
     generated_at = now_utc.strftime("%Y-%m-%d %H:%M")
     generated_iso = now_utc.isoformat()
 
-    # Main overview page
+    # Main overview page (strictly derived AI Engineer talk content)
     index_html = _render_index_html(
+        docs,
+        repo_url=repo_url,
+        channel_url=channel_url,
+    )
+    (output_dir / "index.html").write_text(index_html, encoding="utf-8")
+
+    # Dedicated pipeline architecture & metadata page
+    how_dir = output_dir / "how-it-works"
+    how_dir.mkdir(parents=True, exist_ok=True)
+    how_html = _render_how_it_works_html(
         docs,
         repo_url=repo_url,
         channel_url=channel_url,
         generated_at=generated_at,
     )
-    (output_dir / "index.html").write_text(index_html, encoding="utf-8")
+    (how_dir / "index.html").write_text(how_html, encoding="utf-8")
 
     # Individual summary pages + raw markdown copies for direct linking
     for idx, doc in enumerate(docs):
@@ -2795,7 +3678,6 @@ def build_site(
             next_doc=next_doc,
             repo_url=repo_url,
             channel_url=channel_url,
-            generated_at=generated_at,
         )
         (page_dir / "index.html").write_text(detail_html, encoding="utf-8")
 

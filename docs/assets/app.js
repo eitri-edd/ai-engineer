@@ -93,8 +93,8 @@
     const hasFilters = Boolean(query || activeTag || selectedWeek);
     if (resultsCount) {
       resultsCount.textContent = hasFilters
-        ? `Showing ${visibleCount} of ${cards.length} summaries`
-        : `${cards.length} ${cards.length === 1 ? "summary" : "summaries"} archived`;
+        ? `Showing ${visibleCount} of ${cards.length} talks`
+        : `${cards.length} ${cards.length === 1 ? "talk" : "talks"}`;
     }
     if (clearBtn) {
       clearBtn.hidden = !hasFilters;

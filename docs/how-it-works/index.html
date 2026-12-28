@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+try {
+  var saved = localStorage.getItem("color-scheme");
+  if (saved === "light" || saved === "dark") {
+    document.querySelector('meta[name="color-scheme"]').content = saved;
+  }
+} catch (e) {}
+</script>
+  <title>How It Works — AI Engineer Digest</title>
+  <meta name="description" content="Visual architecture diagram and provenance metadata showing how AI Engineer Digest derives structured notes from @aiDotEngineer talks.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%2307142B'/%3E%3Cstop offset='60%25' stop-color='%231D4ED8'/%3E%3Cstop offset='100%25' stop-color='%2338BDF8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z' fill='%23F8FBFF'/%3E%3C/svg%3E">
+  <link rel="alternate" type="application/atom+xml" title="AI Engineer Digest Atom Feed" href="../feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+  <a class="skip-link visually-hidden" href="#main-content">Skip to main content</a>
+  <div class="container header-inner">
+    <a class="brand" href="../index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="brand-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#07142B"/>
+            <stop offset="55%" stop-color="#1D4ED8"/>
+            <stop offset="100%" stop-color="#38BDF8"/>
+          </linearGradient>
+        </defs>
+        <rect width="32" height="32" rx="9" fill="url(#brand-grad)"/>
+        <path d="M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z" fill="#F8FBFF"/>
+        <circle cx="16" cy="22.8" r="2" fill="#93C5FD"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-title">AI Engineer Digest</span>
+        <span class="brand-sub">@aiDotEngineer</span>
+      </span>
+    </a>
+    <nav class="header-nav" aria-label="Primary">
+      <a class="nav-link" href="../index.html">Overview</a>
+      <a class="nav-link" href="../how-it-works/index.html" aria-current="page">How It Works</a>
+      <a class="nav-link" href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a class="nav-link" href="../feed.xml">RSS</a>
+      <a class="nav-link" href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme">
+        <span class="icon-to-dark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span>Dark</span>
+        </span>
+        <span class="icon-to-light">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <span>Light</span>
+        </span>
+      </button>
+    </nav>
+  </div>
+</header>
+  <main id="main-content" class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumbs" id="top">
+  <ol>
+    <li><a href="../index.html">Overview</a></li>
+    <li><a href="#top" aria-current="page">How It Works</a></li>
+  </ol>
+</nav>
+
+<section class="pipeline-hero-bento">
+  <header class="bento-card bento-card--ice pipeline-intro-card reveal-card" style="--reveal-delay: 0ms;">
+    <div>
+      <span class="hero-kicker">Architecture &amp; Provenance</span>
+      <h1>How the Digest Is Derived.</h1>
+      <p class="hero-lead">
+        New talks from <a href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">AI Engineer</a>
+        are discovered and synthesized every week with the Gemini Interactions API into structured architectures,
+        workflows, and engineering takeaways—keeping the main page strictly focused on the talks themselves.
+      </p>
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="../index.html">← Back to talk notes</a>
+      <a class="btn btn-secondary" href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">Inspect source on GitHub ↗</a>
+    </div>
+  </header>
+
+  <aside class="bento-card bento-card--navy pipeline-specs-card reveal-card" style="--reveal-delay: 70ms;" aria-label="Pipeline specifications">
+    <span class="specs-heading">Pipeline Specifications</span>
+    <dl class="spec-list">
+      <div class="spec-row">
+        <dt>Orchestrator</dt>
+        <dd>Google Antigravity</dd>
+      </div>
+      <div class="spec-row">
+        <dt>Schedule</dt>
+        <dd>Sun 09:00 SGT (Weekly)</dd>
+      </div>
+      <div class="spec-row">
+        <dt>Synthesis</dt>
+        <dd>Gemini Interactions · 3-Tier</dd>
+      </div>
+      <div class="spec-row">
+        <dt>Default Model</dt>
+        <dd>gemini-helium</dd>
+      </div>
+      <div class="spec-row">
+        <dt>Last Build</dt>
+        <dd>2026-12-28 03:00 UTC</dd>
+      </div>
+    </dl>
+  </aside>
+</section>
+
+<section class="diagram-section">
+  <div class="bento-card bento-card--navy diagram-card reveal-card" style="--reveal-delay: 110ms;">
+    <div class="diagram-header">
+      <div>
+        <span class="diagram-kicker">Visual Architecture</span>
+        <h2>From YouTube Talk to Structured Notes</h2>
+      </div>
+      <div class="diagram-legend" aria-hidden="true">
+        <span class="legend-item"><span class="legend-swatch"></span>Primary flow</span>
+        <span class="legend-item"><span class="legend-swatch legend-swatch--dashed"></span>Resilient fallback</span>
+      </div>
+    </div>
+    <figure class="diagram-figure">
+      <div class="diagram-scroll">
+        <svg class="pipeline-svg" viewBox="0 0 1080 444" role="img" aria-labelledby="pipeline-svg-title pipeline-svg-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="pipeline-svg-title">AI Engineer Digest Content Derivation Pipeline</title>
+  <desc id="pipeline-svg-desc">Four-stage architecture flowchart: Stage 1 weekly Antigravity cron trigger monitoring the @aiDotEngineer YouTube channel; Stage 2 hybrid discovery combining YouTube Atom RSS with Gemini Google Search fallback and video ID deduplication; Stage 3 three-tier Gemini Interactions API synthesis using gemini-helium (Tier 1 YouTube transcript layer, Tier 2 native YouTube video URI, Tier 3 local caption fallback) producing a validated Pydantic JSON schema; Stage 4 canonical Markdown archival, static site compilation into docs, and GitHub Pages publishing.</desc>
+  <defs>
+    <linearGradient id="diag-bg" x1="0" y1="0" x2="1080" y2="444" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#061226"/>
+      <stop offset="55%" stop-color="#0b1f44"/>
+      <stop offset="100%" stop-color="#112f66"/>
+    </linearGradient>
+    <radialGradient id="diag-glow" cx="85%" cy="15%" r="55%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="diag-accent-node" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1d4ed8"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <marker id="arrow-primary" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrow-fallback" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#93c5fd"/>
+    </marker>
+  </defs>
+
+  <rect width="1080" height="444" rx="16" fill="url(#diag-bg)"/>
+  <rect width="1080" height="444" rx="16" fill="url(#diag-glow)"/>
+
+  <!-- Stage Lanes -->
+  <g fill="#0e244d" fill-opacity="0.46" stroke="#93c5fd" stroke-opacity="0.16" stroke-width="1">
+    <rect x="16" y="14" width="194" height="416" rx="14"/>
+    <rect x="244" y="14" width="232" height="416" rx="14"/>
+    <rect x="512" y="14" width="282" height="416" rx="14"/>
+    <rect x="830" y="14" width="234" height="416" rx="14"/>
+  </g>
+
+  <!-- Stage Lane Titles -->
+  <g font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="600" letter-spacing="0.8" fill="#93c5fd">
+    <text x="30" y="38">01 · TRIGGER</text>
+    <text x="258" y="38">02 · HYBRID DISCOVERY</text>
+    <text x="526" y="38">03 · 3-TIER GEMINI SYNTHESIS</text>
+    <text x="844" y="38">04 · ARCHIVE &amp; PUBLISH</text>
+  </g>
+
+  <!-- Stage 1 Nodes -->
+  <g>
+    <rect x="28" y="58" width="170" height="96" rx="12" fill="#091a38" stroke="#60a5fa" stroke-opacity="0.42" stroke-width="1.2"/>
+    <text x="42" y="80" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" fill="#7dd3fc">WEEKLY SCHEDULE</text>
+    <text x="42" y="103" font-family="Manrope, Inter, sans-serif" font-size="14" font-weight="700" fill="#f8fbff">Antigravity Cron</text>
+    <text x="42" y="123" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" fill="#bfd7f8">Sun 09:00 SGT</text>
+    <text x="42" y="140" font-family="Inter, sans-serif" font-size="10.5" fill="#9ec0ed">7-day lookback window</text>
+
+    <rect x="28" y="198" width="170" height="108" rx="12" fill="#091a38" stroke="#93c5fd" stroke-opacity="0.32" stroke-width="1.2"/>
+    <text x="42" y="220" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" fill="#93c5fd">SOURCE CHANNEL</text>
+    <text x="42" y="243" font-family="Manrope, Inter, sans-serif" font-size="14" font-weight="700" fill="#f8fbff">@aiDotEngineer</text>
+    <text x="42" y="264" font-family="Inter, sans-serif" font-size="11" fill="#bfd7f8">AI Engineer YouTube</text>
+    <text x="42" y="282" font-family="Inter, sans-serif" font-size="10.5" fill="#9ec0ed">Talks, demos &amp; keynotes</text>
+
+    <rect x="28" y="340" width="170" height="68" rx="11" fill="#07152e" stroke="#93c5fd" stroke-opacity="0.2" stroke-width="1"/>
+    <text x="42" y="364" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" fill="#93c5fd">AUTH &amp; SECRETS</text>
+    <text x="42" y="384" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" fill="#e2eeff">x-goog-api-key</text>
+    <text x="42" y="399" font-family="Inter, sans-serif" font-size="10" fill="#9ec0ed">Network secret · never logged</text>
+  </g>
+
+  <!-- Stage 2 Nodes -->
+  <g>
+    <rect x="258" y="58" width="204" height="96" rx="12" fill="#0b2047" stroke="#38bdf8" stroke-opacity="0.68" stroke-width="1.4"/>
+    <text x="272" y="80" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" fill="#7dd3fc">PRIMARY FEED</text>
+    <text x="272" y="103" font-family="Manrope, Inter, sans-serif" font-size="14" font-weight="700" fill="#f8fbff">YouTube Atom RSS</text>
+    <text x="272" y="123" font-family="Inter, sans-serif" font-size="11" fill="#bfd7f8">Authoritative channel feed</text>
+    <text x="272" y="140" font-family="Inter, sans-serif" font-size="10.5" fill="#9ec0ed">Exact titles &amp; timestamps</text>
+
+    <rect x="258" y="188" width="204" height="94" rx="12" fill="#091a38" stroke="#93c5fd" stroke-opacity="0.52" stroke-width="1.2" stroke-dasharray="5 4"/>
+    <text x="272" y="210" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" fill="#93c5fd">FALLBACK &amp; OVERFLOW</text>
+    <text x="272" y="233" font-family="Manrope, Inter, sans-serif" font-size="14" font-weight="700" fill="#f8fbff">Gemini Google Search</text>
+    <text x="272" y="253" font-family="Inter, sans-serif" font-size="11" fill="#bfd7f8">Grounded video lookup</text>
+    <text x="272" y="270" font-family="Inter, sans-serif" font-size="10.5" fill="#9ec0ed">Triggers on RSS error / ≥15</text>
+
+    <rect x="258" y="320" width="204" height="88" rx="12" fill="#091a38" stroke="#60a5fa" stroke-opacity="0.4" stroke-width="1.2"/>
+    <text x="272" y="342" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" fill="#7dd3fc">IDEMPOTENT FILTER</text>
+    <text x="272" y="365" font-family="Manrope, Inter, sans-serif" font-size="14" font-weight="700" fill="#f8fbff">Deduplicate Queue</text>
+    <text x="272" y="385" font-family="Inter, sans-serif" font-size="11" fill="#bfd7f8">Skip archived video_ids</text>
+  </g>
+
+  <!-- Stage 3 Nodes -->
+  <g>
+    <rect x="526" y="58" width="254" height="76" rx="12" fill="#0b2047" stroke="#38bdf8" stroke-opacity="0.72" stroke-width="1.4"/>
+    <rect x="538" y="69" width="48" height="17" rx="8.5" fill="#0284c7" fill-opacity="0.35" stroke="#38bdf8" stroke-opacity="0.6"/>
+    <text x="562" y="81" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" font-weight="600" fill="#e0f2fe">TIER 1</text>
+    <text x="768" y="81" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" fill="#7dd3fc">PRIMARY</text>
+    <text x="538" y="106" font-family="Manrope, Inter, sans-serif" font-size="13.5" font-weight="700" fill="#f8fbff">YouTube Transcript Layer</text>
+    <text x="538" y="123" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" fill="#bfd7f8">content_layers: ["transcript"]</text>
+
+    <rect x="526" y="156" width="254" height="74" rx="12" fill="#091a38" stroke="#60a5fa" stroke-opacity="0.52" stroke-width="1.2" stroke-dasharray="5 4"/>
+    <rect x="538" y="167" width="48" height="17" rx="8.5" fill="#1d4ed8" fill-opacity="0.32" stroke="#60a5fa" stroke-opacity="0.55"/>
+    <text x="562" y="179" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" font-weight="600" fill="#dbeafe">TIER 2</text>
+    <text x="768" y="179" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" fill="#93c5fd">FALLBACK</text>
+    <text x="538" y="203" font-family="Manrope, Inter, sans-serif" font-size="13.5" font-weight="700" fill="#f8fbff">Native YouTube Video URI</text>
+    <text x="538" y="220" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" fill="#bfd7f8">gemini-youtube-video</text>
+
+    <rect x="526" y="252" width="254" height="74" rx="12" fill="#091a38" stroke="#93c5fd" stroke-opacity="0.46" stroke-width="1.2" stroke-dasharray="5 4"/>
+    <rect x="538" y="263" width="48" height="17" rx="8.5" fill="#1e3a8a" fill-opacity="0.38" stroke="#93c5fd" stroke-opacity="0.5"/>
+    <text x="562" y="275" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" font-weight="600" fill="#dbeafe">TIER 3</text>
+    <text x="768" y="275" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" fill="#93c5fd">FALLBACK</text>
+    <text x="538" y="299" font-family="Manrope, Inter, sans-serif" font-size="13.5" font-weight="700" fill="#f8fbff">Local Caption Extraction</text>
+    <text x="538" y="316" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" fill="#bfd7f8">youtube-transcript-api → text</text>
+
+    <rect x="526" y="348" width="254" height="64" rx="12" fill="url(#diag-accent-node)" stroke="#93c5fd" stroke-opacity="0.55" stroke-width="1.2"/>
+    <text x="540" y="373" font-family="Manrope, Inter, sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">Structured JSON Schema</text>
+    <text x="540" y="393" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" fill="#e0f2fe">gemini-helium · VideoSummary</text>
+  </g>
+
+  <!-- Stage 4 Nodes -->
+  <g>
+    <rect x="844" y="58" width="206" height="96" rx="12" fill="#091a38" stroke="#60a5fa" stroke-opacity="0.45" stroke-width="1.2"/>
+    <text x="858" y="80" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" fill="#7dd3fc">CANONICAL ARCHIVE</text>
+    <text x="858" y="103" font-family="Manrope, Inter, sans-serif" font-size="14" font-weight="700" fill="#f8fbff">Markdown &amp; YAML</text>
+    <text x="858" y="123" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" fill="#bfd7f8">/&lt;date&gt;/&lt;slug&gt;.md</text>
+    <text x="858" y="140" font-family="Inter, sans-serif" font-size="10.5" fill="#9ec0ed">Updates root INDEX.md</text>
+
+    <rect x="844" y="188" width="206" height="94" rx="12" fill="#091a38" stroke="#60a5fa" stroke-opacity="0.45" stroke-width="1.2"/>
+    <text x="858" y="210" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" fill="#7dd3fc">STATIC COMPILER</text>
+    <text x="858" y="233" font-family="Manrope, Inter, sans-serif" font-size="14" font-weight="700" fill="#f8fbff">site_builder.py</text>
+    <text x="858" y="253" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" fill="#bfd7f8">HTML · feed.xml · JSON</text>
+    <text x="858" y="270" font-family="Inter, sans-serif" font-size="10.5" fill="#9ec0ed">Compiles directly to docs/</text>
+
+    <rect x="844" y="320" width="206" height="88" rx="12" fill="#0b2047" stroke="#38bdf8" stroke-opacity="0.72" stroke-width="1.4"/>
+    <text x="858" y="342" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" fill="#7dd3fc">LIVE SITE</text>
+    <text x="858" y="365" font-family="Manrope, Inter, sans-serif" font-size="14" font-weight="700" fill="#f8fbff">GitHub Pages</text>
+    <text x="858" y="385" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" fill="#e0f2fe">main → / · dev → /dev/</text>
+  </g>
+
+  <!-- Primary Flow Connectors -->
+  <g fill="none" stroke="#38bdf8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 113 154 V 192" marker-end="url(#arrow-primary)"/>
+    <path d="M 198 252 H 222 Q 227 252 227 247 V 111 Q 227 106 232 106 H 252" marker-end="url(#arrow-primary)"/>
+    <path d="M 360 282 V 314" marker-end="url(#arrow-primary)"/>
+    <path d="M 462 364 H 489 Q 494 364 494 359 V 101 Q 494 96 499 96 H 520" marker-end="url(#arrow-primary)"/>
+    <path d="M 653 326 V 342" marker-end="url(#arrow-primary)"/>
+    <path d="M 780 380 H 807 Q 812 380 812 375 V 111 Q 812 106 817 106 H 838" marker-end="url(#arrow-primary)"/>
+    <path d="M 947 154 V 182" marker-end="url(#arrow-primary)"/>
+    <path d="M 947 282 V 314" marker-end="url(#arrow-primary)"/>
+  </g>
+
+  <!-- Fallback / Secondary Connectors -->
+  <g fill="none" stroke="#93c5fd" stroke-width="1.4" stroke-dasharray="4 3.5" stroke-linecap="round">
+    <path d="M 227 235 H 252" marker-end="url(#arrow-fallback)"/>
+    <path d="M 360 154 V 182" marker-end="url(#arrow-fallback)"/>
+    <path d="M 653 134 V 150" marker-end="url(#arrow-fallback)"/>
+    <path d="M 653 230 V 246" marker-end="url(#arrow-fallback)"/>
+  </g>
+</svg>
+      </div>
+      <figcaption class="diagram-caption">
+        End-to-end weekly derivation pipeline: Antigravity runs hybrid RSS + Google Search discovery, routes each unseen
+        <code>@aiDotEngineer</code> video through a 3-tier Gemini Interactions synthesis waterfall validated by a Pydantic JSON schema,
+        archives canonical Markdown files, and compiles static HTML, Atom RSS, and JSON artifacts directly into <code>docs/</code>.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="stages-section">
+  <div class="section-intro">
+    <h2>Pipeline Stages</h2>
+    <span class="week-code">4 deterministic phases</span>
+  </div>
+  <div class="bento-grid">
+    <article class="bento-card bento-card--ice stage-card bento-span-6 reveal-card" style="--reveal-delay: 0ms;">
+      <span class="stage-num">Stage 01 · Hybrid Discovery</span>
+      <h3>YouTube Atom RSS + Search Grounding</h3>
+      <p>
+        Every Sunday at 09:00 SGT (<code>CRON_TZ=Asia/Singapore</code>), the pipeline checks the trailing 7-day window
+        for new <code>@aiDotEngineer</code> uploads.
+      </p>
+      <ul class="stage-list">
+        <li>Reads YouTube&rsquo;s authoritative Atom RSS feed first for exact titles, video IDs, and UTC publish timestamps.</li>
+        <li>Automatically invokes Gemini Google Search grounding if RSS fails or hits the 15-item cap during conference drops.</li>
+        <li>Deduplicates against existing <code>video_id</code> frontmatter across <code>/&lt;YYYY-MM-DD&gt;/*.md</code> so runs remain idempotent.</li>
+      </ul>
+    </article>
+
+    <article class="bento-card bento-card--navy stage-card bento-span-6 reveal-card" style="--reveal-delay: 60ms;">
+      <span class="stage-num">Stage 02 · Resilient Synthesis</span>
+      <h3>3-Tier Gemini Interactions Waterfall</h3>
+      <p>
+        Each unseen talk is analyzed with exponential-backoff retries through <code>gemini-helium</code> using strict
+        structured JSON output enforcement.
+      </p>
+      <ol class="tier-ladder">
+        <li class="tier-step">
+          <div class="tier-step-head"><strong>Tier 1 · YouTube Transcript Layer</strong><span>gemini-youtube-transcript</span></div>
+          <span class="tier-step-desc">Passes the YouTube URI natively with <code>content_layers: ["transcript"]</code> for fast, high-fidelity extraction.</span>
+        </li>
+        <li class="tier-step">
+          <div class="tier-step-head"><strong>Tier 2 · Native Video Understanding</strong><span>gemini-youtube-video</span></div>
+          <span class="tier-step-desc">Falls back to full native YouTube URI video ingestion if the transcript layer is unavailable.</span>
+        </li>
+        <li class="tier-step">
+          <div class="tier-step-head"><strong>Tier 3 · Local Caption Fallback</strong><span>transcript-text-fallback</span></div>
+          <span class="tier-step-desc">Fetches captions locally via <code>youtube-transcript-api</code> and synthesizes directly from text.</span>
+        </li>
+      </ol>
+    </article>
+
+    <article class="bento-card bento-card--ice stage-card bento-span-6 reveal-card" style="--reveal-delay: 110ms;">
+      <span class="stage-num">Stage 03 · Canonical Markdown</span>
+      <h3>Schema-Validated Archive</h3>
+      <p>
+        Gemini outputs are validated against a Pydantic <code>VideoSummary</code> contract before anything is written to Git.
+      </p>
+      <ul class="stage-list">
+        <li>Extracts speakers, TL;DR thesis, 5&ndash;8 timestamped learning points, stack &amp; tools, highlight table, and actionable takeaways.</li>
+        <li>Persists human-readable Markdown with YAML frontmatter at <code>/&lt;YYYY-MM-DD&gt;/&lt;video-slug&gt;.md</code>.</li>
+        <li>Regenerates the root <code>INDEX.md</code> weekly lookup table alongside every commit.</li>
+      </ul>
+    </article>
+
+    <article class="bento-card bento-card--ice stage-card bento-span-6 reveal-card" style="--reveal-delay: 150ms;">
+      <span class="stage-num">Stage 04 · Static Publishing</span>
+      <h3>Zero-Dependency Site Compiler</h3>
+      <p>
+        <code>site_builder.py</code> compiles the Markdown archive into static pages with zero runtime frameworks or trackers.
+      </p>
+      <ul class="stage-list">
+        <li>Generates the main overview, per-talk note pages, raw <code>.md</code> copies, Atom <code>feed.xml</code>, and <code>summaries.json</code>.</li>
+        <li>Publishes <code>main</code> directly from <code>/docs</code> at the root URL and previews <code>dev</code> automatically at <code>/dev/</code>.</li>
+        <li>Verified with <code>pytest -q</code> before every push and pull request.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section aria-labelledby="provenance-heading">
+  <div class="bento-card bento-card--ice provenance-card reveal-card" style="--reveal-delay: 160ms;">
+    <div class="section-intro" style="margin-block-end: 0;">
+      <h2 id="provenance-heading">Archive Provenance &amp; Build Telemetry</h2>
+      <span class="week-code">Built 2026-12-28 03:00 UTC</span>
+    </div>
+    <div class="provenance-stats">
+      <span class="stat-pill"><span>Archived Talks</span><strong>9</strong></span>
+      <span class="stat-pill"><span>Primary Model</span><strong>gemini-helium</strong></span>
+      <span class="stat-pill"><span>Extraction Tiers</span><strong>9× gemini-youtube-transcript</strong></span>
+    </div>
+    <div class="provenance-table-wrap">
+  <table>
+    <caption>Extraction model, pipeline tier, and synthesis timestamp recorded in each talk's YAML frontmatter.</caption>
+    <thead>
+      <tr>
+        <th scope="col">Published</th>
+        <th scope="col">Talk</th>
+        <th scope="col">Model</th>
+        <th scope="col">Pipeline Tier</th>
+        <th scope="col">Synthesized</th>
+        <th scope="col">Source</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+  <td class="mono-cell">2026-12-27</td>
+  <td><a href="../2026-12-27/when-coding-agents-became-an-everyday-tool/index.html">When Coding Agents Became an Everyday Tool</a></td>
+  <td class="mono-cell">gemini-helium</td>
+  <td class="mono-cell">gemini-youtube-transcript</td>
+  <td class="mono-cell">2026-12-27 13:03:06 UTC</td>
+  <td class="mono-cell"><a href="https://github.com/eitri-edd/ai-engineer/blob/main/2026-12-27/when-coding-agents-became-an-everyday-tool.md" target="_blank" rel="noopener noreferrer">.md ↗</a></td>
+</tr><tr>
+  <td class="mono-cell">2026-12-26</td>
+  <td><a href="../2026-12-26/eight-claude-code-sessions-one-conversation/index.html">Eight Claude Code Sessions, One Conversation</a></td>
+  <td class="mono-cell">gemini-helium</td>
+  <td class="mono-cell">gemini-youtube-transcript</td>
+  <td class="mono-cell">2026-12-27 13:13:06 UTC</td>
+  <td class="mono-cell"><a href="https://github.com/eitri-edd/ai-engineer/blob/main/2026-12-26/eight-claude-code-sessions-one-conversation.md" target="_blank" rel="noopener noreferrer">.md ↗</a></td>
+</tr><tr>
+  <td class="mono-cell">2026-12-17</td>
+  <td><a href="../2026-12-17/build-a-personal-agent-with-exa-search-jakub-hojsan-exa/index.html">Build a Personal Agent with Exa Search — Jakub Hojsan, Exa</a></td>
+  <td class="mono-cell">gemini-helium</td>
+  <td class="mono-cell">gemini-youtube-transcript</td>
+  <td class="mono-cell">2026-12-27 16:40:29 UTC</td>
+  <td class="mono-cell"><a href="https://github.com/eitri-edd/ai-engineer/blob/main/2026-12-17/build-a-personal-agent-with-exa-search-jakub-hojsan-exa.md" target="_blank" rel="noopener noreferrer">.md ↗</a></td>
+</tr><tr>
+  <td class="mono-cell">2026-12-16</td>
+  <td><a href="../2026-12-16/hands-on-gitar-an-ai-code-verification-agent-for-your-ci-taylor-luttrell/index.html">Hands-on Gitar: An AI Code Verification Agent for Your CI — Taylor Luttrell-Williams, Sonar</a></td>
+  <td class="mono-cell">gemini-helium</td>
+  <td class="mono-cell">gemini-youtube-transcript</td>
+  <td class="mono-cell">2026-12-27 16:43:42 UTC</td>
+  <td class="mono-cell"><a href="https://github.com/eitri-edd/ai-engineer/blob/main/2026-12-16/hands-on-gitar-an-ai-code-verification-agent-for-your-ci-taylor-luttrell.md" target="_blank" rel="noopener noreferrer">.md ↗</a></td>
+</tr><tr>
+  <td class="mono-cell">2026-12-16</td>
+  <td><a href="../2026-12-16/build-your-first-kiro-crew-app-arundeep-nagaraj-dan-kiuna-aws/index.html">Build Your First Kiro Crew App — Arundeep Nagaraj &amp; Dan Kiuna, AWS</a></td>
+  <td class="mono-cell">gemini-helium</td>
+  <td class="mono-cell">gemini-youtube-transcript</td>
+  <td class="mono-cell">2026-12-27 16:45:27 UTC</td>
+  <td class="mono-cell"><a href="https://github.com/eitri-edd/ai-engineer/blob/main/2026-12-16/build-your-first-kiro-crew-app-arundeep-nagaraj-dan-kiuna-aws.md" target="_blank" rel="noopener noreferrer">.md ↗</a></td>
+</tr><tr>
+  <td class="mono-cell">2026-12-15</td>
+  <td><a href="../2026-12-15/warning-this-pull-request-contains-graphic-content-stephen-chin-cassandra-chin/index.html">Warning: This Pull Request Contains Graphic Content — Stephen Chin &amp; Cassandra Chin</a></td>
+  <td class="mono-cell">gemini-helium</td>
+  <td class="mono-cell">gemini-youtube-transcript</td>
+  <td class="mono-cell">2026-12-27 16:43:10 UTC</td>
+  <td class="mono-cell"><a href="https://github.com/eitri-edd/ai-engineer/blob/main/2026-12-15/warning-this-pull-request-contains-graphic-content-stephen-chin-cassandra-chin.md" target="_blank" rel="noopener noreferrer">.md ↗</a></td>
+</tr><tr>
+  <td class="mono-cell">2026-12-14</td>
+  <td><a href="../2026-12-14/multiplayer-software-factories-patrick-debois-tessl/index.html">Multiplayer Software Factories — Patrick Debois, Tessl</a></td>
+  <td class="mono-cell">gemini-helium</td>
+  <td class="mono-cell">gemini-youtube-transcript</td>
+  <td class="mono-cell">2026-12-27 16:45:01 UTC</td>
+  <td class="mono-cell"><a href="https://github.com/eitri-edd/ai-engineer/blob/main/2026-12-14/multiplayer-software-factories-patrick-debois-tessl.md" target="_blank" rel="noopener noreferrer">.md ↗</a></td>
+</tr><tr>
+  <td class="mono-cell">2026-12-14</td>
+  <td><a href="../2026-12-14/do-it-all-with-devin-charlie-meyer-giovanni-d-antonio-cognition/index.html">Do it All with Devin — Charlie Meyer &amp; Giovanni D&#x27;Antonio, Cognition</a></td>
+  <td class="mono-cell">gemini-helium</td>
+  <td class="mono-cell">gemini-youtube-transcript</td>
+  <td class="mono-cell">2026-12-27 16:44:57 UTC</td>
+  <td class="mono-cell"><a href="https://github.com/eitri-edd/ai-engineer/blob/main/2026-12-14/do-it-all-with-devin-charlie-meyer-giovanni-d-antonio-cognition.md" target="_blank" rel="noopener noreferrer">.md ↗</a></td>
+</tr><tr>
+  <td class="mono-cell">2026-12-12</td>
+  <td><a href="../2026-12-12/what-it-takes-to-run-a-company-on-agent-swarms-karan-vaidya-composio/index.html">What It Takes to Run a Company on Agent Swarms — Karan Vaidya, Composio</a></td>
+  <td class="mono-cell">gemini-helium</td>
+  <td class="mono-cell">gemini-youtube-transcript</td>
+  <td class="mono-cell">2026-12-27 16:46:51 UTC</td>
+  <td class="mono-cell"><a href="https://github.com/eitri-edd/ai-engineer/blob/main/2026-12-12/what-it-takes-to-run-a-company-on-agent-swarms-karan-vaidya-composio.md" target="_blank" rel="noopener noreferrer">.md ↗</a></td>
+</tr>
+    </tbody>
+  </table>
+</div>
+    <div class="provenance-links">
+      <span>Machine-readable artifacts compiled alongside HTML pages:</span>
+      <div class="provenance-link-group">
+        <a href="../summaries.json">summaries.json</a>
+        <a href="../feed.xml">feed.xml (Atom)</a>
+        <a href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">Markdown Archive &amp; Source ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Engineering notes from <a href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">@aiDotEngineer</a> talks.</span>
+      <span><a href="../how-it-works/index.html">How it works</a> · <a href="../feed.xml">RSS</a> · <a href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../assets/app.js" defer></script>
+</body>
+</html>
