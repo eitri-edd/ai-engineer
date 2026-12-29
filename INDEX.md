@@ -2,7 +2,7 @@
 
 Weekly automated transcript summaries & engineering learning points from [AI Engineer (@aiDotEngineer)](https://www.youtube.com/@aiDotEngineer), powered by the Gemini API.
 
-**Total summaries indexed:** 13
+**Total summaries indexed:** 26
 
 ## Week of Dec 21 – Dec 27, 2026 (`2026-W52`)
 
@@ -31,3 +31,21 @@ Weekly automated transcript summaries & engineering learning points from [AI Eng
 | `2026-12-13` | [Keep the Harness, Own Your Inference — Francisco Javier Arceo, Baseten](./2026-12-13/keep-the-harness-own-your-inference-francisco-javier-arceo-baseten.md) | Francisco Javier Arceo — Forward Deployed Engineer (FDE) at Baseten, vLLM Agentic API maintainer (formerly Red Hat) | `agentic-apis` `coding-agents` `context-engineering` `inference-serving` | [YouTube](https://www.youtube.com/watch?v=8qaJcrhTraA) |
 | `2026-12-12` | [What It Takes to Run a Company on Agent Swarms — Karan Vaidya, Composio](./2026-12-12/what-it-takes-to-run-a-company-on-agent-swarms-karan-vaidya-composio.md) | Karan Vaidya (Co-founder & CTO, Composio) | `access-control` `agent-swarms` `ai-security` `multi-agent-systems` | [YouTube](https://www.youtube.com/watch?v=UexsaUJzmjg) |
 | `2026-12-12` | [Earning Autonomy: From Missions to Workstreams — Luke Alvoeiro, Factory](./2026-12-12/earning-autonomy-from-missions-to-workstreams-luke-alvoeiro-factory.md) | Luke Alvoeiro (Core Agent Team Lead, Factory) | `agent-orchestration` `coding-agents` `evals` `sandboxing` | [YouTube](https://www.youtube.com/watch?v=PEkRWqhBbl4) |
+| `2026-12-11` | [Forget AGI. You're Surrounded by Low-Hanging Fruit — Lucas Meijer](./2026-12-11/forget-agi-you-re-surrounded-by-low-hanging-fruit-lucas-meijer.md) | Lucas Meijer | `agent-workflows` `cognitive-ergonomics` `dev-productivity` `prompt-engineering` | [YouTube](https://www.youtube.com/watch?v=-ZQHi-OiED0) |
+| `2026-12-11` | [Ship More as a Team of One with Kiro Crew — Doug Clauson, Kiro](./2026-12-11/ship-more-as-a-team-of-one-with-kiro-crew-doug-clauson-kiro.md) | Doug Clauson (Product Manager, Kiro) | `ai-engineering` `automated-testing` `coding-agents` `dev-velocity` | [YouTube](https://www.youtube.com/watch?v=dhlpFrzDyoU) |
+| `2026-12-10` | [What Your AI Doesn't Know: The Latest Trends in Agent Searches — Jeffrey Pinner, Exa](./2026-12-10/what-your-ai-doesn-t-know-the-latest-trends-in-agent-searches-jeffrey-pinner-exa.md) | Jeffrey Pinner (CTO, Exa) | `agent-search` `context-engineering` `evals` `token-efficiency` | [YouTube](https://www.youtube.com/watch?v=4P4T9fvAsmA) |
+| `2026-12-10` | [Building a Safe Software Factory — Andrew Finch, Sonar](./2026-12-10/building-a-safe-software-factory-andrew-finch-sonar.md) | Andrew Finch (Staff Software Engineer at Sonar) | `agentic-coding` `automated-testing` `ci-cd` `devops` | [YouTube](https://www.youtube.com/watch?v=c3Zw3I_aowU) |
+| `2026-12-09` | [AFK Engineering (Part 3): Gemini Audio & Live API — Thor Schaeff, Google DeepMind](./2026-12-09/afk-engineering-part-3-gemini-audio-live-api-thor-schaeff-google-deepmind.md) | Thor Schaeff (Google DeepMind, Gemini API Developer Experience) | `audio-ai` `llm-orchestration` `multimodal` `real-time` | [YouTube](https://www.youtube.com/watch?v=G1vNAkHrKIQ) |
+| `2026-12-09` | [AFK Engineering (Part 2): Gemini Managed Agents — Philipp Schmid, Google DeepMind](./2026-12-09/afk-engineering-part-2-gemini-managed-agents-philipp-schmid-google-deepmind.md) | Philipp Schmid (Google DeepMind) | `agentic-workflows` `gemini-api` `mcp` `sandbox` | [YouTube](https://www.youtube.com/watch?v=8y9S9nh60zQ) |
+| `2026-12-09` | [AFK Engineering (Part 1): From Terminal to Remote Agents — Ivan Leo, Google DeepMind](./2026-12-09/afk-engineering-part-1-from-terminal-to-remote-agents-ivan-leo-google-deepmind.md) | Ivan Leo (Google DeepMind) | `agentic-workflows` `context-engineering` `llm-alignment` `mcp` | [YouTube](https://www.youtube.com/watch?v=GURwzKssTnk) |
+| `2026-12-08` | [Build Your Own Agent Harness with eve and Vercel — Owen Kephart, Vercel](./2026-12-08/build-your-own-agent-harness-with-eve-and-vercel-owen-kephart-vercel.md) | Owen Kephart (Vercel) | `agents` `architecture` `llm-ops` `production-engineering` | [YouTube](https://www.youtube.com/watch?v=8ySD9XA19_Y) |
+| `2026-12-08` | [The Rise of the Agent Workforce: Rethinking Agent Infrastructure — Ankit Mathur, Databricks](./2026-12-08/the-rise-of-the-agent-workforce-rethinking-agent-infrastructure-ankit-mathur.md) | Ankit Mathur (Databricks, AI Infrastructure) | `agentic-infrastructure` `autonomous-agents` `data-engineering` `state-management` | [YouTube](https://www.youtube.com/watch?v=1KedACPCONk) |
+| `2026-12-07` | [I deleted 90% of my harness (And It Got Better) — Philipp Schmid, Google DeepMind](./2026-12-07/i-deleted-90-of-my-harness-and-it-got-better-philipp-schmid-google-deepmind.md) | Philipp Schmid (Google DeepMind) | `coding-agents` `context-engineering` `evals` `mcp` | [YouTube](https://www.youtube.com/watch?v=AnUH-wLTizU) |
+| `2026-12-07` | [One Rule, One Throwaway Skill: Agent Migrations with ast-grep — Justin Poehnelt, Helen’s Foundry](./2026-12-07/one-rule-one-throwaway-skill-agent-migrations-with-ast-grep-justin-poehnelt.md) | Justin Poehnelt (Helen’s Foundry) | `ast-grep` `coding-agents` `llm-ops` `migration-strategy` | [YouTube](https://www.youtube.com/watch?v=BLXKd0IUqM8) |
+
+## Week of Nov 30 – Dec 06, 2026 (`2026-W49`)
+
+| Date | Talk & Summary | Speakers | Tags | Video |
+| --- | --- | --- | --- | --- |
+| `2026-12-06` | [Machine Trust — CJ Avilla, Anthropic](./2026-12-06/machine-trust-cj-avilla-anthropic.md) | CJ Avilla (Anthropic) | `agentic-systems` `mcp` `observability` `security-by-design` | [YouTube](https://www.youtube.com/watch?v=_uyN-ie7L9g) |
+| `2026-12-06` | [Inference Engineering for Coding Agents — Philip Kiely, Baseten](./2026-12-06/inference-engineering-for-coding-agents-philip-kiely-baseten.md) | Philip Kiely (Baseten, Inference/Agents Engineer) | `agentic-workflows` `gpu-optimization` `inference-engineering` `kv-caching` | [YouTube](https://www.youtube.com/watch?v=u-Gy1PQ4dYw) |

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+try {
+  var saved = localStorage.getItem("color-scheme");
+  if (saved === "light" || saved === "dark") {
+    document.querySelector('meta[name="color-scheme"]').content = saved;
+  }
+} catch (e) {}
+</script>
+  <title>What Your AI Doesn&#x27;t Know: The Latest Trends in Agent Searches — Jeffrey Pinner, Exa — AI Engineer Digest</title>
+  <meta name="description" content="Exa CTO Jeffrey Pinner explains why frontier models fail on real-world agentic tasks without dedicated search infrastructure: parametric knowledge lags reality by 4-8 months and captures only a small fraction of the web, while traditional keyword search breaks on agents&#x27; long, constraint-heavy queries and wastes massive tokens on raw HTML. Using Exa&#x27;s Atlas benchmark, he demonstrates how moving from closed-book models (9%) to keyword search (28%) to semantic, query-conditioned extraction across open, proprietary, and knowledge graph data (56%) substantially boosts task accuracy while cutting token costs by roughly 28%.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%2307142B'/%3E%3Cstop offset='60%25' stop-color='%231D4ED8'/%3E%3Cstop offset='100%25' stop-color='%2338BDF8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z' fill='%23F8FBFF'/%3E%3C/svg%3E">
+  <link rel="alternate" type="application/atom+xml" title="AI Engineer Digest Atom Feed" href="../../feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+  <a class="skip-link visually-hidden" href="#main-content">Skip to main content</a>
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="brand-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#07142B"/>
+            <stop offset="55%" stop-color="#1D4ED8"/>
+            <stop offset="100%" stop-color="#38BDF8"/>
+          </linearGradient>
+        </defs>
+        <rect width="32" height="32" rx="9" fill="url(#brand-grad)"/>
+        <path d="M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z" fill="#F8FBFF"/>
+        <circle cx="16" cy="22.8" r="2" fill="#93C5FD"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-title">AI Engineer Digest</span>
+        <span class="brand-sub">@aiDotEngineer</span>
+      </span>
+    </a>
+    <nav class="header-nav" aria-label="Primary">
+      <a class="nav-link" href="../../index.html">Overview</a>
+      <a class="nav-link" href="../../how-it-works/index.html">How It Works</a>
+      <a class="nav-link" href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a class="nav-link" href="../../feed.xml">RSS</a>
+      <a class="nav-link" href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme">
+        <span class="icon-to-dark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span>Dark</span>
+        </span>
+        <span class="icon-to-light">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <span>Light</span>
+        </span>
+      </button>
+    </nav>
+  </div>
+</header>
+  <main id="main-content" class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumbs" id="top">
+  <ol>
+    <li><a href="../../index.html">Overview</a></li>
+    <li><a href="../../index.html#week-2026-W50">Week of Dec 07 – Dec 13, 2026</a></li>
+    <li><a href="#top" aria-current="page">2026-12-10</a></li>
+  </ol>
+</nav>
+
+<section class="article-hero-bento">
+  <header class="bento-card bento-card--ice article-header-card reveal-card" style="--reveal-delay: 0ms;">
+    <div>
+      <span class="hero-kicker">AI Engineer · 2026-12-10</span>
+      <h1>What Your AI Doesn&#x27;t Know: The Latest Trends in Agent Searches — Jeffrey Pinner, Exa</h1>
+    </div>
+    <div class="article-meta">
+      <span>6 min read</span>
+      <span>Speakers: Jeffrey Pinner (CTO, Exa)</span>
+    </div>
+    <div class="card-tags"><span class="mini-tag">#agent-search</span><span class="mini-tag">#context-engineering</span><span class="mini-tag">#evals</span><span class="mini-tag">#token-efficiency</span><span class="mini-tag">#web-search</span></div>
+    <div class="article-actions">
+      <a class="btn btn-primary" href="https://www.youtube.com/watch?v=4P4T9fvAsmA" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+      <a class="btn btn-secondary" href="https://github.com/eitri-edd/ai-engineer/blob/main/2026-12-10/what-your-ai-doesn-t-know-the-latest-trends-in-agent-searches-jeffrey-pinner-exa.md" target="_blank" rel="noopener noreferrer">Source Markdown</a>
+    </div>
+  </header>
+
+  <div class="bento-card bento-card--navy article-media-card reveal-card" style="--reveal-delay: 70ms;">
+    <a class="video-hero" href="https://www.youtube.com/watch?v=4P4T9fvAsmA" target="_blank" rel="noopener noreferrer">
+      <img src="https://i.ytimg.com/vi/4P4T9fvAsmA/hqdefault.jpg" alt="What Your AI Doesn&#x27;t Know: The Latest Trends in Agent Searches — Jeffrey Pinner, Exa" width="960" height="540" fetchpriority="high" decoding="async">
+      <div class="optical-frame" aria-hidden="true"></div>
+      <span class="play-pill">▶ Watch full talk</span>
+    </a>
+    <div class="media-telemetry">
+      <span>4 key insights</span>
+      <span>11 concepts &amp; tools</span>
+    </div>
+  </div>
+</section>
+
+<div class="article-shell">
+  <div>
+    <article class="prose-card">
+      <div class="prose">
+        <h2 id="tldr">TL;DR</h2>
+<p>Exa CTO Jeffrey Pinner explains why frontier models fail on real-world agentic tasks without dedicated search infrastructure: parametric knowledge lags reality by 4-8 months and captures only a small fraction of the web, while traditional keyword search breaks on agents' long, constraint-heavy queries and wastes massive tokens on raw HTML. Using Exa's Atlas benchmark, he demonstrates how moving from closed-book models (9%) to keyword search (28%) to semantic, query-conditioned extraction across open, proprietary, and knowledge graph data (56%) substantially boosts task accuracy while cutting token costs by roughly 28%.</p>
+<h2 id="key-learning-points">Key Learning Points</h2>
+<h3 id="1-parametric-knowledge-lags-reality-and-sees-little-web-data-0120">1. Parametric Knowledge Lags Reality and Sees Little Web Data <code>[01:20]</code></h3>
+<p>Frontier models sit 4-8 months behind current reality due to 2-5 months between training cutoff and launch plus the gap before the next frontier release, missing new libraries, APIs, prices, regulations, and rulings. Even ignoring staleness, the largest models train on roughly 50 trillion tokens compared to ~510 trillion tokens on the indexed web and ~3,100 trillion tokens across the full web including deep-web apps and logins.</p>
+<h3 id="2-atlas-benchmark-measures-strict-all-field-retrieval-consistency-0332">2. Atlas Benchmark Measures Strict All-Field Retrieval Consistency <code>[03:32]</code></h3>
+<p>To quantify the agent knowledge gap, Exa built Atlas: agents must discover entities matching a condition, enrich them with detailed attributes, and match a golden answer key where a row only passes if every required field is correct. Because partial hit rates fail, Atlas tests end-to-end reliability across multiple sources and reveals that parametric memory degrades sharply with fact recency, scoring only ~9% closed-book.</p>
+<h3 id="3-agents-issue-constraint-heavy-sentences-that-break-keyword-search-0520">3. Agents Issue Constraint-Heavy Sentences That Break Keyword Search <code>[05:20]</code></h3>
+<p>While humans average ~3-word queries on Google (up from ~2 words six years ago), agents query in full sentences: the mean query on Exa is ~12 words, with ~10% reaching 17 words or more, encoding dates, versions, locations, and conditionals. Keyword ranking fails to enforce these constraints (for example, returning a US company for an explicit non-US constraint), lifting Atlas scores only to ~28% due to wrong or incomplete fields.</p>
+<h3 id="4-raw-html-page-reads-waste-hundreds-of-thousands-of-tokens-0658">4. Raw HTML Page Reads Waste Hundreds of Thousands of Tokens <code>[06:58]</code></h3>
+<p>Even when relevant information exists on the open web, passing raw pages back into an agent loop is severely inefficient. Pinner calculates that an agent making 10 searches and reading 5 pages per search at ~16k of raw HTML per page consumes roughly 860,000 tokens just processing results—an unsustainable overhead at agent scale, where Exa alone grew 100x from ~12.5M requests/month two years ago to over 1.3B requests/month.</p>
+<h3 id="5-semantic-crawling-and-vector-indexing-align-search-with-intent-0801">5. Semantic Crawling and Vector Indexing Align Search with Intent <code>[08:01]</code></h3>
+<p>Instead of syntactic keyword matching, Exa crawls the web, runs semantic extraction, embeds pages into a vector space, and matches incoming query embeddings against nearest neighbors to satisfy full conditional intent. Pinner notes Exa operates this pipeline at up to 1 million pages per second with roughly 3 minutes of latency from crawl to index.</p>
+<h3 id="6-unifying-open-proprietary-and-knowledge-graph-data-behind-one-api-0905">6. Unifying Open, Proprietary, and Knowledge Graph Data Behind One API <code>[09:05]</code></h3>
+<p>Open-web crawlers cannot see high-value paywalled information such as reported news, people data, financial records, and research. To solve this without forcing agents to route across fragmented data sources, Exa augments its public web index with partnered proprietary datasets and an extracted knowledge graph exposed through a single API.</p>
+<h3 id="7-query-aware-extraction-boosts-accuracy-while-cutting-cost-28-0944">7. Query-Aware Extraction Boosts Accuracy While Cutting Cost 28% <code>[09:44]</code></h3>
+<p>Rather than returning page pointers for an agent to parse, search layers should extract semantically dense, query-conditioned excerpts needed for grounding and citation. For a factual query like who won the Nobel Prize for lithium-ion batteries, extracting the ~500-character answer segment instead of returning the full Wikipedia page cuts token overhead by roughly 16x; combined with semantic and extended-knowledge retrieval, Atlas rises from ~9% (closed-book) and ~28% (keyword) to ~56% (described as ~5x over closed-book) while cutting cost by ~28%.</p>
+<h2 id="technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</h2>
+<ul>
+<li>Exa</li>
+<li>Atlas benchmark</li>
+<li>OpenAI ChatGPT</li>
+<li>Google Search</li>
+<li>Semantic web crawling</li>
+<li>Vector embeddings and nearest-neighbor indexing</li>
+<li>Knowledge graph</li>
+<li>Proprietary data partnerships</li>
+<li>Query-aware token-dense extraction</li>
+<li>Parametric memory vs. retrieval</li>
+<li>Closed-book evaluation</li>
+</ul>
+<h2 id="key-timestamps">Key Timestamps</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th scope="col">Timestamp</th>
+<th scope="col">Topic</th>
+<th scope="col">Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>00:13</code></td>
+<td><strong>Rise of agent search traffic</strong></td>
+<td>Pinner introduces Exa's 100x growth from ~12.5M to &gt;1.3B monthly requests over two years and notes agents now represent roughly half of web traffic.</td>
+</tr>
+<tr>
+<td><code>01:20</code></td>
+<td><strong>Why frontier models still need search</strong></td>
+<td>Breaks down the 4-8 month freshness lag and the token gap between 50T training tokens, 510T indexed web tokens, and 3,100T total web tokens.</td>
+</tr>
+<tr>
+<td><code>03:32</code></td>
+<td><strong>Introducing the Atlas benchmark</strong></td>
+<td>Explains Atlas's entity discovery, enrichment, and strict all-fields-correct grading, showing closed-book models fall off with recency and score ~9%.</td>
+</tr>
+<tr>
+<td><code>05:20</code></td>
+<td><strong>Why keyword search fails agents</strong></td>
+<td>Compares ~3-word human queries to ~12-word agent queries with constraints, highlights paywalled data gaps, and shows keyword search only reaches ~28% on Atlas.</td>
+</tr>
+<tr>
+<td><code>07:00</code></td>
+<td><strong>Token overhead of raw HTML</strong></td>
+<td>Illustrates how 10 searches reading 5 raw ~16k HTML pages burn ~860,000 tokens per run inside an agent harness.</td>
+</tr>
+<tr>
+<td><code>08:01</code></td>
+<td><strong>Exa's semantic index and unified data layer</strong></td>
+<td>Details crawling and embedding up to 1M pages/second with ~3-minute crawl-to-index latency, plus adding partnered proprietary and knowledge graph data behind one API.</td>
+</tr>
+<tr>
+<td><code>09:44</code></td>
+<td><strong>Token-dense extraction and Atlas results</strong></td>
+<td>Demonstrates ~16x fewer tokens via query-conditioned excerpts (~500 chars vs. full Wikipedia page), achieving ~56% on Atlas at ~28% lower cost.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</h2>
+<ul>
+<li>Stop feeding raw HTML into agent context windows; use query-conditioned excerpt extraction to return only the grounded passages answering the query, cutting search-loop token consumption by up to ~16x per page.</li>
+<li>Match search backends to query shape: if your agents emit long, constraint-rich sentences (12-17+ words with dates, versions, or geography filters), replace or augment keyword search with semantic/vector retrieval that enforces conditionals.</li>
+<li>Evaluate agent knowledge harnesses with strict all-fields-correct grading (like Atlas) across entity discovery and enrichment rather than single-search hit rate, and stratify results by fact recency.</li>
+<li>Abstract open-web, paywalled/proprietary, and structured knowledge-graph sources behind a unified retrieval API so agent harnesses do not waste steps deciding where to look.</li>
+<li>Invest engineering effort in the retrieval harness alongside model upgrades: because frontier reasoning stays relatively fixed between releases, semantic search and extraction deliver large accuracy and cost gains without changing the base model.</li>
+</ul>
+<h2 id="transcript-review-notes">Transcript Review Notes</h2>
+<p>Short technical conference talk (~11.5 minutes) presenting Exa's agent-search architecture, scaling metrics, and Atlas benchmark results.</p>
+      </div>
+    </article>
+    <nav class="pager" aria-label="Adjacent summaries"><a class="pager-link" href="../../2026-12-11/ship-more-as-a-team-of-one-with-kiro-crew-doug-clauson-kiro/index.html">
+  <span class="pager-label">← Newer talk (2026-12-11)</span>
+  <span class="pager-title">Ship More as a Team of One with Kiro Crew — Doug Clauson, Kiro</span>
+</a><a class="pager-link" href="../../2026-12-10/building-a-safe-software-factory-andrew-finch-sonar/index.html">
+  <span class="pager-label">Older talk (2026-12-10) →</span>
+  <span class="pager-title">Building a Safe Software Factory — Andrew Finch, Sonar</span>
+</a></nav>
+  </div>
+
+  <aside class="article-aside" aria-label="Talk navigation">
+    <nav class="aside-card aside-card--ice" aria-label="On this page">
+      <h2>On This Page</h2>
+      <ul class="toc-list">
+        <li><a href="#tldr">TL;DR</a></li><li><a href="#key-learning-points">Key Learning Points</a></li><li><a href="#technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</a></li><li><a href="#key-timestamps">Key Timestamps</a></li><li><a href="#actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</a></li><li><a href="#transcript-review-notes">Transcript Review Notes</a></li>
+      </ul>
+    </nav>
+    <div class="aside-card aside-card--navy">
+  <h2>Stack &amp; Concepts</h2>
+  <div class="card-tags"><span class="mini-tag">Exa</span><span class="mini-tag">Atlas benchmark</span><span class="mini-tag">OpenAI ChatGPT</span><span class="mini-tag">Google Search</span><span class="mini-tag">Semantic web crawling</span><span class="mini-tag">Vector embeddings and nearest-neighbor indexing</span><span class="mini-tag">Knowledge graph</span><span class="mini-tag">Proprietary data partnerships</span><span class="mini-tag">Query-aware token-dense extraction</span><span class="mini-tag">Parametric memory vs. retrieval</span><span class="mini-tag">Closed-book evaluation</span></div>
+</div>
+    <div class="aside-card aside-card--ice">
+      <h2>At a Glance</h2>
+      <div class="aside-metrics">
+        <div class="aside-metric-item">
+          <span class="aside-metric-val">04</span>
+          <span class="aside-metric-lbl">Insights</span>
+        </div>
+        <div class="aside-metric-item">
+          <span class="aside-metric-val">06m</span>
+          <span class="aside-metric-lbl">Read Time</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Engineering notes from <a href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">@aiDotEngineer</a> talks.</span>
+      <span><a href="../../how-it-works/index.html">How it works</a> · <a href="../../feed.xml">RSS</a> · <a href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

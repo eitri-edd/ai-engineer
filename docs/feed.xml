@@ -5,7 +5,7 @@
   <id>https://eitri-edd.github.io/ai-engineer/feed.xml</id>
   <link href="https://eitri-edd.github.io/ai-engineer/feed.xml" rel="self"/>
   <link href="https://eitri-edd.github.io/ai-engineer/"/>
-  <updated>2026-12-28T08:41:52.182443+00:00</updated>
+  <updated>2026-12-29T08:25:34.917858+00:00</updated>
   <entry>
     <title>When Coding Agents Became an Everyday Tool</title>
     <id>https://eitri-edd.github.io/ai-engineer/2026-12-27/when-coding-agents-became-an-everyday-tool/</id>
@@ -122,5 +122,122 @@
     <published>2026-12-12T14:00:33+00:00</published>
     <updated>2026-12-28T08:22:09.024844+00:00</updated>
     <summary>Factory&#x27;s Luke Alvoeiro explains why production teams get the most from coding agents by ramping autonomy gradually—checkpoint by checkpoint—rather than handing over full control on day one. Drawing lessons from their earlier Missions product, Factory rebuilt around Workstreams: an OS-inspired platform combining programmatic tool calling, pluggable VPC sandboxes, shared agent memory, policy-isolated risk judging, and regret-free merge rate tracking. Running Workstreams internally, Factory ships 52% of its PRs from autonomous workstreams and hit ~800 weekend PRs with Droid writing 99% and reviewing all of them.</summary>
+  </entry>
+  <entry>
+    <title>Forget AGI. You&#x27;re Surrounded by Low-Hanging Fruit — Lucas Meijer</title>
+    <id>https://eitri-edd.github.io/ai-engineer/2026-12-11/forget-agi-you-re-surrounded-by-low-hanging-fruit-lucas-meijer/</id>
+    <link href="https://eitri-edd.github.io/ai-engineer/2026-12-11/forget-agi-you-re-surrounded-by-low-hanging-fruit-lucas-meijer/" rel="alternate" type="text/html"/>
+    <link href="https://www.youtube.com/watch?v=-ZQHi-OiED0" rel="related" type="text/html"/>
+    <published>2026-12-11T20:00:09+00:00</published>
+    <updated>2026-12-29T08:25:20.021327+00:00</updated>
+    <summary>The core thesis is to prioritize &#x27;cognitive ergonomics&#x27; by solving only the problems you face today rather than over-engineering complex AI agent architectures. By implementing iterative feedback loops, human-in-the-loop validation, and custom tools, engineers can maintain mental bandwidth while significantly increasing productivity.</summary>
+  </entry>
+  <entry>
+    <title>Ship More as a Team of One with Kiro Crew — Doug Clauson, Kiro</title>
+    <id>https://eitri-edd.github.io/ai-engineer/2026-12-11/ship-more-as-a-team-of-one-with-kiro-crew-doug-clauson-kiro/</id>
+    <link href="https://eitri-edd.github.io/ai-engineer/2026-12-11/ship-more-as-a-team-of-one-with-kiro-crew-doug-clauson-kiro/" rel="alternate" type="text/html"/>
+    <link href="https://www.youtube.com/watch?v=dhlpFrzDyoU" rel="related" type="text/html"/>
+    <published>2026-12-11T14:00:00+00:00</published>
+    <updated>2026-12-29T08:22:40.836174+00:00</updated>
+    <summary>The Kiro team shifted from simple AI code generation to an orchestrated assembly-line architecture, increasing their developer output to over 3,000 PRs per week. By removing the human as the central bottleneck and utilizing autonomous agents for orchestration and multi-model review, they scaled individual developer productivity by over 10x.</summary>
+  </entry>
+  <entry>
+    <title>What Your AI Doesn&#x27;t Know: The Latest Trends in Agent Searches — Jeffrey Pinner, Exa</title>
+    <id>https://eitri-edd.github.io/ai-engineer/2026-12-10/what-your-ai-doesn-t-know-the-latest-trends-in-agent-searches-jeffrey-pinner-exa/</id>
+    <link href="https://eitri-edd.github.io/ai-engineer/2026-12-10/what-your-ai-doesn-t-know-the-latest-trends-in-agent-searches-jeffrey-pinner-exa/" rel="alternate" type="text/html"/>
+    <link href="https://www.youtube.com/watch?v=4P4T9fvAsmA" rel="related" type="text/html"/>
+    <published>2026-12-10T20:00:00+00:00</published>
+    <updated>2026-12-29T08:06:54.143612+00:00</updated>
+    <summary>Exa CTO Jeffrey Pinner explains why frontier models fail on real-world agentic tasks without dedicated search infrastructure: parametric knowledge lags reality by 4-8 months and captures only a small fraction of the web, while traditional keyword search breaks on agents&#x27; long, constraint-heavy queries and wastes massive tokens on raw HTML. Using Exa&#x27;s Atlas benchmark, he demonstrates how moving from closed-book models (9%) to keyword search (28%) to semantic, query-conditioned extraction across open, proprietary, and knowledge graph data (56%) substantially boosts task accuracy while cutting token costs by roughly 28%.</summary>
+  </entry>
+  <entry>
+    <title>Building a Safe Software Factory — Andrew Finch, Sonar</title>
+    <id>https://eitri-edd.github.io/ai-engineer/2026-12-10/building-a-safe-software-factory-andrew-finch-sonar/</id>
+    <link href="https://eitri-edd.github.io/ai-engineer/2026-12-10/building-a-safe-software-factory-andrew-finch-sonar/" rel="alternate" type="text/html"/>
+    <link href="https://www.youtube.com/watch?v=c3Zw3I_aowU" rel="related" type="text/html"/>
+    <published>2026-12-10T14:00:00+00:00</published>
+    <updated>2026-12-29T08:22:50.670707+00:00</updated>
+    <summary>The shift toward agentic coding requires a &#x27;defense-in-depth&#x27; approach to software engineering, where safety is integrated through recursive feedback loops across the entire development lifecycle. This framework transforms the CI/CD pipeline from a simple gate into a complex, evidence-based factory that automates risk assessment and knowledge distribution.</summary>
+  </entry>
+  <entry>
+    <title>AFK Engineering (Part 3): Gemini Audio &amp; Live API — Thor Schaeff, Google DeepMind</title>
+    <id>https://eitri-edd.github.io/ai-engineer/2026-12-09/afk-engineering-part-3-gemini-audio-live-api-thor-schaeff-google-deepmind/</id>
+    <link href="https://eitri-edd.github.io/ai-engineer/2026-12-09/afk-engineering-part-3-gemini-audio-live-api-thor-schaeff-google-deepmind/" rel="alternate" type="text/html"/>
+    <link href="https://www.youtube.com/watch?v=G1vNAkHrKIQ" rel="related" type="text/html"/>
+    <published>2026-12-09T20:00:00+00:00</published>
+    <updated>2026-12-29T08:23:04.763009+00:00</updated>
+    <summary>This talk covers the Gemini ecosystem&#x27;s expanded audio capabilities, spanning speech transcription, multi-speaker TTS, and the Gemini Live API for real-time conversational agents. It emphasizes balancing the fluidity of native end-to-end audio models with the granular control provided by traditional cascade pipelines for enterprise applications.</summary>
+  </entry>
+  <entry>
+    <title>AFK Engineering (Part 2): Gemini Managed Agents — Philipp Schmid, Google DeepMind</title>
+    <id>https://eitri-edd.github.io/ai-engineer/2026-12-09/afk-engineering-part-2-gemini-managed-agents-philipp-schmid-google-deepmind/</id>
+    <link href="https://eitri-edd.github.io/ai-engineer/2026-12-09/afk-engineering-part-2-gemini-managed-agents-philipp-schmid-google-deepmind/" rel="alternate" type="text/html"/>
+    <link href="https://www.youtube.com/watch?v=8y9S9nh60zQ" rel="related" type="text/html"/>
+    <published>2026-12-09T17:00:00+00:00</published>
+    <updated>2026-12-29T08:21:43.725810+00:00</updated>
+    <summary>Gemini Managed Agents provide a serverless remote execution environment that separates model context from compute state, allowing developers to build secure, tool-use capable agents without managing infrastructure. The platform introduces a secure credentials API that uses an egress proxy to keep sensitive tokens out of the sandbox, effectively preventing credential exfiltration through prompt injection.</summary>
+  </entry>
+  <entry>
+    <title>AFK Engineering (Part 1): From Terminal to Remote Agents — Ivan Leo, Google DeepMind</title>
+    <id>https://eitri-edd.github.io/ai-engineer/2026-12-09/afk-engineering-part-1-from-terminal-to-remote-agents-ivan-leo-google-deepmind/</id>
+    <link href="https://eitri-edd.github.io/ai-engineer/2026-12-09/afk-engineering-part-1-from-terminal-to-remote-agents-ivan-leo-google-deepmind/" rel="alternate" type="text/html"/>
+    <link href="https://www.youtube.com/watch?v=GURwzKssTnk" rel="related" type="text/html"/>
+    <published>2026-12-09T14:00:00+00:00</published>
+    <updated>2026-12-29T08:23:19.787015+00:00</updated>
+    <summary>The talk presents a shift from manual prompt engineering to building durable, autonomous agentic workflows using &#x27;anti-gravity&#x27;. It advocates for codifying personal taste into persistent state, enabling agents to handle complex multi-step tasks by automating their own tool creation and testing.</summary>
+  </entry>
+  <entry>
+    <title>Build Your Own Agent Harness with eve and Vercel — Owen Kephart, Vercel</title>
+    <id>https://eitri-edd.github.io/ai-engineer/2026-12-08/build-your-own-agent-harness-with-eve-and-vercel-owen-kephart-vercel/</id>
+    <link href="https://eitri-edd.github.io/ai-engineer/2026-12-08/build-your-own-agent-harness-with-eve-and-vercel-owen-kephart-vercel/" rel="alternate" type="text/html"/>
+    <link href="https://www.youtube.com/watch?v=8ySD9XA19_Y" rel="related" type="text/html"/>
+    <published>2026-12-08T20:00:00+00:00</published>
+    <updated>2026-12-29T08:23:38.624533+00:00</updated>
+    <summary>This talk introduces &#x27;Eve&#x27;, a framework for building production-grade AI agents, focusing on the transition from local scripts to scalable, multi-user infrastructure. It emphasizes architectural patterns like durable execution, credential isolation via sandboxing, and separating the &#x27;brain&#x27; (LLM orchestration) from the &#x27;hands&#x27; (code/tool execution).</summary>
+  </entry>
+  <entry>
+    <title>The Rise of the Agent Workforce: Rethinking Agent Infrastructure — Ankit Mathur, Databricks</title>
+    <id>https://eitri-edd.github.io/ai-engineer/2026-12-08/the-rise-of-the-agent-workforce-rethinking-agent-infrastructure-ankit-mathur/</id>
+    <link href="https://eitri-edd.github.io/ai-engineer/2026-12-08/the-rise-of-the-agent-workforce-rethinking-agent-infrastructure-ankit-mathur/" rel="alternate" type="text/html"/>
+    <link href="https://www.youtube.com/watch?v=1KedACPCONk" rel="related" type="text/html"/>
+    <published>2026-12-08T14:00:00+00:00</published>
+    <updated>2026-12-29T08:23:50.201493+00:00</updated>
+    <summary>Agentic systems achieve true utility by exploring decision spaces in parallel, necessitating infrastructure that supports full state isolation. By utilizing copy-on-write branching for databases, file systems, and memory, engineers can simulate reality for agents to test hypotheses without risking production integrity.</summary>
+  </entry>
+  <entry>
+    <title>I deleted 90% of my harness (And It Got Better) — Philipp Schmid, Google DeepMind</title>
+    <id>https://eitri-edd.github.io/ai-engineer/2026-12-07/i-deleted-90-of-my-harness-and-it-got-better-philipp-schmid-google-deepmind/</id>
+    <link href="https://eitri-edd.github.io/ai-engineer/2026-12-07/i-deleted-90-of-my-harness-and-it-got-better-philipp-schmid-google-deepmind/" rel="alternate" type="text/html"/>
+    <link href="https://www.youtube.com/watch?v=AnUH-wLTizU" rel="related" type="text/html"/>
+    <published>2026-12-07T20:00:00+00:00</published>
+    <updated>2026-12-29T08:24:33.288691+00:00</updated>
+    <summary>As AI models become more capable, sophisticated agent harnesses with numerous specialized tools often become an impediment rather than an asset. By simplifying agent architectures to use minimal, powerful tools like bash, developers can achieve equivalent task accuracy while significantly reducing token consumption and latency.</summary>
+  </entry>
+  <entry>
+    <title>One Rule, One Throwaway Skill: Agent Migrations with ast-grep — Justin Poehnelt, Helen’s Foundry</title>
+    <id>https://eitri-edd.github.io/ai-engineer/2026-12-07/one-rule-one-throwaway-skill-agent-migrations-with-ast-grep-justin-poehnelt/</id>
+    <link href="https://eitri-edd.github.io/ai-engineer/2026-12-07/one-rule-one-throwaway-skill-agent-migrations-with-ast-grep-justin-poehnelt/" rel="alternate" type="text/html"/>
+    <link href="https://www.youtube.com/watch?v=BLXKd0IUqM8" rel="related" type="text/html"/>
+    <published>2026-12-07T14:00:00+00:00</published>
+    <updated>2026-12-29T08:24:42.953844+00:00</updated>
+    <summary>Successfully migrating large codebases with AI agents requires combining persistent best-practice &#x27;skills&#x27; with project-specific &#x27;throwaway&#x27; migration skills and static analysis rules. This hybrid approach prevents agents from taking dangerous shortcuts, ensures consistent error handling, and drives migrations to 100% completion to avoid &#x27;codebase slop&#x27;.</summary>
+  </entry>
+  <entry>
+    <title>Machine Trust — CJ Avilla, Anthropic</title>
+    <id>https://eitri-edd.github.io/ai-engineer/2026-12-06/machine-trust-cj-avilla-anthropic/</id>
+    <link href="https://eitri-edd.github.io/ai-engineer/2026-12-06/machine-trust-cj-avilla-anthropic/" rel="alternate" type="text/html"/>
+    <link href="https://www.youtube.com/watch?v=_uyN-ie7L9g" rel="related" type="text/html"/>
+    <published>2026-12-06T20:00:00+00:00</published>
+    <updated>2026-12-29T08:24:52.865427+00:00</updated>
+    <summary>AI engineers must move from &#x27;trust but verify&#x27; to building &#x27;trustworthy-by-default&#x27; architectures that treat agent autonomy as a configurable boundary. By implementing dynamic policy-based access control (base vs. ceiling policies) and observability-driven feedback loops, teams can securely scale agentic systems.</summary>
+  </entry>
+  <entry>
+    <title>Inference Engineering for Coding Agents — Philip Kiely, Baseten</title>
+    <id>https://eitri-edd.github.io/ai-engineer/2026-12-06/inference-engineering-for-coding-agents-philip-kiely-baseten/</id>
+    <link href="https://eitri-edd.github.io/ai-engineer/2026-12-06/inference-engineering-for-coding-agents-philip-kiely-baseten/" rel="alternate" type="text/html"/>
+    <link href="https://www.youtube.com/watch?v=u-Gy1PQ4dYw" rel="related" type="text/html"/>
+    <published>2026-12-06T14:00:00+00:00</published>
+    <updated>2026-12-29T08:25:03.002071+00:00</updated>
+    <summary>Inference optimization for coding agents requires moving beyond micro-optimizing individual kernels to a systems-level view that includes intelligent model routing and end-to-end workload profiling. Philip demonstrates that real-world performance gains come from holistic orchestration—balancing model cost vs. efficacy and using agentic frameworks to automate kernel-level performance improvements.</summary>
   </entry>
 </feed>

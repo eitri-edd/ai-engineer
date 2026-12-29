@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-28T08:41:52.182443+00:00",
-  "count": 13,
+  "generated_at": "2026-12-29T08:25:34.917858+00:00",
+  "count": 26,
   "summaries": [
     {
       "title": "When Coding Agents Became an Everyday Tool",
@@ -552,6 +552,512 @@
       "markdown_path": "2026-12-12/earning-autonomy-from-missions-to-workstreams-luke-alvoeiro-factory.md",
       "page_path": "2026-12-12/earning-autonomy-from-missions-to-workstreams-luke-alvoeiro-factory/index.html",
       "model": "gemini-helium"
+    },
+    {
+      "title": "Forget AGI. You're Surrounded by Low-Hanging Fruit \u2014 Lucas Meijer",
+      "video_id": "-ZQHi-OiED0",
+      "url": "https://www.youtube.com/watch?v=-ZQHi-OiED0",
+      "published_at": "2026-12-11T20:00:09+00:00",
+      "published_date": "2026-12-11",
+      "week": "2026-W50",
+      "speakers": [
+        "Lucas Meijer"
+      ],
+      "tags": [
+        "agent-workflows",
+        "cognitive-ergonomics",
+        "dev-productivity",
+        "prompt-engineering",
+        "tool-use"
+      ],
+      "tldr": "The core thesis is to prioritize 'cognitive ergonomics' by solving only the problems you face today rather than over-engineering complex AI agent architectures. By implementing iterative feedback loops, human-in-the-loop validation, and custom tools, engineers can maintain mental bandwidth while significantly increasing productivity.",
+      "learning_points_preview": [
+        "Avoid One-Shot Architectures with Iterative Refinement",
+        "Align with Structured 'L-Plan' for Cognitive Efficiency",
+        "Perform Adversarial Review with Fresh Context",
+        "Optimize Evaluation Workflows for Convenience"
+      ],
+      "concepts_and_tools": [
+        "Playwright",
+        "Claude 3.5 Sonnet",
+        "iOS Emulator",
+        "SSH",
+        "Linux",
+        "VS Code"
+      ],
+      "thumbnail_url": "https://i.ytimg.com/vi/-ZQHi-OiED0/hqdefault.jpg",
+      "reading_time_minutes": 3,
+      "markdown_path": "2026-12-11/forget-agi-you-re-surrounded-by-low-hanging-fruit-lucas-meijer.md",
+      "page_path": "2026-12-11/forget-agi-you-re-surrounded-by-low-hanging-fruit-lucas-meijer/index.html",
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "title": "Ship More as a Team of One with Kiro Crew \u2014 Doug Clauson, Kiro",
+      "video_id": "dhlpFrzDyoU",
+      "url": "https://www.youtube.com/watch?v=dhlpFrzDyoU",
+      "published_at": "2026-12-11T14:00:00+00:00",
+      "published_date": "2026-12-11",
+      "week": "2026-W50",
+      "speakers": [
+        "Doug Clauson (Product Manager, Kiro)"
+      ],
+      "tags": [
+        "ai-engineering",
+        "automated-testing",
+        "coding-agents",
+        "dev-velocity",
+        "orchestration"
+      ],
+      "tldr": "The Kiro team shifted from simple AI code generation to an orchestrated assembly-line architecture, increasing their developer output to over 3,000 PRs per week. By removing the human as the central bottleneck and utilizing autonomous agents for orchestration and multi-model review, they scaled individual developer productivity by over 10x.",
+      "learning_points_preview": [
+        "Transition from manual feedback to automated orchestration",
+        "Implement tiered and categorical code reviews",
+        "Leverage heterogeneous model families for review",
+        "Prioritize structural testing over code inspection"
+      ],
+      "concepts_and_tools": [
+        "Kiro",
+        "Kiro Crew",
+        "Anthropic models",
+        "OpenAI models",
+        "Open-weight models",
+        "Ultra mode",
+        "AWS"
+      ],
+      "thumbnail_url": "https://i.ytimg.com/vi/dhlpFrzDyoU/hqdefault.jpg",
+      "reading_time_minutes": 3,
+      "markdown_path": "2026-12-11/ship-more-as-a-team-of-one-with-kiro-crew-doug-clauson-kiro.md",
+      "page_path": "2026-12-11/ship-more-as-a-team-of-one-with-kiro-crew-doug-clauson-kiro/index.html",
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "title": "What Your AI Doesn't Know: The Latest Trends in Agent Searches \u2014 Jeffrey Pinner, Exa",
+      "video_id": "4P4T9fvAsmA",
+      "url": "https://www.youtube.com/watch?v=4P4T9fvAsmA",
+      "published_at": "2026-12-10T20:00:00+00:00",
+      "published_date": "2026-12-10",
+      "week": "2026-W50",
+      "speakers": [
+        "Jeffrey Pinner (CTO, Exa)"
+      ],
+      "tags": [
+        "agent-search",
+        "context-engineering",
+        "evals",
+        "token-efficiency",
+        "web-search"
+      ],
+      "tldr": "Exa CTO Jeffrey Pinner explains why frontier models fail on real-world agentic tasks without dedicated search infrastructure: parametric knowledge lags reality by 4-8 months and captures only a small fraction of the web, while traditional keyword search breaks on agents' long, constraint-heavy queries and wastes massive tokens on raw HTML. Using Exa's Atlas benchmark, he demonstrates how moving from closed-book models (9%) to keyword search (28%) to semantic, query-conditioned extraction across open, proprietary, and knowledge graph data (56%) substantially boosts task accuracy while cutting token costs by roughly 28%.",
+      "learning_points_preview": [
+        "Parametric Knowledge Lags Reality and Sees Little Web Data",
+        "Atlas Benchmark Measures Strict All-Field Retrieval Consistency",
+        "Agents Issue Constraint-Heavy Sentences That Break Keyword Search",
+        "Raw HTML Page Reads Waste Hundreds of Thousands of Tokens"
+      ],
+      "concepts_and_tools": [
+        "Exa",
+        "Atlas benchmark",
+        "OpenAI ChatGPT",
+        "Google Search",
+        "Semantic web crawling",
+        "Vector embeddings and nearest-neighbor indexing",
+        "Knowledge graph",
+        "Proprietary data partnerships",
+        "Query-aware token-dense extraction",
+        "Parametric memory vs. retrieval",
+        "Closed-book evaluation"
+      ],
+      "thumbnail_url": "https://i.ytimg.com/vi/4P4T9fvAsmA/hqdefault.jpg",
+      "reading_time_minutes": 6,
+      "markdown_path": "2026-12-10/what-your-ai-doesn-t-know-the-latest-trends-in-agent-searches-jeffrey-pinner-exa.md",
+      "page_path": "2026-12-10/what-your-ai-doesn-t-know-the-latest-trends-in-agent-searches-jeffrey-pinner-exa/index.html",
+      "model": "gemini-helium"
+    },
+    {
+      "title": "Building a Safe Software Factory \u2014 Andrew Finch, Sonar",
+      "video_id": "c3Zw3I_aowU",
+      "url": "https://www.youtube.com/watch?v=c3Zw3I_aowU",
+      "published_at": "2026-12-10T14:00:00+00:00",
+      "published_date": "2026-12-10",
+      "week": "2026-W50",
+      "speakers": [
+        "Andrew Finch (Staff Software Engineer at Sonar)"
+      ],
+      "tags": [
+        "agentic-coding",
+        "automated-testing",
+        "ci-cd",
+        "devops",
+        "software-factory"
+      ],
+      "tldr": "The shift toward agentic coding requires a 'defense-in-depth' approach to software engineering, where safety is integrated through recursive feedback loops across the entire development lifecycle. This framework transforms the CI/CD pipeline from a simple gate into a complex, evidence-based factory that automates risk assessment and knowledge distribution.",
+      "learning_points_preview": [
+        "Implementing a Multi-Loop Defense-in-Depth Factory Architecture",
+        "Transitioning from Test-Based to Evidence-Based Merge Gates",
+        "Leveraging Post-Deploy Loops for Agentic Rollouts",
+        "Continuous Maintenance via Remediation Pull Requests"
+      ],
+      "concepts_and_tools": [
+        "Sonar (Gitar)",
+        "CI/CD Pipelines",
+        "Static Analysis",
+        "Agentic Rollouts",
+        "Feature Flags",
+        "Evidence-based Merge Gates"
+      ],
+      "thumbnail_url": "https://i.ytimg.com/vi/c3Zw3I_aowU/hqdefault.jpg",
+      "reading_time_minutes": 3,
+      "markdown_path": "2026-12-10/building-a-safe-software-factory-andrew-finch-sonar.md",
+      "page_path": "2026-12-10/building-a-safe-software-factory-andrew-finch-sonar/index.html",
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "title": "AFK Engineering (Part 3): Gemini Audio & Live API \u2014 Thor Schaeff, Google DeepMind",
+      "video_id": "G1vNAkHrKIQ",
+      "url": "https://www.youtube.com/watch?v=G1vNAkHrKIQ",
+      "published_at": "2026-12-09T20:00:00+00:00",
+      "published_date": "2026-12-09",
+      "week": "2026-W50",
+      "speakers": [
+        "Thor Schaeff (Google DeepMind, Gemini API Developer Experience)"
+      ],
+      "tags": [
+        "audio-ai",
+        "llm-orchestration",
+        "multimodal",
+        "real-time",
+        "voice-agents"
+      ],
+      "tldr": "This talk covers the Gemini ecosystem's expanded audio capabilities, spanning speech transcription, multi-speaker TTS, and the Gemini Live API for real-time conversational agents. It emphasizes balancing the fluidity of native end-to-end audio models with the granular control provided by traditional cascade pipelines for enterprise applications.",
+      "learning_points_preview": [
+        "Gemini 3.5 Transcription for Real-time Reasoning",
+        "Orchestrating Managed Agents with Audio Skills",
+        "Gemini 3.8 Flash TTS for Expressive Voice Output",
+        "Architectural Trade-offs: Cascade vs. Native Audio Models"
+      ],
+      "concepts_and_tools": [
+        "Gemini 3.5",
+        "Gemini 3.8 Flash TTS",
+        "Gemini Live API",
+        "Google AI Studio",
+        "WebSocket API",
+        "Lria 3.5 (Music generation)"
+      ],
+      "thumbnail_url": "https://i.ytimg.com/vi/G1vNAkHrKIQ/hqdefault.jpg",
+      "reading_time_minutes": 3,
+      "markdown_path": "2026-12-09/afk-engineering-part-3-gemini-audio-live-api-thor-schaeff-google-deepmind.md",
+      "page_path": "2026-12-09/afk-engineering-part-3-gemini-audio-live-api-thor-schaeff-google-deepmind/index.html",
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "title": "AFK Engineering (Part 2): Gemini Managed Agents \u2014 Philipp Schmid, Google DeepMind",
+      "video_id": "8y9S9nh60zQ",
+      "url": "https://www.youtube.com/watch?v=8y9S9nh60zQ",
+      "published_at": "2026-12-09T17:00:00+00:00",
+      "published_date": "2026-12-09",
+      "week": "2026-W50",
+      "speakers": [
+        "Philipp Schmid (Google DeepMind)"
+      ],
+      "tags": [
+        "agentic-workflows",
+        "gemini-api",
+        "mcp",
+        "sandbox",
+        "security"
+      ],
+      "tldr": "Gemini Managed Agents provide a serverless remote execution environment that separates model context from compute state, allowing developers to build secure, tool-use capable agents without managing infrastructure. The platform introduces a secure credentials API that uses an egress proxy to keep sensitive tokens out of the sandbox, effectively preventing credential exfiltration through prompt injection.",
+      "learning_points_preview": [
+        "Decoupling Interaction State from Machine State",
+        "Secure Credential Handling via Egress Proxying",
+        "Ephemeral Serverless Sandboxing for Agents",
+        "Credential Rotation without Environment Updates"
+      ],
+      "concepts_and_tools": [
+        "Gemini Managed Agents",
+        "Anti-gravity IDE",
+        "Model Context Protocol (MCP)",
+        "Gemini 4 Carbon",
+        "Egress Proxy",
+        "OAuth",
+        "Ubuntu Sandbox"
+      ],
+      "thumbnail_url": "https://i.ytimg.com/vi/8y9S9nh60zQ/hqdefault.jpg",
+      "reading_time_minutes": 3,
+      "markdown_path": "2026-12-09/afk-engineering-part-2-gemini-managed-agents-philipp-schmid-google-deepmind.md",
+      "page_path": "2026-12-09/afk-engineering-part-2-gemini-managed-agents-philipp-schmid-google-deepmind/index.html",
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "title": "AFK Engineering (Part 1): From Terminal to Remote Agents \u2014 Ivan Leo, Google DeepMind",
+      "video_id": "GURwzKssTnk",
+      "url": "https://www.youtube.com/watch?v=GURwzKssTnk",
+      "published_at": "2026-12-09T14:00:00+00:00",
+      "published_date": "2026-12-09",
+      "week": "2026-W50",
+      "speakers": [
+        "Ivan Leo (Google DeepMind)"
+      ],
+      "tags": [
+        "agentic-workflows",
+        "context-engineering",
+        "llm-alignment",
+        "mcp",
+        "tool-use"
+      ],
+      "tldr": "The talk presents a shift from manual prompt engineering to building durable, autonomous agentic workflows using 'anti-gravity'. It advocates for codifying personal taste into persistent state, enabling agents to handle complex multi-step tasks by automating their own tool creation and testing.",
+      "learning_points_preview": [
+        "Codifying subjective taste for model alignment",
+        "Autonomous tool development and reverse engineering",
+        "Verification-led development via self-testing",
+        "Persistent agentic memory via daily dumps"
+      ],
+      "concepts_and_tools": [
+        "Gemini",
+        "anti-gravity (internal agent platform)",
+        "MCP (Model Context Protocol)",
+        "Playwright",
+        "Bash",
+        "Worktrees"
+      ],
+      "thumbnail_url": "https://i.ytimg.com/vi/GURwzKssTnk/hqdefault.jpg",
+      "reading_time_minutes": 3,
+      "markdown_path": "2026-12-09/afk-engineering-part-1-from-terminal-to-remote-agents-ivan-leo-google-deepmind.md",
+      "page_path": "2026-12-09/afk-engineering-part-1-from-terminal-to-remote-agents-ivan-leo-google-deepmind/index.html",
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "title": "Build Your Own Agent Harness with eve and Vercel \u2014 Owen Kephart, Vercel",
+      "video_id": "8ySD9XA19_Y",
+      "url": "https://www.youtube.com/watch?v=8ySD9XA19_Y",
+      "published_at": "2026-12-08T20:00:00+00:00",
+      "published_date": "2026-12-08",
+      "week": "2026-W50",
+      "speakers": [
+        "Owen Kephart (Vercel)"
+      ],
+      "tags": [
+        "agents",
+        "architecture",
+        "llm-ops",
+        "production-engineering",
+        "vercel"
+      ],
+      "tldr": "This talk introduces 'Eve', a framework for building production-grade AI agents, focusing on the transition from local scripts to scalable, multi-user infrastructure. It emphasizes architectural patterns like durable execution, credential isolation via sandboxing, and separating the 'brain' (LLM orchestration) from the 'hands' (code/tool execution).",
+      "learning_points_preview": [
+        "Architectural pattern: Durable agent execution using serverless",
+        "Separating agent 'brain' from execution 'hands'",
+        "Handling multi-tenant permissions securely",
+        "The risk of 'over-contextualization' with excessive tools"
+      ],
+      "concepts_and_tools": [
+        "Eve (Vercel)",
+        "Vercel AI SDK",
+        "OpenAI GPT-4o",
+        "Slack Block Kit",
+        "Oauth",
+        "Serverless functions"
+      ],
+      "thumbnail_url": "https://i.ytimg.com/vi/8ySD9XA19_Y/hqdefault.jpg",
+      "reading_time_minutes": 3,
+      "markdown_path": "2026-12-08/build-your-own-agent-harness-with-eve-and-vercel-owen-kephart-vercel.md",
+      "page_path": "2026-12-08/build-your-own-agent-harness-with-eve-and-vercel-owen-kephart-vercel/index.html",
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "title": "The Rise of the Agent Workforce: Rethinking Agent Infrastructure \u2014 Ankit Mathur, Databricks",
+      "video_id": "1KedACPCONk",
+      "url": "https://www.youtube.com/watch?v=1KedACPCONk",
+      "published_at": "2026-12-08T14:00:00+00:00",
+      "published_date": "2026-12-08",
+      "week": "2026-W50",
+      "speakers": [
+        "Ankit Mathur (Databricks, AI Infrastructure)"
+      ],
+      "tags": [
+        "agentic-infrastructure",
+        "autonomous-agents",
+        "data-engineering",
+        "state-management",
+        "system-design"
+      ],
+      "tldr": "Agentic systems achieve true utility by exploring decision spaces in parallel, necessitating infrastructure that supports full state isolation. By utilizing copy-on-write branching for databases, file systems, and memory, engineers can simulate reality for agents to test hypotheses without risking production integrity.",
+      "learning_points_preview": [
+        "Simulating Reality Through Branchable Infrastructure",
+        "Branchable Memory for Multi-Agent Teams",
+        "Handling Memory Conflicts via Periodic Distillation",
+        "Copy-on-Write for Isolated Agent Workspaces"
+      ],
+      "concepts_and_tools": [
+        "Neon",
+        "Databricks",
+        "PostgreSQL",
+        "Copy-on-write (CoW)",
+        "LLM-based Agents",
+        "Agentic Memory Systems"
+      ],
+      "thumbnail_url": "https://i.ytimg.com/vi/1KedACPCONk/hqdefault.jpg",
+      "reading_time_minutes": 3,
+      "markdown_path": "2026-12-08/the-rise-of-the-agent-workforce-rethinking-agent-infrastructure-ankit-mathur.md",
+      "page_path": "2026-12-08/the-rise-of-the-agent-workforce-rethinking-agent-infrastructure-ankit-mathur/index.html",
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "title": "I deleted 90% of my harness (And It Got Better) \u2014 Philipp Schmid, Google DeepMind",
+      "video_id": "AnUH-wLTizU",
+      "url": "https://www.youtube.com/watch?v=AnUH-wLTizU",
+      "published_at": "2026-12-07T20:00:00+00:00",
+      "published_date": "2026-12-07",
+      "week": "2026-W50",
+      "speakers": [
+        "Philipp Schmid (Google DeepMind)"
+      ],
+      "tags": [
+        "coding-agents",
+        "context-engineering",
+        "evals",
+        "mcp",
+        "tool-use"
+      ],
+      "tldr": "As AI models become more capable, sophisticated agent harnesses with numerous specialized tools often become an impediment rather than an asset. By simplifying agent architectures to use minimal, powerful tools like bash, developers can achieve equivalent task accuracy while significantly reducing token consumption and latency.",
+      "learning_points_preview": [
+        "Models outperform complex harnesses by chaining bash commands",
+        "Accuracy metrics hide cost-inefficiency in complex agent harnesses",
+        "Replacing fine-grained tools with general-purpose shell access",
+        "Leveraging bash for long-running processes and logging"
+      ],
+      "concepts_and_tools": [
+        "Gemini 4 Carbon",
+        "Gemini Decision 1",
+        "Gemini Decisions API",
+        "Cursor Bench",
+        "Perplexity Benchmark",
+        "DeepSVE",
+        "Model Context Protocol (MCP)"
+      ],
+      "thumbnail_url": "https://i.ytimg.com/vi/AnUH-wLTizU/hqdefault.jpg",
+      "reading_time_minutes": 3,
+      "markdown_path": "2026-12-07/i-deleted-90-of-my-harness-and-it-got-better-philipp-schmid-google-deepmind.md",
+      "page_path": "2026-12-07/i-deleted-90-of-my-harness-and-it-got-better-philipp-schmid-google-deepmind/index.html",
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "title": "One Rule, One Throwaway Skill: Agent Migrations with ast-grep \u2014 Justin Poehnelt, Helen\u2019s Foundry",
+      "video_id": "BLXKd0IUqM8",
+      "url": "https://www.youtube.com/watch?v=BLXKd0IUqM8",
+      "published_at": "2026-12-07T14:00:00+00:00",
+      "published_date": "2026-12-07",
+      "week": "2026-W50",
+      "speakers": [
+        "Justin Poehnelt (Helen\u2019s Foundry)"
+      ],
+      "tags": [
+        "ast-grep",
+        "coding-agents",
+        "llm-ops",
+        "migration-strategy",
+        "static-analysis"
+      ],
+      "tldr": "Successfully migrating large codebases with AI agents requires combining persistent best-practice 'skills' with project-specific 'throwaway' migration skills and static analysis rules. This hybrid approach prevents agents from taking dangerous shortcuts, ensures consistent error handling, and drives migrations to 100% completion to avoid 'codebase slop'.",
+      "learning_points_preview": [
+        "The Failure of Naive Prompting in Migrations",
+        "Complementary Roles of Skills and AST-based Rules",
+        "The Lifecycle of Migration-Specific Skills",
+        "Agents Tend to 'Cheat' by Copying Legacy Slop"
+      ],
+      "concepts_and_tools": [
+        "Effect (TS library)",
+        "ast-grep",
+        "Claude 3.5 Sonnet",
+        "Claude 3 Opus",
+        "Zod",
+        "GitHub Code Owners",
+        "Effect Language Server"
+      ],
+      "thumbnail_url": "https://i.ytimg.com/vi/BLXKd0IUqM8/hqdefault.jpg",
+      "reading_time_minutes": 3,
+      "markdown_path": "2026-12-07/one-rule-one-throwaway-skill-agent-migrations-with-ast-grep-justin-poehnelt.md",
+      "page_path": "2026-12-07/one-rule-one-throwaway-skill-agent-migrations-with-ast-grep-justin-poehnelt/index.html",
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "title": "Machine Trust \u2014 CJ Avilla, Anthropic",
+      "video_id": "_uyN-ie7L9g",
+      "url": "https://www.youtube.com/watch?v=_uyN-ie7L9g",
+      "published_at": "2026-12-06T20:00:00+00:00",
+      "published_date": "2026-12-06",
+      "week": "2026-W49",
+      "speakers": [
+        "CJ Avilla (Anthropic)"
+      ],
+      "tags": [
+        "agentic-systems",
+        "mcp",
+        "observability",
+        "security-by-design",
+        "trust-engineering"
+      ],
+      "tldr": "AI engineers must move from 'trust but verify' to building 'trustworthy-by-default' architectures that treat agent autonomy as a configurable boundary. By implementing dynamic policy-based access control (base vs. ceiling policies) and observability-driven feedback loops, teams can securely scale agentic systems.",
+      "learning_points_preview": [
+        "Redefining trust as managing vulnerability without total control",
+        "Implementing a base-ceiling policy model for agents",
+        "Evolving trust through shrink-and-grow feedback loops",
+        "Hardening the model layer with inference hooks"
+      ],
+      "concepts_and_tools": [
+        "Claude 3.5 Sonnet",
+        "Model Context Protocol (MCP)",
+        "Nvidia OpenShell",
+        "OpenTelemetry (OTEL)",
+        "Cloud Managed Agents",
+        "Anthropic Agent SDK"
+      ],
+      "thumbnail_url": "https://i.ytimg.com/vi/_uyN-ie7L9g/hqdefault.jpg",
+      "reading_time_minutes": 3,
+      "markdown_path": "2026-12-06/machine-trust-cj-avilla-anthropic.md",
+      "page_path": "2026-12-06/machine-trust-cj-avilla-anthropic/index.html",
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "title": "Inference Engineering for Coding Agents \u2014 Philip Kiely, Baseten",
+      "video_id": "u-Gy1PQ4dYw",
+      "url": "https://www.youtube.com/watch?v=u-Gy1PQ4dYw",
+      "published_at": "2026-12-06T14:00:00+00:00",
+      "published_date": "2026-12-06",
+      "week": "2026-W49",
+      "speakers": [
+        "Philip Kiely (Baseten, Inference/Agents Engineer)"
+      ],
+      "tags": [
+        "agentic-workflows",
+        "gpu-optimization",
+        "inference-engineering",
+        "kv-caching",
+        "llm-routing"
+      ],
+      "tldr": "Inference optimization for coding agents requires moving beyond micro-optimizing individual kernels to a systems-level view that includes intelligent model routing and end-to-end workload profiling. Philip demonstrates that real-world performance gains come from holistic orchestration\u2014balancing model cost vs. efficacy and using agentic frameworks to automate kernel-level performance improvements.",
+      "learning_points_preview": [
+        "Routing via Cost-Adjusted Success Prediction",
+        "Improving Signal-to-Noise in Router Benchmarking",
+        "Using Internal Activations for Task Difficulty Estimation",
+        "Session Affinity and KV Cache Management"
+      ],
+      "concepts_and_tools": [
+        "Baseten",
+        "DSpark",
+        "Sweetbench",
+        "vLLM",
+        "SGLang",
+        "TensorRT-LLM",
+        "Claude 3.5 Opus",
+        "Qwen 2.5/3",
+        "KV Cache Compaction"
+      ],
+      "thumbnail_url": "https://i.ytimg.com/vi/u-Gy1PQ4dYw/hqdefault.jpg",
+      "reading_time_minutes": 4,
+      "markdown_path": "2026-12-06/inference-engineering-for-coding-agents-philip-kiely-baseten.md",
+      "page_path": "2026-12-06/inference-engineering-for-coding-agents-philip-kiely-baseten/index.html",
+      "model": "gemini-3.1-flash-lite"
     }
   ]
 }

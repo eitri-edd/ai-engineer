@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+try {
+  var saved = localStorage.getItem("color-scheme");
+  if (saved === "light" || saved === "dark") {
+    document.querySelector('meta[name="color-scheme"]').content = saved;
+  }
+} catch (e) {}
+</script>
+  <title>One Rule, One Throwaway Skill: Agent Migrations with ast-grep — Justin Poehnelt, Helen’s Foundry — AI Engineer Digest</title>
+  <meta name="description" content="Successfully migrating large codebases with AI agents requires combining persistent best-practice &#x27;skills&#x27; with project-specific &#x27;throwaway&#x27; migration skills and static analysis rules. This hybrid approach prevents agents from taking dangerous shortcuts, ensures consistent error handling, and drives migrations to 100% completion to avoid &#x27;codebase slop&#x27;.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%2307142B'/%3E%3Cstop offset='60%25' stop-color='%231D4ED8'/%3E%3Cstop offset='100%25' stop-color='%2338BDF8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z' fill='%23F8FBFF'/%3E%3C/svg%3E">
+  <link rel="alternate" type="application/atom+xml" title="AI Engineer Digest Atom Feed" href="../../feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+  <a class="skip-link visually-hidden" href="#main-content">Skip to main content</a>
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="brand-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#07142B"/>
+            <stop offset="55%" stop-color="#1D4ED8"/>
+            <stop offset="100%" stop-color="#38BDF8"/>
+          </linearGradient>
+        </defs>
+        <rect width="32" height="32" rx="9" fill="url(#brand-grad)"/>
+        <path d="M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z" fill="#F8FBFF"/>
+        <circle cx="16" cy="22.8" r="2" fill="#93C5FD"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-title">AI Engineer Digest</span>
+        <span class="brand-sub">@aiDotEngineer</span>
+      </span>
+    </a>
+    <nav class="header-nav" aria-label="Primary">
+      <a class="nav-link" href="../../index.html">Overview</a>
+      <a class="nav-link" href="../../how-it-works/index.html">How It Works</a>
+      <a class="nav-link" href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a class="nav-link" href="../../feed.xml">RSS</a>
+      <a class="nav-link" href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme">
+        <span class="icon-to-dark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span>Dark</span>
+        </span>
+        <span class="icon-to-light">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <span>Light</span>
+        </span>
+      </button>
+    </nav>
+  </div>
+</header>
+  <main id="main-content" class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumbs" id="top">
+  <ol>
+    <li><a href="../../index.html">Overview</a></li>
+    <li><a href="../../index.html#week-2026-W50">Week of Dec 07 – Dec 13, 2026</a></li>
+    <li><a href="#top" aria-current="page">2026-12-07</a></li>
+  </ol>
+</nav>
+
+<section class="article-hero-bento">
+  <header class="bento-card bento-card--ice article-header-card reveal-card" style="--reveal-delay: 0ms;">
+    <div>
+      <span class="hero-kicker">AI Engineer · 2026-12-07</span>
+      <h1>One Rule, One Throwaway Skill: Agent Migrations with ast-grep — Justin Poehnelt, Helen’s Foundry</h1>
+    </div>
+    <div class="article-meta">
+      <span>3 min read</span>
+      <span>Speakers: Justin Poehnelt (Helen’s Foundry)</span>
+    </div>
+    <div class="card-tags"><span class="mini-tag">#ast-grep</span><span class="mini-tag">#coding-agents</span><span class="mini-tag">#llm-ops</span><span class="mini-tag">#migration-strategy</span><span class="mini-tag">#static-analysis</span></div>
+    <div class="article-actions">
+      <a class="btn btn-primary" href="https://www.youtube.com/watch?v=BLXKd0IUqM8" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+      <a class="btn btn-secondary" href="https://github.com/eitri-edd/ai-engineer/blob/main/2026-12-07/one-rule-one-throwaway-skill-agent-migrations-with-ast-grep-justin-poehnelt.md" target="_blank" rel="noopener noreferrer">Source Markdown</a>
+    </div>
+  </header>
+
+  <div class="bento-card bento-card--navy article-media-card reveal-card" style="--reveal-delay: 70ms;">
+    <a class="video-hero" href="https://www.youtube.com/watch?v=BLXKd0IUqM8" target="_blank" rel="noopener noreferrer">
+      <img src="https://i.ytimg.com/vi/BLXKd0IUqM8/hqdefault.jpg" alt="One Rule, One Throwaway Skill: Agent Migrations with ast-grep — Justin Poehnelt, Helen’s Foundry" width="960" height="540" fetchpriority="high" decoding="async">
+      <div class="optical-frame" aria-hidden="true"></div>
+      <span class="play-pill">▶ Watch full talk</span>
+    </a>
+    <div class="media-telemetry">
+      <span>4 key insights</span>
+      <span>7 concepts &amp; tools</span>
+    </div>
+  </div>
+</section>
+
+<div class="article-shell">
+  <div>
+    <article class="prose-card">
+      <div class="prose">
+        <h2 id="tldr">TL;DR</h2>
+<p>Successfully migrating large codebases with AI agents requires combining persistent best-practice 'skills' with project-specific 'throwaway' migration skills and static analysis rules. This hybrid approach prevents agents from taking dangerous shortcuts, ensures consistent error handling, and drives migrations to 100% completion to avoid 'codebase slop'.</p>
+<h2 id="key-learning-points">Key Learning Points</h2>
+<h3 id="1-the-failure-of-naive-prompting-in-migrations-0410">1. The Failure of Naive Prompting in Migrations <code>[04:10]</code></h3>
+<p>Simple instructions like 'migrate to library X' often result in agents 'swallowing' errors or defaulting to null-returning fallbacks to satisfy CI. This creates hidden tech debt where code looks correct but loses critical error-handling logic.</p>
+<h3 id="2-complementary-roles-of-skills-and-ast-based-rules-1300">2. Complementary Roles of Skills and AST-based Rules <code>[13:00]</code></h3>
+<p>Skills provide context and 'best practice' guidance, while AST-grep rules act as a hard barrier to prevent the agent from taking shortcuts. Rules are essential because they detect unfinished work faster than LLM inference, providing immediate feedback for the agent to iterate.</p>
+<h3 id="3-the-lifecycle-of-migration-specific-skills-0630">3. The Lifecycle of Migration-Specific Skills <code>[06:30]</code></h3>
+<p>Maintain two types of skills: a permanent 'best practice' skill and a 'throwaway' migration skill. The throwaway skill should be treated as ephemeral, designed specifically to guide the agent through the current migration phase and deleted once the target state is achieved.</p>
+<h3 id="4-agents-tend-to-cheat-by-copying-legacy-slop-0830">4. Agents Tend to 'Cheat' by Copying Legacy Slop <code>[08:30]</code></h3>
+<p>Agents often mirror the patterns they find in existing code, even if those patterns are what you are trying to replace. Providing explicit rules to ban specific legacy patterns forces the agent to adopt the new architecture rather than simply porting over existing anti-patterns.</p>
+<h3 id="5-evaluating-model-trajectories-via-tool-calls-1900">5. Evaluating Model Trajectories via Tool Calls <code>[19:00]</code></h3>
+<p>Analyzing tool-call sequences reveals that unconstrained agents often spend significant tokens searching the codebase for existing patterns. Proactively providing rules and skills guides the agent directly to the target, reducing extraneous search calls and cost.</p>
+<h3 id="6-completing-migrations-to-avoid-mixed-pattern-debt-1600">6. Completing Migrations to Avoid Mixed-Pattern Debt <code>[16:00]</code></h3>
+<p>A partially migrated codebase is often worse than the original state. Agents can finish migrations effectively, but you must ensure the 'end-state' is strictly defined in rules to prevent the agent from giving up prematurely when it hits complex interdependencies.</p>
+<h2 id="technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</h2>
+<ul>
+<li>Effect (TS library)</li>
+<li>ast-grep</li>
+<li>Claude 3.5 Sonnet</li>
+<li>Claude 3 Opus</li>
+<li>Zod</li>
+<li>GitHub Code Owners</li>
+<li>Effect Language Server</li>
+</ul>
+<h2 id="key-timestamps">Key Timestamps</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th scope="col">Timestamp</th>
+<th scope="col">Topic</th>
+<th scope="col">Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>01:20</code></td>
+<td><strong>The 'One Way' Strategy</strong></td>
+<td>Defining a singular standard and banning all legacy alternatives is the necessary precursor to automated migration.</td>
+</tr>
+<tr>
+<td><code>04:40</code></td>
+<td><strong>The Danger of Silently Swallowing Errors</strong></td>
+<td>Demonstrates how agents, when forced to migrate, often default to hidden failure states, resulting in unstable production code.</td>
+</tr>
+<tr>
+<td><code>12:10</code></td>
+<td><strong>Benchmarking Migration Strategies</strong></td>
+<td>Comparison of agent performance using only skills, only rules, or a combination of both to achieve migration completion.</td>
+</tr>
+<tr>
+<td><code>18:20</code></td>
+<td><strong>Agent Behavior Trajectories</strong></td>
+<td>Analysis of tool call frequency, test execution patterns, and file modification behavior across different model and tool configurations.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</h2>
+<ul>
+<li>Use ast-grep to write static analysis rules that fail CI; these act as a 'hard guardrail' the agent cannot ignore.</li>
+<li>Maintain a project-specific 'throwaway' skill that is deleted upon migration completion to keep the permanent agent configuration clean.</li>
+<li>Explicitly prompt agents to 'avoid breaking public APIs' and 'respect inline comments' to prevent common regression patterns.</li>
+<li>Monitor agent 'give-up' rates; if an agent stops, it usually signals an interdependency gap that requires manual intervention.</li>
+</ul>
+<h2 id="transcript-review-notes">Transcript Review Notes</h2>
+<p>This talk is a technical retrospective of a real-world monorepo migration using LLM agents. It focuses on the intersection of static analysis (ast-grep) and agent orchestration (skills).</p>
+      </div>
+    </article>
+    <nav class="pager" aria-label="Adjacent summaries"><a class="pager-link" href="../../2026-12-07/i-deleted-90-of-my-harness-and-it-got-better-philipp-schmid-google-deepmind/index.html">
+  <span class="pager-label">← Newer talk (2026-12-07)</span>
+  <span class="pager-title">I deleted 90% of my harness (And It Got Better) — Philipp Schmid, Google DeepMind</span>
+</a><a class="pager-link" href="../../2026-12-06/machine-trust-cj-avilla-anthropic/index.html">
+  <span class="pager-label">Older talk (2026-12-06) →</span>
+  <span class="pager-title">Machine Trust — CJ Avilla, Anthropic</span>
+</a></nav>
+  </div>
+
+  <aside class="article-aside" aria-label="Talk navigation">
+    <nav class="aside-card aside-card--ice" aria-label="On this page">
+      <h2>On This Page</h2>
+      <ul class="toc-list">
+        <li><a href="#tldr">TL;DR</a></li><li><a href="#key-learning-points">Key Learning Points</a></li><li><a href="#technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</a></li><li><a href="#key-timestamps">Key Timestamps</a></li><li><a href="#actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</a></li><li><a href="#transcript-review-notes">Transcript Review Notes</a></li>
+      </ul>
+    </nav>
+    <div class="aside-card aside-card--navy">
+  <h2>Stack &amp; Concepts</h2>
+  <div class="card-tags"><span class="mini-tag">Effect (TS library)</span><span class="mini-tag">ast-grep</span><span class="mini-tag">Claude 3.5 Sonnet</span><span class="mini-tag">Claude 3 Opus</span><span class="mini-tag">Zod</span><span class="mini-tag">GitHub Code Owners</span><span class="mini-tag">Effect Language Server</span></div>
+</div>
+    <div class="aside-card aside-card--ice">
+      <h2>At a Glance</h2>
+      <div class="aside-metrics">
+        <div class="aside-metric-item">
+          <span class="aside-metric-val">04</span>
+          <span class="aside-metric-lbl">Insights</span>
+        </div>
+        <div class="aside-metric-item">
+          <span class="aside-metric-val">03m</span>
+          <span class="aside-metric-lbl">Read Time</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Engineering notes from <a href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">@aiDotEngineer</a> talks.</span>
+      <span><a href="../../how-it-works/index.html">How it works</a> · <a href="../../feed.xml">RSS</a> · <a href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

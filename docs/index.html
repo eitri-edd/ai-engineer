@@ -105,16 +105,16 @@ try {
         <span class="metric-label">Talks</span>
         <svg class="metric-spark" viewBox="0 0 68 28" aria-hidden="true"><rect x="2" y="2" width="7" height="24" rx="3" fill="currentColor" fill-opacity="0.28"/><rect x="13" y="2" width="7" height="24" rx="3" fill="currentColor" fill-opacity="0.28"/><rect x="24" y="2" width="7" height="24" rx="3" fill="currentColor" fill-opacity="0.28"/><rect x="35" y="2" width="7" height="24" rx="3" fill="currentColor" fill-opacity="0.28"/><rect x="46" y="2" width="7" height="24" rx="3" fill="currentColor" fill-opacity="0.28"/><rect x="57" y="2" width="7" height="24" rx="3" fill="#2563eb" fill-opacity="0.95"/></svg>
       </div>
-      <div class="metric-value">13</div>
-      <div class="metric-foot">3 weekly editions</div>
+      <div class="metric-value">26</div>
+      <div class="metric-foot">4 weekly editions</div>
     </div>
 
     <div class="bento-card bento-card--navy metric-card reveal-card" style="--reveal-delay: 160ms;">
       <div class="metric-header">
         <span class="metric-label">Key Insights</span>
       </div>
-      <div class="metric-value">52</div>
-      <div class="metric-foot">48 engineering topics</div>
+      <div class="metric-value">104</div>
+      <div class="metric-foot">88 engineering topics</div>
     </div>
   </div>
 </section><section class="toolbar" id="archive" aria-label="Filter talks">
@@ -126,26 +126,27 @@ try {
     </div>
     <label class="visually-hidden" for="week-select">Filter by week</label>
     <select id="week-select" class="week-select">
-      <option value="">All weeks (3)</option>
+      <option value="">All weeks (4)</option>
       <option value="2026-W52">Week of Dec 21 – Dec 27, 2026 (2)</option>
 <option value="2026-W51">Week of Dec 14 – Dec 20, 2026 (7)</option>
-<option value="2026-W50">Week of Dec 07 – Dec 13, 2026 (4)</option>
+<option value="2026-W50">Week of Dec 07 – Dec 13, 2026 (15)</option>
+<option value="2026-W49">Week of Nov 30 – Dec 06, 2026 (2)</option>
     </select>
   </div>
   <div class="tag-bar" role="group" aria-label="Filter by topic"><button type="button" class="tag-chip" data-tag="coding-agents" aria-pressed="false">#coding-agents</button>
 <button type="button" class="tag-chip" data-tag="context-engineering" aria-pressed="false">#context-engineering</button>
-<button type="button" class="tag-chip" data-tag="code-review" aria-pressed="false">#code-review</button>
-<button type="button" class="tag-chip" data-tag="evals" aria-pressed="false">#evals</button>
-<button type="button" class="tag-chip" data-tag="multi-agent" aria-pressed="false">#multi-agent</button>
-<button type="button" class="tag-chip" data-tag="claude-code" aria-pressed="false">#claude-code</button>
 <button type="button" class="tag-chip" data-tag="mcp" aria-pressed="false">#mcp</button>
+<button type="button" class="tag-chip" data-tag="evals" aria-pressed="false">#evals</button>
+<button type="button" class="tag-chip" data-tag="code-review" aria-pressed="false">#code-review</button>
+<button type="button" class="tag-chip" data-tag="tool-use" aria-pressed="false">#tool-use</button>
+<button type="button" class="tag-chip" data-tag="multi-agent" aria-pressed="false">#multi-agent</button>
 <button type="button" class="tag-chip" data-tag="ci-cd" aria-pressed="false">#ci-cd</button>
 <button type="button" class="tag-chip" data-tag="software-factory" aria-pressed="false">#software-factory</button>
-<button type="button" class="tag-chip" data-tag="ai-security" aria-pressed="false">#ai-security</button>
-<button type="button" class="tag-chip" data-tag="sandboxing" aria-pressed="false">#sandboxing</button>
-<button type="button" class="tag-chip" data-tag="agent-reliability" aria-pressed="false">#agent-reliability</button></div>
+<button type="button" class="tag-chip" data-tag="agentic-workflows" aria-pressed="false">#agentic-workflows</button>
+<button type="button" class="tag-chip" data-tag="claude-code" aria-pressed="false">#claude-code</button>
+<button type="button" class="tag-chip" data-tag="orchestration" aria-pressed="false">#orchestration</button></div>
   <div class="results-meta">
-    <span id="results-count" aria-live="polite">13 talks</span>
+    <span id="results-count" aria-live="polite">26 talks</span>
     <button type="button" id="clear-filters" class="clear-btn" hidden>Clear filters</button>
   </div>
 </section><section class="week-section" id="week-2026-W52">
@@ -430,7 +431,7 @@ try {
 <section class="week-section" id="week-2026-W50">
   <div class="week-header">
     <h2 class="week-title">Week of Dec 07 – Dec 13, 2026</h2>
-    <span class="week-code">2026-W50 · 4 talks</span>
+    <span class="week-code">2026-W50 · 15 talks</span>
   </div>
   <div class="bento-grid">
     <article class="talk-card bento-span-7 talk-card--navy reveal-card" style="--reveal-delay: 0ms;" data-search="agentic code review with omnigent — elise gonzales &amp; bradford chang, databricks elise gonzales — product manager, databricks (omnigent) bradford chang — solution architect, databricks elise gonzales and bradford chang run a hands-on workshop demonstrating how to build an end-to-end agentic code review and repair loop using omnigent, an open-source meta-harness that wraps coding agents like claude code, codex, and cursor behind a unified yaml-driven layer. by fanning a single pull request diff across multiple harnesses, swapping models and review prompts declaratively, and enforcing cross-harness tool policies alongside manual repair triggers, teams can offload first-pass triage from overloaded human reviewers without sacrificing control or safety. multi-harness cross-review catches bugs single models miss meta-harness architecture unifies routing, control, and native capabilities declarative yaml decouples review criteria and model selection from ci plumbing cross-harness tool policies block actions without crashing agent loops omnigent (open-source meta-harness) poly (omnigent multi-harness orchestrator agent) claude code (sonnet, opus) codex (gpt) cursor pi model context protocol (mcp) neon ai gateway github actions declarative yaml policies &amp; os-level sandboxing agentic-sdlc-workshop repository omni-resolve agent code-review coding-agents github-actions multi-agent sandboxing tool-policies 2026-12-13" data-tags="code-review,coding-agents,github-actions,multi-agent,sandboxing,tool-policies" data-week="2026-W50">
@@ -491,7 +492,7 @@ try {
       </div>
     </div>
   </div>
-</article><article class="talk-card bento-span-6 talk-card--ice reveal-card" style="--reveal-delay: 110ms;" data-search="what it takes to run a company on agent swarms — karan vaidya, composio karan vaidya (co-founder &amp; cto, composio) karan vaidya shares a production case study of running composio&#x27;s security defense, sre, gtm, and hiring operations with swarms of ai agents built around triggers, isolated surface-area agents, and human-in-the-loop review. because company-wide agents operate across 106+ apps without tests or git rollbacks—and must ingest untrusted external data—running them safely requires granular scoped credentials, bidirectional prompt-injection firewalls powered by small language models, and periodic pruning to curb linear token-cost sprawl. why company-wide agents are harder than coding agents core swarm loop: trigger, single-surface fan-out, review two-tier security swarm defending against sub-day exploits deploy-triggered sre swarm for early rollback detection composio composio firewall claude codex model context protocol (mcp) datadog aws cloudtrail cloudflare audit logs cloudflare waf slack github advisories cve feeds access-control agent-swarms ai-security multi-agent-systems prompt-injection sre-agents 2026-12-12" data-tags="access-control,agent-swarms,ai-security,multi-agent-systems,prompt-injection,sre-agents" data-week="2026-W50">
+</article><article class="talk-card bento-span-4 talk-card--ice reveal-card" style="--reveal-delay: 110ms;" data-search="what it takes to run a company on agent swarms — karan vaidya, composio karan vaidya (co-founder &amp; cto, composio) karan vaidya shares a production case study of running composio&#x27;s security defense, sre, gtm, and hiring operations with swarms of ai agents built around triggers, isolated surface-area agents, and human-in-the-loop review. because company-wide agents operate across 106+ apps without tests or git rollbacks—and must ingest untrusted external data—running them safely requires granular scoped credentials, bidirectional prompt-injection firewalls powered by small language models, and periodic pruning to curb linear token-cost sprawl. why company-wide agents are harder than coding agents core swarm loop: trigger, single-surface fan-out, review two-tier security swarm defending against sub-day exploits deploy-triggered sre swarm for early rollback detection composio composio firewall claude codex model context protocol (mcp) datadog aws cloudtrail cloudflare audit logs cloudflare waf slack github advisories cve feeds access-control agent-swarms ai-security multi-agent-systems prompt-injection sre-agents 2026-12-12" data-tags="access-control,agent-swarms,ai-security,multi-agent-systems,prompt-injection,sre-agents" data-week="2026-W50">
   <div class="talk-card-inner">
     <a class="card-thumb-link" href="./2026-12-12/what-it-takes-to-run-a-company-on-agent-swarms-karan-vaidya-composio/index.html">
       <img class="card-thumb" src="https://i2.ytimg.com/vi/UexsaUJzmjg/hqdefault.jpg" alt="What It Takes to Run a Company on Agent Swarms — Karan Vaidya, Composio" width="480" height="270" loading="lazy" decoding="async">
@@ -520,12 +521,12 @@ try {
       </div>
     </div>
   </div>
-</article><article class="talk-card bento-span-6 talk-card--ice reveal-card" style="--reveal-delay: 165ms;" data-search="earning autonomy: from missions to workstreams — luke alvoeiro, factory luke alvoeiro (core agent team lead, factory) factory&#x27;s luke alvoeiro explains why production teams get the most from coding agents by ramping autonomy gradually—checkpoint by checkpoint—rather than handing over full control on day one. drawing lessons from their earlier missions product, factory rebuilt around workstreams: an os-inspired platform combining programmatic tool calling, pluggable vpc sandboxes, shared agent memory, policy-isolated risk judging, and regret-free merge rate tracking. running workstreams internally, factory ships 52% of its prs from autonomous workstreams and hit ~800 weekend prs with droid writing 99% and reviewing all of them. why upfront multi-agent plans (missions) hit a ceiling programmatic tool calling cuts agent token spend by ~16x decouple compute with reusable, vpc-pluggable sandbox environments replace rigid agent dags with os-style workstream orchestrators factory droid missions workstreams environments (sandbox definitions) programmatic tool calling (code mode) risk judge (mainline policy evaluation) regret-free merge rate autonomy levels (l1-l4) linear sentry slack agent-orchestration coding-agents evals sandboxing software-factory tool-use 2026-12-12" data-tags="agent-orchestration,coding-agents,evals,sandboxing,software-factory,tool-use" data-week="2026-W50">
+</article><article class="talk-card bento-span-4 talk-card--navy reveal-card" style="--reveal-delay: 165ms;" data-search="earning autonomy: from missions to workstreams — luke alvoeiro, factory luke alvoeiro (core agent team lead, factory) factory&#x27;s luke alvoeiro explains why production teams get the most from coding agents by ramping autonomy gradually—checkpoint by checkpoint—rather than handing over full control on day one. drawing lessons from their earlier missions product, factory rebuilt around workstreams: an os-inspired platform combining programmatic tool calling, pluggable vpc sandboxes, shared agent memory, policy-isolated risk judging, and regret-free merge rate tracking. running workstreams internally, factory ships 52% of its prs from autonomous workstreams and hit ~800 weekend prs with droid writing 99% and reviewing all of them. why upfront multi-agent plans (missions) hit a ceiling programmatic tool calling cuts agent token spend by ~16x decouple compute with reusable, vpc-pluggable sandbox environments replace rigid agent dags with os-style workstream orchestrators factory droid missions workstreams environments (sandbox definitions) programmatic tool calling (code mode) risk judge (mainline policy evaluation) regret-free merge rate autonomy levels (l1-l4) linear sentry slack agent-orchestration coding-agents evals sandboxing software-factory tool-use 2026-12-12" data-tags="agent-orchestration,coding-agents,evals,sandboxing,software-factory,tool-use" data-week="2026-W50">
   <div class="talk-card-inner">
     <a class="card-thumb-link" href="./2026-12-12/earning-autonomy-from-missions-to-workstreams-luke-alvoeiro-factory/index.html">
       <img class="card-thumb" src="https://i1.ytimg.com/vi/PEkRWqhBbl4/hqdefault.jpg" alt="Earning Autonomy: From Missions to Workstreams — Luke Alvoeiro, Factory" width="480" height="270" loading="lazy" decoding="async">
       <div class="card-thumb-scrim" aria-hidden="true"></div>
-      
+      <div class="optical-frame" aria-hidden="true"></div>
       <div class="card-floating-meta">
         <span class="card-badge">2026-12-12</span>
         <span class="card-badge">6 min</span>
@@ -546,6 +547,392 @@ try {
       <div class="card-footer">
         <a class="card-read-link" href="./2026-12-12/earning-autonomy-from-missions-to-workstreams-luke-alvoeiro-factory/index.html">Read learning notes →</a>
         <a class="card-yt-link" href="https://www.youtube.com/watch?v=PEkRWqhBbl4" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+      </div>
+    </div>
+  </div>
+</article><article class="talk-card bento-span-4 talk-card--ice reveal-card" style="--reveal-delay: 220ms;" data-search="forget agi. you&#x27;re surrounded by low-hanging fruit — lucas meijer lucas meijer the core thesis is to prioritize &#x27;cognitive ergonomics&#x27; by solving only the problems you face today rather than over-engineering complex ai agent architectures. by implementing iterative feedback loops, human-in-the-loop validation, and custom tools, engineers can maintain mental bandwidth while significantly increasing productivity. avoid one-shot architectures with iterative refinement align with structured &#x27;l-plan&#x27; for cognitive efficiency perform adversarial review with fresh context optimize evaluation workflows for convenience playwright claude 3.5 sonnet ios emulator ssh linux vs code agent-workflows cognitive-ergonomics dev-productivity prompt-engineering tool-use 2026-12-11" data-tags="agent-workflows,cognitive-ergonomics,dev-productivity,prompt-engineering,tool-use" data-week="2026-W50">
+  <div class="talk-card-inner">
+    <a class="card-thumb-link" href="./2026-12-11/forget-agi-you-re-surrounded-by-low-hanging-fruit-lucas-meijer/index.html">
+      <img class="card-thumb" src="https://i.ytimg.com/vi/-ZQHi-OiED0/hqdefault.jpg" alt="Forget AGI. You&#x27;re Surrounded by Low-Hanging Fruit — Lucas Meijer" width="480" height="270" loading="lazy" decoding="async">
+      <div class="card-thumb-scrim" aria-hidden="true"></div>
+      
+      <div class="card-floating-meta">
+        <span class="card-badge">2026-12-11</span>
+        <span class="card-badge">3 min</span>
+      </div>
+    </a>
+    <div class="card-content">
+      <div class="card-body">
+        <div class="card-meta-row">
+          <span>AI Engineer</span>
+          <span>4 insights</span>
+        </div>
+        <h3 class="card-title"><a href="./2026-12-11/forget-agi-you-re-surrounded-by-low-hanging-fruit-lucas-meijer/index.html">Forget AGI. You&#x27;re Surrounded by Low-Hanging Fruit — Lucas Meijer</a></h3>
+        <div class="card-speakers">Lucas Meijer</div>
+        <p class="card-tldr">The core thesis is to prioritize &#x27;cognitive ergonomics&#x27; by solving only the problems you face today rather than over-engineering complex AI agent architectures. By implementing iterative feedback loops, human-in-the-loop validation, and custom tools, engineers can maintain mental bandwidth while significantly increasing productivity.</p>
+        <ul class="card-points"><li>Avoid One-Shot Architectures with Iterative Refinement</li><li>Align with Structured &#x27;L-Plan&#x27; for Cognitive Efficiency</li><li>Perform Adversarial Review with Fresh Context</li></ul>
+        <div class="card-tags"><span class="mini-tag">#agent-workflows</span><span class="mini-tag">#cognitive-ergonomics</span><span class="mini-tag">#dev-productivity</span><span class="mini-tag">#prompt-engineering</span></div>
+      </div>
+      <div class="card-footer">
+        <a class="card-read-link" href="./2026-12-11/forget-agi-you-re-surrounded-by-low-hanging-fruit-lucas-meijer/index.html">Read learning notes →</a>
+        <a class="card-yt-link" href="https://www.youtube.com/watch?v=-ZQHi-OiED0" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+      </div>
+    </div>
+  </div>
+</article><article class="talk-card bento-span-5 talk-card--ice reveal-card" style="--reveal-delay: 240ms;" data-search="ship more as a team of one with kiro crew — doug clauson, kiro doug clauson (product manager, kiro) the kiro team shifted from simple ai code generation to an orchestrated assembly-line architecture, increasing their developer output to over 3,000 prs per week. by removing the human as the central bottleneck and utilizing autonomous agents for orchestration and multi-model review, they scaled individual developer productivity by over 10x. transition from manual feedback to automated orchestration implement tiered and categorical code reviews leverage heterogeneous model families for review prioritize structural testing over code inspection kiro kiro crew anthropic models openai models open-weight models ultra mode aws ai-engineering automated-testing coding-agents dev-velocity orchestration 2026-12-11" data-tags="ai-engineering,automated-testing,coding-agents,dev-velocity,orchestration" data-week="2026-W50">
+  <div class="talk-card-inner">
+    <a class="card-thumb-link" href="./2026-12-11/ship-more-as-a-team-of-one-with-kiro-crew-doug-clauson-kiro/index.html">
+      <img class="card-thumb" src="https://i.ytimg.com/vi/dhlpFrzDyoU/hqdefault.jpg" alt="Ship More as a Team of One with Kiro Crew — Doug Clauson, Kiro" width="480" height="270" loading="lazy" decoding="async">
+      <div class="card-thumb-scrim" aria-hidden="true"></div>
+      
+      <div class="card-floating-meta">
+        <span class="card-badge">2026-12-11</span>
+        <span class="card-badge">3 min</span>
+      </div>
+    </a>
+    <div class="card-content">
+      <div class="card-body">
+        <div class="card-meta-row">
+          <span>AI Engineer</span>
+          <span>4 insights</span>
+        </div>
+        <h3 class="card-title"><a href="./2026-12-11/ship-more-as-a-team-of-one-with-kiro-crew-doug-clauson-kiro/index.html">Ship More as a Team of One with Kiro Crew — Doug Clauson, Kiro</a></h3>
+        <div class="card-speakers">Doug Clauson (Product Manager, Kiro)</div>
+        <p class="card-tldr">The Kiro team shifted from simple AI code generation to an orchestrated assembly-line architecture, increasing their developer output to over 3,000 PRs per week. By removing the human as the central bottleneck and utilizing autonomous agents for orchestration and multi-model review, they scaled individual developer productivity by over 10x.</p>
+        <ul class="card-points"><li>Transition from manual feedback to automated orchestration</li><li>Implement tiered and categorical code reviews</li><li>Leverage heterogeneous model families for review</li></ul>
+        <div class="card-tags"><span class="mini-tag">#ai-engineering</span><span class="mini-tag">#automated-testing</span><span class="mini-tag">#coding-agents</span><span class="mini-tag">#dev-velocity</span></div>
+      </div>
+      <div class="card-footer">
+        <a class="card-read-link" href="./2026-12-11/ship-more-as-a-team-of-one-with-kiro-crew-doug-clauson-kiro/index.html">Read learning notes →</a>
+        <a class="card-yt-link" href="https://www.youtube.com/watch?v=dhlpFrzDyoU" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+      </div>
+    </div>
+  </div>
+</article><article class="talk-card bento-span-7 talk-card--navy reveal-card" style="--reveal-delay: 240ms;" data-search="what your ai doesn&#x27;t know: the latest trends in agent searches — jeffrey pinner, exa jeffrey pinner (cto, exa) exa cto jeffrey pinner explains why frontier models fail on real-world agentic tasks without dedicated search infrastructure: parametric knowledge lags reality by 4-8 months and captures only a small fraction of the web, while traditional keyword search breaks on agents&#x27; long, constraint-heavy queries and wastes massive tokens on raw html. using exa&#x27;s atlas benchmark, he demonstrates how moving from closed-book models (9%) to keyword search (28%) to semantic, query-conditioned extraction across open, proprietary, and knowledge graph data (56%) substantially boosts task accuracy while cutting token costs by roughly 28%. parametric knowledge lags reality and sees little web data atlas benchmark measures strict all-field retrieval consistency agents issue constraint-heavy sentences that break keyword search raw html page reads waste hundreds of thousands of tokens exa atlas benchmark openai chatgpt google search semantic web crawling vector embeddings and nearest-neighbor indexing knowledge graph proprietary data partnerships query-aware token-dense extraction parametric memory vs. retrieval closed-book evaluation agent-search context-engineering evals token-efficiency web-search 2026-12-10" data-tags="agent-search,context-engineering,evals,token-efficiency,web-search" data-week="2026-W50">
+  <div class="talk-card-inner">
+    <a class="card-thumb-link" href="./2026-12-10/what-your-ai-doesn-t-know-the-latest-trends-in-agent-searches-jeffrey-pinner-exa/index.html">
+      <img class="card-thumb" src="https://i.ytimg.com/vi/4P4T9fvAsmA/hqdefault.jpg" alt="What Your AI Doesn&#x27;t Know: The Latest Trends in Agent Searches — Jeffrey Pinner, Exa" width="480" height="270" loading="lazy" decoding="async">
+      <div class="card-thumb-scrim" aria-hidden="true"></div>
+      <div class="optical-frame" aria-hidden="true"></div>
+      <div class="card-floating-meta">
+        <span class="card-badge">2026-12-10</span>
+        <span class="card-badge">6 min</span>
+      </div>
+    </a>
+    <div class="card-content">
+      <div class="card-body">
+        <div class="card-meta-row">
+          <span>AI Engineer</span>
+          <span>4 insights</span>
+        </div>
+        <h3 class="card-title"><a href="./2026-12-10/what-your-ai-doesn-t-know-the-latest-trends-in-agent-searches-jeffrey-pinner-exa/index.html">What Your AI Doesn&#x27;t Know: The Latest Trends in Agent Searches — Jeffrey Pinner, Exa</a></h3>
+        <div class="card-speakers">Jeffrey Pinner (CTO, Exa)</div>
+        <p class="card-tldr">Exa CTO Jeffrey Pinner explains why frontier models fail on real-world agentic tasks without dedicated search infrastructure: parametric knowledge lags reality by 4-8 months and captures only a small fraction of the web, while traditional keyword search breaks on agents&#x27; long, constraint-heavy queries and wastes massive tokens on raw HTML. Using Exa&#x27;s Atlas benchmark, he demonstrates how moving from closed-book models (9%) to keyword search (28%) to semantic, query-conditioned extraction across open, proprietary, and knowledge graph data (56%) substantially boosts task accuracy while cutting token costs by roughly 28%.</p>
+        <ul class="card-points"><li>Parametric Knowledge Lags Reality and Sees Little Web Data</li><li>Atlas Benchmark Measures Strict All-Field Retrieval Consistency</li><li>Agents Issue Constraint-Heavy Sentences That Break Keyword Search</li></ul>
+        <div class="card-tags"><span class="mini-tag">#agent-search</span><span class="mini-tag">#context-engineering</span><span class="mini-tag">#evals</span><span class="mini-tag">#token-efficiency</span></div>
+      </div>
+      <div class="card-footer">
+        <a class="card-read-link" href="./2026-12-10/what-your-ai-doesn-t-know-the-latest-trends-in-agent-searches-jeffrey-pinner-exa/index.html">Read learning notes →</a>
+        <a class="card-yt-link" href="https://www.youtube.com/watch?v=4P4T9fvAsmA" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+      </div>
+    </div>
+  </div>
+</article><article class="talk-card bento-span-4 talk-card--navy reveal-card" style="--reveal-delay: 240ms;" data-search="building a safe software factory — andrew finch, sonar andrew finch (staff software engineer at sonar) the shift toward agentic coding requires a &#x27;defense-in-depth&#x27; approach to software engineering, where safety is integrated through recursive feedback loops across the entire development lifecycle. this framework transforms the ci/cd pipeline from a simple gate into a complex, evidence-based factory that automates risk assessment and knowledge distribution. implementing a multi-loop defense-in-depth factory architecture transitioning from test-based to evidence-based merge gates leveraging post-deploy loops for agentic rollouts continuous maintenance via remediation pull requests sonar (gitar) ci/cd pipelines static analysis agentic rollouts feature flags evidence-based merge gates agentic-coding automated-testing ci-cd devops software-factory 2026-12-10" data-tags="agentic-coding,automated-testing,ci-cd,devops,software-factory" data-week="2026-W50">
+  <div class="talk-card-inner">
+    <a class="card-thumb-link" href="./2026-12-10/building-a-safe-software-factory-andrew-finch-sonar/index.html">
+      <img class="card-thumb" src="https://i.ytimg.com/vi/c3Zw3I_aowU/hqdefault.jpg" alt="Building a Safe Software Factory — Andrew Finch, Sonar" width="480" height="270" loading="lazy" decoding="async">
+      <div class="card-thumb-scrim" aria-hidden="true"></div>
+      <div class="optical-frame" aria-hidden="true"></div>
+      <div class="card-floating-meta">
+        <span class="card-badge">2026-12-10</span>
+        <span class="card-badge">3 min</span>
+      </div>
+    </a>
+    <div class="card-content">
+      <div class="card-body">
+        <div class="card-meta-row">
+          <span>AI Engineer</span>
+          <span>4 insights</span>
+        </div>
+        <h3 class="card-title"><a href="./2026-12-10/building-a-safe-software-factory-andrew-finch-sonar/index.html">Building a Safe Software Factory — Andrew Finch, Sonar</a></h3>
+        <div class="card-speakers">Andrew Finch (Staff Software Engineer at Sonar)</div>
+        <p class="card-tldr">The shift toward agentic coding requires a &#x27;defense-in-depth&#x27; approach to software engineering, where safety is integrated through recursive feedback loops across the entire development lifecycle. This framework transforms the CI/CD pipeline from a simple gate into a complex, evidence-based factory that automates risk assessment and knowledge distribution.</p>
+        <ul class="card-points"><li>Implementing a Multi-Loop Defense-in-Depth Factory Architecture</li><li>Transitioning from Test-Based to Evidence-Based Merge Gates</li><li>Leveraging Post-Deploy Loops for Agentic Rollouts</li></ul>
+        <div class="card-tags"><span class="mini-tag">#agentic-coding</span><span class="mini-tag">#automated-testing</span><span class="mini-tag">#ci-cd</span><span class="mini-tag">#devops</span></div>
+      </div>
+      <div class="card-footer">
+        <a class="card-read-link" href="./2026-12-10/building-a-safe-software-factory-andrew-finch-sonar/index.html">Read learning notes →</a>
+        <a class="card-yt-link" href="https://www.youtube.com/watch?v=c3Zw3I_aowU" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+      </div>
+    </div>
+  </div>
+</article><article class="talk-card bento-span-4 talk-card--ice reveal-card" style="--reveal-delay: 240ms;" data-search="afk engineering (part 3): gemini audio &amp; live api — thor schaeff, google deepmind thor schaeff (google deepmind, gemini api developer experience) this talk covers the gemini ecosystem&#x27;s expanded audio capabilities, spanning speech transcription, multi-speaker tts, and the gemini live api for real-time conversational agents. it emphasizes balancing the fluidity of native end-to-end audio models with the granular control provided by traditional cascade pipelines for enterprise applications. gemini 3.5 transcription for real-time reasoning orchestrating managed agents with audio skills gemini 3.8 flash tts for expressive voice output architectural trade-offs: cascade vs. native audio models gemini 3.5 gemini 3.8 flash tts gemini live api google ai studio websocket api lria 3.5 (music generation) audio-ai llm-orchestration multimodal real-time voice-agents 2026-12-09" data-tags="audio-ai,llm-orchestration,multimodal,real-time,voice-agents" data-week="2026-W50">
+  <div class="talk-card-inner">
+    <a class="card-thumb-link" href="./2026-12-09/afk-engineering-part-3-gemini-audio-live-api-thor-schaeff-google-deepmind/index.html">
+      <img class="card-thumb" src="https://i.ytimg.com/vi/G1vNAkHrKIQ/hqdefault.jpg" alt="AFK Engineering (Part 3): Gemini Audio &amp; Live API — Thor Schaeff, Google DeepMind" width="480" height="270" loading="lazy" decoding="async">
+      <div class="card-thumb-scrim" aria-hidden="true"></div>
+      
+      <div class="card-floating-meta">
+        <span class="card-badge">2026-12-09</span>
+        <span class="card-badge">3 min</span>
+      </div>
+    </a>
+    <div class="card-content">
+      <div class="card-body">
+        <div class="card-meta-row">
+          <span>AI Engineer</span>
+          <span>4 insights</span>
+        </div>
+        <h3 class="card-title"><a href="./2026-12-09/afk-engineering-part-3-gemini-audio-live-api-thor-schaeff-google-deepmind/index.html">AFK Engineering (Part 3): Gemini Audio &amp; Live API — Thor Schaeff, Google DeepMind</a></h3>
+        <div class="card-speakers">Thor Schaeff (Google DeepMind, Gemini API Developer Experience)</div>
+        <p class="card-tldr">This talk covers the Gemini ecosystem&#x27;s expanded audio capabilities, spanning speech transcription, multi-speaker TTS, and the Gemini Live API for real-time conversational agents. It emphasizes balancing the fluidity of native end-to-end audio models with the granular control provided by traditional cascade pipelines for enterprise applications.</p>
+        <ul class="card-points"><li>Gemini 3.5 Transcription for Real-time Reasoning</li><li>Orchestrating Managed Agents with Audio Skills</li><li>Gemini 3.8 Flash TTS for Expressive Voice Output</li></ul>
+        <div class="card-tags"><span class="mini-tag">#audio-ai</span><span class="mini-tag">#llm-orchestration</span><span class="mini-tag">#multimodal</span><span class="mini-tag">#real-time</span></div>
+      </div>
+      <div class="card-footer">
+        <a class="card-read-link" href="./2026-12-09/afk-engineering-part-3-gemini-audio-live-api-thor-schaeff-google-deepmind/index.html">Read learning notes →</a>
+        <a class="card-yt-link" href="https://www.youtube.com/watch?v=G1vNAkHrKIQ" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+      </div>
+    </div>
+  </div>
+</article><article class="talk-card bento-span-4 talk-card--ice reveal-card" style="--reveal-delay: 240ms;" data-search="afk engineering (part 2): gemini managed agents — philipp schmid, google deepmind philipp schmid (google deepmind) gemini managed agents provide a serverless remote execution environment that separates model context from compute state, allowing developers to build secure, tool-use capable agents without managing infrastructure. the platform introduces a secure credentials api that uses an egress proxy to keep sensitive tokens out of the sandbox, effectively preventing credential exfiltration through prompt injection. decoupling interaction state from machine state secure credential handling via egress proxying ephemeral serverless sandboxing for agents credential rotation without environment updates gemini managed agents anti-gravity ide model context protocol (mcp) gemini 4 carbon egress proxy oauth ubuntu sandbox agentic-workflows gemini-api mcp sandbox security 2026-12-09" data-tags="agentic-workflows,gemini-api,mcp,sandbox,security" data-week="2026-W50">
+  <div class="talk-card-inner">
+    <a class="card-thumb-link" href="./2026-12-09/afk-engineering-part-2-gemini-managed-agents-philipp-schmid-google-deepmind/index.html">
+      <img class="card-thumb" src="https://i.ytimg.com/vi/8y9S9nh60zQ/hqdefault.jpg" alt="AFK Engineering (Part 2): Gemini Managed Agents — Philipp Schmid, Google DeepMind" width="480" height="270" loading="lazy" decoding="async">
+      <div class="card-thumb-scrim" aria-hidden="true"></div>
+      
+      <div class="card-floating-meta">
+        <span class="card-badge">2026-12-09</span>
+        <span class="card-badge">3 min</span>
+      </div>
+    </a>
+    <div class="card-content">
+      <div class="card-body">
+        <div class="card-meta-row">
+          <span>AI Engineer</span>
+          <span>4 insights</span>
+        </div>
+        <h3 class="card-title"><a href="./2026-12-09/afk-engineering-part-2-gemini-managed-agents-philipp-schmid-google-deepmind/index.html">AFK Engineering (Part 2): Gemini Managed Agents — Philipp Schmid, Google DeepMind</a></h3>
+        <div class="card-speakers">Philipp Schmid (Google DeepMind)</div>
+        <p class="card-tldr">Gemini Managed Agents provide a serverless remote execution environment that separates model context from compute state, allowing developers to build secure, tool-use capable agents without managing infrastructure. The platform introduces a secure credentials API that uses an egress proxy to keep sensitive tokens out of the sandbox, effectively preventing credential exfiltration through prompt injection.</p>
+        <ul class="card-points"><li>Decoupling Interaction State from Machine State</li><li>Secure Credential Handling via Egress Proxying</li><li>Ephemeral Serverless Sandboxing for Agents</li></ul>
+        <div class="card-tags"><span class="mini-tag">#agentic-workflows</span><span class="mini-tag">#gemini-api</span><span class="mini-tag">#mcp</span><span class="mini-tag">#sandbox</span></div>
+      </div>
+      <div class="card-footer">
+        <a class="card-read-link" href="./2026-12-09/afk-engineering-part-2-gemini-managed-agents-philipp-schmid-google-deepmind/index.html">Read learning notes →</a>
+        <a class="card-yt-link" href="https://www.youtube.com/watch?v=8y9S9nh60zQ" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+      </div>
+    </div>
+  </div>
+</article><article class="talk-card bento-span-6 talk-card--ice reveal-card" style="--reveal-delay: 240ms;" data-search="afk engineering (part 1): from terminal to remote agents — ivan leo, google deepmind ivan leo (google deepmind) the talk presents a shift from manual prompt engineering to building durable, autonomous agentic workflows using &#x27;anti-gravity&#x27;. it advocates for codifying personal taste into persistent state, enabling agents to handle complex multi-step tasks by automating their own tool creation and testing. codifying subjective taste for model alignment autonomous tool development and reverse engineering verification-led development via self-testing persistent agentic memory via daily dumps gemini anti-gravity (internal agent platform) mcp (model context protocol) playwright bash worktrees agentic-workflows context-engineering llm-alignment mcp tool-use 2026-12-09" data-tags="agentic-workflows,context-engineering,llm-alignment,mcp,tool-use" data-week="2026-W50">
+  <div class="talk-card-inner">
+    <a class="card-thumb-link" href="./2026-12-09/afk-engineering-part-1-from-terminal-to-remote-agents-ivan-leo-google-deepmind/index.html">
+      <img class="card-thumb" src="https://i.ytimg.com/vi/GURwzKssTnk/hqdefault.jpg" alt="AFK Engineering (Part 1): From Terminal to Remote Agents — Ivan Leo, Google DeepMind" width="480" height="270" loading="lazy" decoding="async">
+      <div class="card-thumb-scrim" aria-hidden="true"></div>
+      
+      <div class="card-floating-meta">
+        <span class="card-badge">2026-12-09</span>
+        <span class="card-badge">3 min</span>
+      </div>
+    </a>
+    <div class="card-content">
+      <div class="card-body">
+        <div class="card-meta-row">
+          <span>AI Engineer</span>
+          <span>4 insights</span>
+        </div>
+        <h3 class="card-title"><a href="./2026-12-09/afk-engineering-part-1-from-terminal-to-remote-agents-ivan-leo-google-deepmind/index.html">AFK Engineering (Part 1): From Terminal to Remote Agents — Ivan Leo, Google DeepMind</a></h3>
+        <div class="card-speakers">Ivan Leo (Google DeepMind)</div>
+        <p class="card-tldr">The talk presents a shift from manual prompt engineering to building durable, autonomous agentic workflows using &#x27;anti-gravity&#x27;. It advocates for codifying personal taste into persistent state, enabling agents to handle complex multi-step tasks by automating their own tool creation and testing.</p>
+        <ul class="card-points"><li>Codifying subjective taste for model alignment</li><li>Autonomous tool development and reverse engineering</li><li>Verification-led development via self-testing</li></ul>
+        <div class="card-tags"><span class="mini-tag">#agentic-workflows</span><span class="mini-tag">#context-engineering</span><span class="mini-tag">#llm-alignment</span><span class="mini-tag">#mcp</span></div>
+      </div>
+      <div class="card-footer">
+        <a class="card-read-link" href="./2026-12-09/afk-engineering-part-1-from-terminal-to-remote-agents-ivan-leo-google-deepmind/index.html">Read learning notes →</a>
+        <a class="card-yt-link" href="https://www.youtube.com/watch?v=GURwzKssTnk" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+      </div>
+    </div>
+  </div>
+</article><article class="talk-card bento-span-6 talk-card--ice reveal-card" style="--reveal-delay: 240ms;" data-search="build your own agent harness with eve and vercel — owen kephart, vercel owen kephart (vercel) this talk introduces &#x27;eve&#x27;, a framework for building production-grade ai agents, focusing on the transition from local scripts to scalable, multi-user infrastructure. it emphasizes architectural patterns like durable execution, credential isolation via sandboxing, and separating the &#x27;brain&#x27; (llm orchestration) from the &#x27;hands&#x27; (code/tool execution). architectural pattern: durable agent execution using serverless separating agent &#x27;brain&#x27; from execution &#x27;hands&#x27; handling multi-tenant permissions securely the risk of &#x27;over-contextualization&#x27; with excessive tools eve (vercel) vercel ai sdk openai gpt-4o slack block kit oauth serverless functions agents architecture llm-ops production-engineering vercel 2026-12-08" data-tags="agents,architecture,llm-ops,production-engineering,vercel" data-week="2026-W50">
+  <div class="talk-card-inner">
+    <a class="card-thumb-link" href="./2026-12-08/build-your-own-agent-harness-with-eve-and-vercel-owen-kephart-vercel/index.html">
+      <img class="card-thumb" src="https://i.ytimg.com/vi/8ySD9XA19_Y/hqdefault.jpg" alt="Build Your Own Agent Harness with eve and Vercel — Owen Kephart, Vercel" width="480" height="270" loading="lazy" decoding="async">
+      <div class="card-thumb-scrim" aria-hidden="true"></div>
+      
+      <div class="card-floating-meta">
+        <span class="card-badge">2026-12-08</span>
+        <span class="card-badge">3 min</span>
+      </div>
+    </a>
+    <div class="card-content">
+      <div class="card-body">
+        <div class="card-meta-row">
+          <span>AI Engineer</span>
+          <span>4 insights</span>
+        </div>
+        <h3 class="card-title"><a href="./2026-12-08/build-your-own-agent-harness-with-eve-and-vercel-owen-kephart-vercel/index.html">Build Your Own Agent Harness with eve and Vercel — Owen Kephart, Vercel</a></h3>
+        <div class="card-speakers">Owen Kephart (Vercel)</div>
+        <p class="card-tldr">This talk introduces &#x27;Eve&#x27;, a framework for building production-grade AI agents, focusing on the transition from local scripts to scalable, multi-user infrastructure. It emphasizes architectural patterns like durable execution, credential isolation via sandboxing, and separating the &#x27;brain&#x27; (LLM orchestration) from the &#x27;hands&#x27; (code/tool execution).</p>
+        <ul class="card-points"><li>Architectural pattern: Durable agent execution using serverless</li><li>Separating agent &#x27;brain&#x27; from execution &#x27;hands&#x27;</li><li>Handling multi-tenant permissions securely</li></ul>
+        <div class="card-tags"><span class="mini-tag">#agents</span><span class="mini-tag">#architecture</span><span class="mini-tag">#llm-ops</span><span class="mini-tag">#production-engineering</span></div>
+      </div>
+      <div class="card-footer">
+        <a class="card-read-link" href="./2026-12-08/build-your-own-agent-harness-with-eve-and-vercel-owen-kephart-vercel/index.html">Read learning notes →</a>
+        <a class="card-yt-link" href="https://www.youtube.com/watch?v=8ySD9XA19_Y" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+      </div>
+    </div>
+  </div>
+</article><article class="talk-card bento-span-4 talk-card--ice reveal-card" style="--reveal-delay: 240ms;" data-search="the rise of the agent workforce: rethinking agent infrastructure — ankit mathur, databricks ankit mathur (databricks, ai infrastructure) agentic systems achieve true utility by exploring decision spaces in parallel, necessitating infrastructure that supports full state isolation. by utilizing copy-on-write branching for databases, file systems, and memory, engineers can simulate reality for agents to test hypotheses without risking production integrity. simulating reality through branchable infrastructure branchable memory for multi-agent teams handling memory conflicts via periodic distillation copy-on-write for isolated agent workspaces neon databricks postgresql copy-on-write (cow) llm-based agents agentic memory systems agentic-infrastructure autonomous-agents data-engineering state-management system-design 2026-12-08" data-tags="agentic-infrastructure,autonomous-agents,data-engineering,state-management,system-design" data-week="2026-W50">
+  <div class="talk-card-inner">
+    <a class="card-thumb-link" href="./2026-12-08/the-rise-of-the-agent-workforce-rethinking-agent-infrastructure-ankit-mathur/index.html">
+      <img class="card-thumb" src="https://i.ytimg.com/vi/1KedACPCONk/hqdefault.jpg" alt="The Rise of the Agent Workforce: Rethinking Agent Infrastructure — Ankit Mathur, Databricks" width="480" height="270" loading="lazy" decoding="async">
+      <div class="card-thumb-scrim" aria-hidden="true"></div>
+      
+      <div class="card-floating-meta">
+        <span class="card-badge">2026-12-08</span>
+        <span class="card-badge">3 min</span>
+      </div>
+    </a>
+    <div class="card-content">
+      <div class="card-body">
+        <div class="card-meta-row">
+          <span>AI Engineer</span>
+          <span>4 insights</span>
+        </div>
+        <h3 class="card-title"><a href="./2026-12-08/the-rise-of-the-agent-workforce-rethinking-agent-infrastructure-ankit-mathur/index.html">The Rise of the Agent Workforce: Rethinking Agent Infrastructure — Ankit Mathur, Databricks</a></h3>
+        <div class="card-speakers">Ankit Mathur (Databricks, AI Infrastructure)</div>
+        <p class="card-tldr">Agentic systems achieve true utility by exploring decision spaces in parallel, necessitating infrastructure that supports full state isolation. By utilizing copy-on-write branching for databases, file systems, and memory, engineers can simulate reality for agents to test hypotheses without risking production integrity.</p>
+        <ul class="card-points"><li>Simulating Reality Through Branchable Infrastructure</li><li>Branchable Memory for Multi-Agent Teams</li><li>Handling Memory Conflicts via Periodic Distillation</li></ul>
+        <div class="card-tags"><span class="mini-tag">#agentic-infrastructure</span><span class="mini-tag">#autonomous-agents</span><span class="mini-tag">#data-engineering</span><span class="mini-tag">#state-management</span></div>
+      </div>
+      <div class="card-footer">
+        <a class="card-read-link" href="./2026-12-08/the-rise-of-the-agent-workforce-rethinking-agent-infrastructure-ankit-mathur/index.html">Read learning notes →</a>
+        <a class="card-yt-link" href="https://www.youtube.com/watch?v=1KedACPCONk" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+      </div>
+    </div>
+  </div>
+</article><article class="talk-card bento-span-4 talk-card--ice reveal-card" style="--reveal-delay: 240ms;" data-search="i deleted 90% of my harness (and it got better) — philipp schmid, google deepmind philipp schmid (google deepmind) as ai models become more capable, sophisticated agent harnesses with numerous specialized tools often become an impediment rather than an asset. by simplifying agent architectures to use minimal, powerful tools like bash, developers can achieve equivalent task accuracy while significantly reducing token consumption and latency. models outperform complex harnesses by chaining bash commands accuracy metrics hide cost-inefficiency in complex agent harnesses replacing fine-grained tools with general-purpose shell access leveraging bash for long-running processes and logging gemini 4 carbon gemini decision 1 gemini decisions api cursor bench perplexity benchmark deepsve model context protocol (mcp) coding-agents context-engineering evals mcp tool-use 2026-12-07" data-tags="coding-agents,context-engineering,evals,mcp,tool-use" data-week="2026-W50">
+  <div class="talk-card-inner">
+    <a class="card-thumb-link" href="./2026-12-07/i-deleted-90-of-my-harness-and-it-got-better-philipp-schmid-google-deepmind/index.html">
+      <img class="card-thumb" src="https://i.ytimg.com/vi/AnUH-wLTizU/hqdefault.jpg" alt="I deleted 90% of my harness (And It Got Better) — Philipp Schmid, Google DeepMind" width="480" height="270" loading="lazy" decoding="async">
+      <div class="card-thumb-scrim" aria-hidden="true"></div>
+      
+      <div class="card-floating-meta">
+        <span class="card-badge">2026-12-07</span>
+        <span class="card-badge">3 min</span>
+      </div>
+    </a>
+    <div class="card-content">
+      <div class="card-body">
+        <div class="card-meta-row">
+          <span>AI Engineer</span>
+          <span>4 insights</span>
+        </div>
+        <h3 class="card-title"><a href="./2026-12-07/i-deleted-90-of-my-harness-and-it-got-better-philipp-schmid-google-deepmind/index.html">I deleted 90% of my harness (And It Got Better) — Philipp Schmid, Google DeepMind</a></h3>
+        <div class="card-speakers">Philipp Schmid (Google DeepMind)</div>
+        <p class="card-tldr">As AI models become more capable, sophisticated agent harnesses with numerous specialized tools often become an impediment rather than an asset. By simplifying agent architectures to use minimal, powerful tools like bash, developers can achieve equivalent task accuracy while significantly reducing token consumption and latency.</p>
+        <ul class="card-points"><li>Models outperform complex harnesses by chaining bash commands</li><li>Accuracy metrics hide cost-inefficiency in complex agent harnesses</li><li>Replacing fine-grained tools with general-purpose shell access</li></ul>
+        <div class="card-tags"><span class="mini-tag">#coding-agents</span><span class="mini-tag">#context-engineering</span><span class="mini-tag">#evals</span><span class="mini-tag">#mcp</span></div>
+      </div>
+      <div class="card-footer">
+        <a class="card-read-link" href="./2026-12-07/i-deleted-90-of-my-harness-and-it-got-better-philipp-schmid-google-deepmind/index.html">Read learning notes →</a>
+        <a class="card-yt-link" href="https://www.youtube.com/watch?v=AnUH-wLTizU" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+      </div>
+    </div>
+  </div>
+</article><article class="talk-card bento-span-4 talk-card--navy reveal-card" style="--reveal-delay: 240ms;" data-search="one rule, one throwaway skill: agent migrations with ast-grep — justin poehnelt, helen’s foundry justin poehnelt (helen’s foundry) successfully migrating large codebases with ai agents requires combining persistent best-practice &#x27;skills&#x27; with project-specific &#x27;throwaway&#x27; migration skills and static analysis rules. this hybrid approach prevents agents from taking dangerous shortcuts, ensures consistent error handling, and drives migrations to 100% completion to avoid &#x27;codebase slop&#x27;. the failure of naive prompting in migrations complementary roles of skills and ast-based rules the lifecycle of migration-specific skills agents tend to &#x27;cheat&#x27; by copying legacy slop effect (ts library) ast-grep claude 3.5 sonnet claude 3 opus zod github code owners effect language server ast-grep coding-agents llm-ops migration-strategy static-analysis 2026-12-07" data-tags="ast-grep,coding-agents,llm-ops,migration-strategy,static-analysis" data-week="2026-W50">
+  <div class="talk-card-inner">
+    <a class="card-thumb-link" href="./2026-12-07/one-rule-one-throwaway-skill-agent-migrations-with-ast-grep-justin-poehnelt/index.html">
+      <img class="card-thumb" src="https://i.ytimg.com/vi/BLXKd0IUqM8/hqdefault.jpg" alt="One Rule, One Throwaway Skill: Agent Migrations with ast-grep — Justin Poehnelt, Helen’s Foundry" width="480" height="270" loading="lazy" decoding="async">
+      <div class="card-thumb-scrim" aria-hidden="true"></div>
+      <div class="optical-frame" aria-hidden="true"></div>
+      <div class="card-floating-meta">
+        <span class="card-badge">2026-12-07</span>
+        <span class="card-badge">3 min</span>
+      </div>
+    </a>
+    <div class="card-content">
+      <div class="card-body">
+        <div class="card-meta-row">
+          <span>AI Engineer</span>
+          <span>4 insights</span>
+        </div>
+        <h3 class="card-title"><a href="./2026-12-07/one-rule-one-throwaway-skill-agent-migrations-with-ast-grep-justin-poehnelt/index.html">One Rule, One Throwaway Skill: Agent Migrations with ast-grep — Justin Poehnelt, Helen’s Foundry</a></h3>
+        <div class="card-speakers">Justin Poehnelt (Helen’s Foundry)</div>
+        <p class="card-tldr">Successfully migrating large codebases with AI agents requires combining persistent best-practice &#x27;skills&#x27; with project-specific &#x27;throwaway&#x27; migration skills and static analysis rules. This hybrid approach prevents agents from taking dangerous shortcuts, ensures consistent error handling, and drives migrations to 100% completion to avoid &#x27;codebase slop&#x27;.</p>
+        <ul class="card-points"><li>The Failure of Naive Prompting in Migrations</li><li>Complementary Roles of Skills and AST-based Rules</li><li>The Lifecycle of Migration-Specific Skills</li></ul>
+        <div class="card-tags"><span class="mini-tag">#ast-grep</span><span class="mini-tag">#coding-agents</span><span class="mini-tag">#llm-ops</span><span class="mini-tag">#migration-strategy</span></div>
+      </div>
+      <div class="card-footer">
+        <a class="card-read-link" href="./2026-12-07/one-rule-one-throwaway-skill-agent-migrations-with-ast-grep-justin-poehnelt/index.html">Read learning notes →</a>
+        <a class="card-yt-link" href="https://www.youtube.com/watch?v=BLXKd0IUqM8" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+      </div>
+    </div>
+  </div>
+</article>
+  </div>
+</section>
+<section class="week-section" id="week-2026-W49">
+  <div class="week-header">
+    <h2 class="week-title">Week of Nov 30 – Dec 06, 2026</h2>
+    <span class="week-code">2026-W49 · 2 talks</span>
+  </div>
+  <div class="bento-grid">
+    <article class="talk-card bento-span-7 talk-card--navy reveal-card" style="--reveal-delay: 0ms;" data-search="machine trust — cj avilla, anthropic cj avilla (anthropic) ai engineers must move from &#x27;trust but verify&#x27; to building &#x27;trustworthy-by-default&#x27; architectures that treat agent autonomy as a configurable boundary. by implementing dynamic policy-based access control (base vs. ceiling policies) and observability-driven feedback loops, teams can securely scale agentic systems. redefining trust as managing vulnerability without total control implementing a base-ceiling policy model for agents evolving trust through shrink-and-grow feedback loops hardening the model layer with inference hooks claude 3.5 sonnet model context protocol (mcp) nvidia openshell opentelemetry (otel) cloud managed agents anthropic agent sdk agentic-systems mcp observability security-by-design trust-engineering 2026-12-06" data-tags="agentic-systems,mcp,observability,security-by-design,trust-engineering" data-week="2026-W49">
+  <div class="talk-card-inner">
+    <a class="card-thumb-link" href="./2026-12-06/machine-trust-cj-avilla-anthropic/index.html">
+      <img class="card-thumb" src="https://i.ytimg.com/vi/_uyN-ie7L9g/hqdefault.jpg" alt="Machine Trust — CJ Avilla, Anthropic" width="480" height="270" loading="lazy" decoding="async">
+      <div class="card-thumb-scrim" aria-hidden="true"></div>
+      <div class="optical-frame" aria-hidden="true"></div>
+      <div class="card-floating-meta">
+        <span class="card-badge">2026-12-06</span>
+        <span class="card-badge">3 min</span>
+      </div>
+    </a>
+    <div class="card-content">
+      <div class="card-body">
+        <div class="card-meta-row">
+          <span>AI Engineer</span>
+          <span>4 insights</span>
+        </div>
+        <h3 class="card-title"><a href="./2026-12-06/machine-trust-cj-avilla-anthropic/index.html">Machine Trust — CJ Avilla, Anthropic</a></h3>
+        <div class="card-speakers">CJ Avilla (Anthropic)</div>
+        <p class="card-tldr">AI engineers must move from &#x27;trust but verify&#x27; to building &#x27;trustworthy-by-default&#x27; architectures that treat agent autonomy as a configurable boundary. By implementing dynamic policy-based access control (base vs. ceiling policies) and observability-driven feedback loops, teams can securely scale agentic systems.</p>
+        <ul class="card-points"><li>Redefining trust as managing vulnerability without total control</li><li>Implementing a base-ceiling policy model for agents</li><li>Evolving trust through shrink-and-grow feedback loops</li></ul>
+        <div class="card-tags"><span class="mini-tag">#agentic-systems</span><span class="mini-tag">#mcp</span><span class="mini-tag">#observability</span><span class="mini-tag">#security-by-design</span></div>
+      </div>
+      <div class="card-footer">
+        <a class="card-read-link" href="./2026-12-06/machine-trust-cj-avilla-anthropic/index.html">Read learning notes →</a>
+        <a class="card-yt-link" href="https://www.youtube.com/watch?v=_uyN-ie7L9g" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+      </div>
+    </div>
+  </div>
+</article><article class="talk-card bento-span-5 talk-card--ice reveal-card" style="--reveal-delay: 55ms;" data-search="inference engineering for coding agents — philip kiely, baseten philip kiely (baseten, inference/agents engineer) inference optimization for coding agents requires moving beyond micro-optimizing individual kernels to a systems-level view that includes intelligent model routing and end-to-end workload profiling. philip demonstrates that real-world performance gains come from holistic orchestration—balancing model cost vs. efficacy and using agentic frameworks to automate kernel-level performance improvements. routing via cost-adjusted success prediction improving signal-to-noise in router benchmarking using internal activations for task difficulty estimation session affinity and kv cache management baseten dspark sweetbench vllm sglang tensorrt-llm claude 3.5 opus qwen 2.5/3 kv cache compaction agentic-workflows gpu-optimization inference-engineering kv-caching llm-routing 2026-12-06" data-tags="agentic-workflows,gpu-optimization,inference-engineering,kv-caching,llm-routing" data-week="2026-W49">
+  <div class="talk-card-inner">
+    <a class="card-thumb-link" href="./2026-12-06/inference-engineering-for-coding-agents-philip-kiely-baseten/index.html">
+      <img class="card-thumb" src="https://i.ytimg.com/vi/u-Gy1PQ4dYw/hqdefault.jpg" alt="Inference Engineering for Coding Agents — Philip Kiely, Baseten" width="480" height="270" loading="lazy" decoding="async">
+      <div class="card-thumb-scrim" aria-hidden="true"></div>
+      
+      <div class="card-floating-meta">
+        <span class="card-badge">2026-12-06</span>
+        <span class="card-badge">4 min</span>
+      </div>
+    </a>
+    <div class="card-content">
+      <div class="card-body">
+        <div class="card-meta-row">
+          <span>AI Engineer</span>
+          <span>4 insights</span>
+        </div>
+        <h3 class="card-title"><a href="./2026-12-06/inference-engineering-for-coding-agents-philip-kiely-baseten/index.html">Inference Engineering for Coding Agents — Philip Kiely, Baseten</a></h3>
+        <div class="card-speakers">Philip Kiely (Baseten, Inference/Agents Engineer)</div>
+        <p class="card-tldr">Inference optimization for coding agents requires moving beyond micro-optimizing individual kernels to a systems-level view that includes intelligent model routing and end-to-end workload profiling. Philip demonstrates that real-world performance gains come from holistic orchestration—balancing model cost vs. efficacy and using agentic frameworks to automate kernel-level performance improvements.</p>
+        <ul class="card-points"><li>Routing via Cost-Adjusted Success Prediction</li><li>Improving Signal-to-Noise in Router Benchmarking</li><li>Using Internal Activations for Task Difficulty Estimation</li></ul>
+        <div class="card-tags"><span class="mini-tag">#agentic-workflows</span><span class="mini-tag">#gpu-optimization</span><span class="mini-tag">#inference-engineering</span><span class="mini-tag">#kv-caching</span></div>
+      </div>
+      <div class="card-footer">
+        <a class="card-read-link" href="./2026-12-06/inference-engineering-for-coding-agents-philip-kiely-baseten/index.html">Read learning notes →</a>
+        <a class="card-yt-link" href="https://www.youtube.com/watch?v=u-Gy1PQ4dYw" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
       </div>
     </div>
   </div>

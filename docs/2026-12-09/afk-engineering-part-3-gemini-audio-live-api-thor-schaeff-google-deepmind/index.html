@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+try {
+  var saved = localStorage.getItem("color-scheme");
+  if (saved === "light" || saved === "dark") {
+    document.querySelector('meta[name="color-scheme"]').content = saved;
+  }
+} catch (e) {}
+</script>
+  <title>AFK Engineering (Part 3): Gemini Audio &amp; Live API — Thor Schaeff, Google DeepMind — AI Engineer Digest</title>
+  <meta name="description" content="This talk covers the Gemini ecosystem&#x27;s expanded audio capabilities, spanning speech transcription, multi-speaker TTS, and the Gemini Live API for real-time conversational agents. It emphasizes balancing the fluidity of native end-to-end audio models with the granular control provided by traditional cascade pipelines for enterprise applications.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%2307142B'/%3E%3Cstop offset='60%25' stop-color='%231D4ED8'/%3E%3Cstop offset='100%25' stop-color='%2338BDF8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z' fill='%23F8FBFF'/%3E%3C/svg%3E">
+  <link rel="alternate" type="application/atom+xml" title="AI Engineer Digest Atom Feed" href="../../feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+  <a class="skip-link visually-hidden" href="#main-content">Skip to main content</a>
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="brand-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#07142B"/>
+            <stop offset="55%" stop-color="#1D4ED8"/>
+            <stop offset="100%" stop-color="#38BDF8"/>
+          </linearGradient>
+        </defs>
+        <rect width="32" height="32" rx="9" fill="url(#brand-grad)"/>
+        <path d="M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z" fill="#F8FBFF"/>
+        <circle cx="16" cy="22.8" r="2" fill="#93C5FD"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-title">AI Engineer Digest</span>
+        <span class="brand-sub">@aiDotEngineer</span>
+      </span>
+    </a>
+    <nav class="header-nav" aria-label="Primary">
+      <a class="nav-link" href="../../index.html">Overview</a>
+      <a class="nav-link" href="../../how-it-works/index.html">How It Works</a>
+      <a class="nav-link" href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a class="nav-link" href="../../feed.xml">RSS</a>
+      <a class="nav-link" href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme">
+        <span class="icon-to-dark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span>Dark</span>
+        </span>
+        <span class="icon-to-light">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <span>Light</span>
+        </span>
+      </button>
+    </nav>
+  </div>
+</header>
+  <main id="main-content" class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumbs" id="top">
+  <ol>
+    <li><a href="../../index.html">Overview</a></li>
+    <li><a href="../../index.html#week-2026-W50">Week of Dec 07 – Dec 13, 2026</a></li>
+    <li><a href="#top" aria-current="page">2026-12-09</a></li>
+  </ol>
+</nav>
+
+<section class="article-hero-bento">
+  <header class="bento-card bento-card--ice article-header-card reveal-card" style="--reveal-delay: 0ms;">
+    <div>
+      <span class="hero-kicker">AI Engineer · 2026-12-09</span>
+      <h1>AFK Engineering (Part 3): Gemini Audio &amp; Live API — Thor Schaeff, Google DeepMind</h1>
+    </div>
+    <div class="article-meta">
+      <span>3 min read</span>
+      <span>Speakers: Thor Schaeff (Google DeepMind, Gemini API Developer Experience)</span>
+    </div>
+    <div class="card-tags"><span class="mini-tag">#audio-ai</span><span class="mini-tag">#llm-orchestration</span><span class="mini-tag">#multimodal</span><span class="mini-tag">#real-time</span><span class="mini-tag">#voice-agents</span></div>
+    <div class="article-actions">
+      <a class="btn btn-primary" href="https://www.youtube.com/watch?v=G1vNAkHrKIQ" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+      <a class="btn btn-secondary" href="https://github.com/eitri-edd/ai-engineer/blob/main/2026-12-09/afk-engineering-part-3-gemini-audio-live-api-thor-schaeff-google-deepmind.md" target="_blank" rel="noopener noreferrer">Source Markdown</a>
+    </div>
+  </header>
+
+  <div class="bento-card bento-card--navy article-media-card reveal-card" style="--reveal-delay: 70ms;">
+    <a class="video-hero" href="https://www.youtube.com/watch?v=G1vNAkHrKIQ" target="_blank" rel="noopener noreferrer">
+      <img src="https://i.ytimg.com/vi/G1vNAkHrKIQ/hqdefault.jpg" alt="AFK Engineering (Part 3): Gemini Audio &amp; Live API — Thor Schaeff, Google DeepMind" width="960" height="540" fetchpriority="high" decoding="async">
+      <div class="optical-frame" aria-hidden="true"></div>
+      <span class="play-pill">▶ Watch full talk</span>
+    </a>
+    <div class="media-telemetry">
+      <span>4 key insights</span>
+      <span>6 concepts &amp; tools</span>
+    </div>
+  </div>
+</section>
+
+<div class="article-shell">
+  <div>
+    <article class="prose-card">
+      <div class="prose">
+        <h2 id="tldr">TL;DR</h2>
+<p>This talk covers the Gemini ecosystem's expanded audio capabilities, spanning speech transcription, multi-speaker TTS, and the Gemini Live API for real-time conversational agents. It emphasizes balancing the fluidity of native end-to-end audio models with the granular control provided by traditional cascade pipelines for enterprise applications.</p>
+<h2 id="key-learning-points">Key Learning Points</h2>
+<h3 id="1-gemini-35-transcription-for-real-time-reasoning-0218">1. Gemini 3.5 Transcription for Real-time Reasoning <code>[02:18]</code></h3>
+<p>Beyond standard verbatim transcription, Gemini 3.5 provides 'smart transcription' which leverages the model's reasoning capabilities to perform real-time corrections and interpret intent, making it suitable for voice-based agent control in high-noise or non-linear speech environments.</p>
+<h3 id="2-orchestrating-managed-agents-with-audio-skills-0455">2. Orchestrating Managed Agents with Audio Skills <code>[04:55]</code></h3>
+<p>Managed agents can be extended to handle voice inputs by giving them specific tool-use skills for the Gemini API. By defining custom scripts to process voice notes or execute functions, developers can bridge the gap between simple chat interfaces and voice-controlled automated workflows.</p>
+<h3 id="3-gemini-38-flash-tts-for-expressive-voice-output-0610">3. Gemini 3.8 Flash TTS for Expressive Voice Output <code>[06:10]</code></h3>
+<p>The Gemini 3.8 Flash TTS model supports high-fidelity, multi-speaker generation with specific pronunciation robustness benchmarks for languages like English, Japanese, and Mexican Spanish. Developers can use custom text-to-speech voice design via the Google AI Studio playground to generate specialized persona-driven audio outputs.</p>
+<h3 id="4-architectural-trade-offs-cascade-vs-native-audio-models-1745">4. Architectural Trade-offs: Cascade vs. Native Audio Models <code>[17:45]</code></h3>
+<p>While native real-time models (Gemini Live) offer superior conversational flow and emotional nuance, cascade pipelines (ASR -&gt; LLM -&gt; TTS) remain preferred for enterprise use cases where fine-grained control, individual component benchmarking, and real-time response rewriting are required for safety and quality guardrails.</p>
+<h3 id="5-stateful-orchestration-with-gemini-live-api-1200">5. Stateful Orchestration with Gemini Live API <code>[12:00]</code></h3>
+<p>The Gemini Live API uses a stateful WebSocket interface to enable low-latency, full-duplex communication. Developers can inject reasoning from background LLM models into the live conversation by streaming tokens back into the audio stream, allowing the agent to narrate its internal thinking or task-completion progress while speaking.</p>
+<h2 id="technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</h2>
+<ul>
+<li>Gemini 3.5</li>
+<li>Gemini 3.8 Flash TTS</li>
+<li>Gemini Live API</li>
+<li>Google AI Studio</li>
+<li>WebSocket API</li>
+<li>Lria 3.5 (Music generation)</li>
+</ul>
+<h2 id="key-timestamps">Key Timestamps</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th scope="col">Timestamp</th>
+<th scope="col">Topic</th>
+<th scope="col">Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>02:18</code></td>
+<td><strong>Smart Transcription Mode</strong></td>
+<td>Demonstration of using Gemini to perform real-time intent-based correction of spoken audio.</td>
+</tr>
+<tr>
+<td><code>05:35</code></td>
+<td><strong>Text-to-Speech (TTS) Capabilities</strong></td>
+<td>Overview of Gemini 3.8 Flash TTS for generating expressive, multi-speaker voice outputs.</td>
+</tr>
+<tr>
+<td><code>12:15</code></td>
+<td><strong>Live API and Extended Thinking</strong></td>
+<td>How to orchestrate background reasoning models with foreground native audio for smoother agent interactions.</td>
+</tr>
+<tr>
+<td><code>14:50</code></td>
+<td><strong>DJ Livebox Demo</strong></td>
+<td>Real-time generation of music and conversational dialogue via the Live API.</td>
+</tr>
+<tr>
+<td><code>17:45</code></td>
+<td><strong>Cascade vs Native Pipeline Discussion</strong></td>
+<td>Technical discussion on why developers might choose modular pipelines over native end-to-end models.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</h2>
+<ul>
+<li>Use 'smart transcription' mode in the Gemini API when you need to resolve user intent from messy or conversational speech instead of simple verbatim text.</li>
+<li>For enterprise production, maintain a cascade pipeline if you require granular guardrails and individual module observability, despite the superior fluidity of native models.</li>
+<li>Implement WebSocket-based stateful connections for real-time agents to allow for asynchronous task narration while the model is in a 'thinking' state.</li>
+<li>Leverage Google AI Studio to prototype custom voice designs and verify pronunciation benchmarks for international applications before deploying to production.</li>
+</ul>
+<h2 id="transcript-review-notes">Transcript Review Notes</h2>
+<p>Technical workshop presentation delivered by a Google DeepMind engineer focusing on practical implementation patterns for Gemini audio and voice integration.</p>
+      </div>
+    </article>
+    <nav class="pager" aria-label="Adjacent summaries"><a class="pager-link" href="../../2026-12-10/building-a-safe-software-factory-andrew-finch-sonar/index.html">
+  <span class="pager-label">← Newer talk (2026-12-10)</span>
+  <span class="pager-title">Building a Safe Software Factory — Andrew Finch, Sonar</span>
+</a><a class="pager-link" href="../../2026-12-09/afk-engineering-part-2-gemini-managed-agents-philipp-schmid-google-deepmind/index.html">
+  <span class="pager-label">Older talk (2026-12-09) →</span>
+  <span class="pager-title">AFK Engineering (Part 2): Gemini Managed Agents — Philipp Schmid, Google DeepMind</span>
+</a></nav>
+  </div>
+
+  <aside class="article-aside" aria-label="Talk navigation">
+    <nav class="aside-card aside-card--ice" aria-label="On this page">
+      <h2>On This Page</h2>
+      <ul class="toc-list">
+        <li><a href="#tldr">TL;DR</a></li><li><a href="#key-learning-points">Key Learning Points</a></li><li><a href="#technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</a></li><li><a href="#key-timestamps">Key Timestamps</a></li><li><a href="#actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</a></li><li><a href="#transcript-review-notes">Transcript Review Notes</a></li>
+      </ul>
+    </nav>
+    <div class="aside-card aside-card--navy">
+  <h2>Stack &amp; Concepts</h2>
+  <div class="card-tags"><span class="mini-tag">Gemini 3.5</span><span class="mini-tag">Gemini 3.8 Flash TTS</span><span class="mini-tag">Gemini Live API</span><span class="mini-tag">Google AI Studio</span><span class="mini-tag">WebSocket API</span><span class="mini-tag">Lria 3.5 (Music generation)</span></div>
+</div>
+    <div class="aside-card aside-card--ice">
+      <h2>At a Glance</h2>
+      <div class="aside-metrics">
+        <div class="aside-metric-item">
+          <span class="aside-metric-val">04</span>
+          <span class="aside-metric-lbl">Insights</span>
+        </div>
+        <div class="aside-metric-item">
+          <span class="aside-metric-val">03m</span>
+          <span class="aside-metric-lbl">Read Time</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Engineering notes from <a href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">@aiDotEngineer</a> talks.</span>
+      <span><a href="../../how-it-works/index.html">How it works</a> · <a href="../../feed.xml">RSS</a> · <a href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>
