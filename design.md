@@ -170,6 +170,14 @@ Dedicated page housing all extraction, model, automation, and build provenance m
 - **4-Stage Deep Dive Bento Grid:** 6/6 asymmetrical breakdown of Hybrid Discovery, the 3-Tier Gemini Interactions waterfall, Canonical Markdown archival, and Static Compilation.
 - **Archive Provenance & Build Telemetry Table:** Dynamic summary pills plus a semantic `<table>` (`<caption>`, `<th scope="col">`) listing each archived talk's model, extraction tier, synthesis timestamp, and source Markdown link alongside machine-readable artifact links (`summaries.json`, `feed.xml`).
 
+### 4.6 Monthly Reflection Slide Deck Page (`docs/reflections/index.html` & `docs/reflections/<YYYY-MM>/index.html`)
+A PowerPoint-style widescreen slide presentation synthesizing all talks from a calendar month into balanced thematic clusters (`Products & Launches`, `Agentic Coding & Verification`, `Agent Management & Orchestration`, `Agent Infrastructure & Inference`, `Trust, Security & Agent Search`):
+- **Main Page Entry Points:** Linked from the sticky header navigation (`Monthly Reflection`), a dedicated Midnight Navy **Monthly Reflection Spotlight Banner** directly beneath the Overview Hero Bento (showing slide count, talk count, theme pills, and CTA), the hero secondary CTA, and the site footer.
+- **Presentation Topbar:** Breadcrumbs (`Overview → Monthly Reflection → <Month>`), month switcher `<select>` when multiple months exist, `Slide Grid (G)` overview toggle, `Present (F)` fullscreen trigger, and `Source .md ↗` link.
+- **Horizontal Scroll-Snap Stage (`.deck-track`):** Native `scroll-snap-type: x mandatory` and `overscroll-behavior-x: contain`, alternating **Deep Midnight Navy** (Cover, Category Syntheses, Closing Engineering Playbook) and **Light Ice-Blue Porcelain** (Executive Map & Interactive Jump Bar Chart, Category Talk-by-Talk Learnings Grids) slides.
+- **Deck Navigation Dock (`.deck-dock`):** Previous/Next buttons with finite-end focus redirection, live `NN / MM` counter and slide title, accessible dot/pill slide markers (`>= 24×24px` target size, non-color-only active pill indicator with `aria-current="true"`), and a polite visually hidden live status announcer settled via `scrollend` (with debounced `scroll` fallback).
+- **PowerPoint Slide Sorter & Print Export:** `G` toggles a 3-column miniature slide grid for random access; `@media print` formats slides cleanly one per page for PDF export.
+
 ---
 
 ## 5. Visual Assets & Intelligent Overlays

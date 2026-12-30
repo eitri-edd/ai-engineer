@@ -10,7 +10,14 @@ from typing import Any
 
 from google import genai
 
-from .models import VideoDiscoveryResponse, VideoItem, VideoSummary
+from .models import (
+    MonthlyReflectionSchema,
+    ReflectionTalkItem,
+    SummaryDocument,
+    VideoDiscoveryResponse,
+    VideoItem,
+    VideoSummary,
+)
 from .youtube import (
     DEFAULT_CHANNEL_HANDLE,
     DEFAULT_CHANNEL_ID,
@@ -357,3 +364,116 @@ def summarize_video(
     if not interaction.output_text:
         raise RuntimeError(f"Gemini returned empty output for video {video.video_id}")
     return VideoSummary.model_validate_json(interaction.output_text), "transcript-text-fallback"
+
+
+REFLECTION_SYSTEM_INSTRUCTION = """You are a principal AI engineer authoring an executive, slide-ready monthly reflection synthesizing all AI Engineer (@aiDotEngineer) talks from a calendar month.
+
+Guidelines:
+- Classify EVERY single video in the month into exactly ONE primary thematic group (typically 4–6 balanced groups).
+- Always consider core engineering categories such as:
+  1. Products & Launches (new products, open-source frameworks, APIs, or major platform launches unveiled on stage)
+  2. Agentic Coding & Verification (coding agent harnesses, migrations, CI/CD code review, evals, software factories)
+  3. Agent Management & Orchestration (multi-agent workflows, swarms, orchestrators, workstreams, multiplayer coordination)
+  4. Agent Infrastructure & Inference (serving, KV caching, sandboxes, durable execution, copy-on-write state)
+  5. Trust, Security & Search Context (machine trust, policies, guardrails, agentic retrieval, personal agents)
+  Adapt or add categories only when the month's talks clearly warrant it.
+- Keep slide copy crisp, scannable, and concrete: cite real numbers, benchmarks, tool names, and architectural trade-offs directly from the talks.
+- Ensure 100% coverage: every provided video_id must appear in one group's talks list with an accurate 1–2 sentence key_learning."""
+
+
+def generate_monthly_reflection(
+    client: genai.Client,
+    month_key: str,
+    docs: list[SummaryDocument],
+    *,
+    model: str = DEFAULT_MODEL,
+) -> MonthlyReflectionSchema:
+    """Synthesize a structured monthly reflection across all talks in a calendar month."""
+    if not docs:
+        raise ValueError(f"Cannot generate monthly reflection for {month_key}: no talk summaries provided.")
+
+    catalog_lines: list[str] = []
+    for idx, doc in enumerate(docs, start=1):
+        speakers = ", ".join(doc.speakers) if doc.speakers else "Unknown"
+        tags = ", ".join(doc.tags)
+        tools = ", ".join(doc.concepts_and_tools[:10])
+        points = " | ".join(doc.learning_points_preview[:4])
+        catalog_lines.append(
+            f"{idx}. video_id={doc.video_id} | date={doc.published_date} | title={doc.title}\n"
+            f"   speakers: {speakers}\n"
+            f"   tags: {tags}\n"
+            f"   tools: {tools}\n"
+            f"   tldr: {doc.tldr}\n"
+            f"   points: {points}"
+        )
+
+    prompt = (
+        f"Synthesize a PowerPoint-style monthly reflection for {month_key} covering all {len(docs)} "
+        f"@aiDotEngineer talks listed below.\n\n"
+        "Requirements:\n"
+        "- Classify EVERY video_id into exactly one thematic group (4–6 balanced groups, starting with Products & Launches when new products/tools were launched).\n"
+        "- For each group, provide a crisp tagline, 3–4 cross-talk key_takeaways, 2–3 quantitative metrics/benchmarks, notable spotlight_items, and every classified talk with a 1–2 sentence key_learning and 2–4 word highlight_tag.\n"
+        "- Provide 3–4 macro_shifts spanning the month and 4–6 concrete playbook actions.\n"
+        "- Ground every claim, tool name, and number in the talks below. Do not invent video IDs.\n\n"
+        "Archived talks:\n"
+        + "\n".join(catalog_lines)
+    )
+
+    response_format = {
+        "type": "text",
+        "mime_type": "application/json",
+        "schema": MonthlyReflectionSchema.model_json_schema(),
+    }
+
+    interaction = _call_with_retries(
+        lambda: client.interactions.create(
+            model=model,
+            system_instruction=REFLECTION_SYSTEM_INSTRUCTION,
+            input=prompt,
+            response_format=response_format,
+        )
+    )
+    if not interaction.output_text:
+        raise RuntimeError(f"Gemini returned empty output for monthly reflection {month_key}")
+
+    reflection = MonthlyReflectionSchema.model_validate_json(interaction.output_text)
+
+    # Guarantee 100% coverage & canonical metadata alignment for every archived talk
+    docs_by_id = {d.video_id: d for d in docs if d.video_id}
+    seen_ids: set[str] = set()
+    for group in reflection.groups:
+        deduped_talks: list[ReflectionTalkItem] = []
+        for item in group.talks:
+            if item.video_id in seen_ids or item.video_id not in docs_by_id:
+                continue
+            seen_ids.add(item.video_id)
+            doc = docs_by_id[item.video_id]
+            deduped_talks.append(
+                item.model_copy(
+                    update={
+                        "published_date": doc.published_date,
+                        "page_path": f"{doc.date_folder}/{doc.slug}/index.html",
+                    }
+                )
+            )
+        group.talks = deduped_talks
+
+    missing_docs = [doc for doc in docs if doc.video_id not in seen_ids]
+    if missing_docs and reflection.groups:
+        fallback_group = reflection.groups[-1]
+        for doc in missing_docs:
+            fallback_group.talks.append(
+                ReflectionTalkItem(
+                    video_id=doc.video_id,
+                    title=doc.title,
+                    published_date=doc.published_date,
+                    speakers=", ".join(doc.speakers),
+                    key_learning=doc.tldr,
+                    highlight_tag=doc.tags[0] if doc.tags else "Engineering",
+                    page_path=f"{doc.date_folder}/{doc.slug}/index.html",
+                )
+            )
+
+    reflection.groups = [g for g in reflection.groups if g.talks]
+    return reflection
+

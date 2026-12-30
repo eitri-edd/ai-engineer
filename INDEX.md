@@ -2,6 +2,10 @@
 
 Weekly automated transcript summaries & engineering learning points from [AI Engineer (@aiDotEngineer)](https://www.youtube.com/@aiDotEngineer), powered by the Gemini API.
 
+## Monthly Reflections
+
+- **[December 2026: The Month Coding Agents Became Infrastructure](./reflections/2026-12.md)** — 26 talks grouped into 5 themes ([Slide Deck](https://eitri-edd.github.io/ai-engineer/reflections/2026-12/))
+
 **Total summaries indexed:** 26
 
 ## Week of Dec 21 – Dec 27, 2026 (`2026-W52`)

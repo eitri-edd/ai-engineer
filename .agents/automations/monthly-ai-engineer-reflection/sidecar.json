@@ -1,0 +1,26 @@
+{
+  "display_name": "Monthly AI Engineer Reflection Slide Deck",
+  "description": "On the 1st of every month at 9:30 AM SGT, classify and synthesize all @aiDotEngineer talks from the previous calendar month into reflections/<YYYY-MM>.md, compile the PowerPoint-style slide deck into docs/reflections/, run pytest, and push to main.",
+  "builtin": "schedule",
+  "args": [
+    "CRON_TZ=Asia/Singapore 30 9 1 * *",
+    "agentapi",
+    "new-conversation",
+    "Run the monthly-ai-engineer-reflection skill (.agents/skills/monthly-ai-engineer-reflection/SKILL.md) in this repository: synthesize all archived @aiDotEngineer talks from the previous calendar month into reflections/<YYYY-MM>.md using the Gemini API ($GEMINI_API_KEY), verify 100% talk coverage across thematic groups, compile the slide deck and updated overview into docs/, run pytest, and commit and push to main."
+  ],
+  "restart_policy": "always",
+  "agent_permissions": {
+    "access_grants": [
+      "command(git pull)",
+      "command(git status)",
+      "command(git add)",
+      "command(git commit)",
+      "command(git push)",
+      "command(pip install)",
+      "command(ai-engineer-summarizer)",
+      "command(pytest)",
+      "command(python3)",
+      "read_url(generativelanguage.googleapis.com)"
+    ]
+  }
+}
