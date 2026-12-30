@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+try {
+  var saved = localStorage.getItem("color-scheme");
+  if (saved === "light" || saved === "dark") {
+    document.querySelector('meta[name="color-scheme"]').content = saved;
+  }
+} catch (e) {}
+</script>
+  <title>December 2026 Reflection — The Month Coding Agents Became Infrastructure | AI Engineer Digest</title>
+  <meta name="description" content="Across 26 December talks from AI Engineer Code Summit and hands-on workshops, the focus moved decisively beyond single-player code generation toward managed sandboxes, multi-agent workstreams, and evidence-based verification.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%2307142B'/%3E%3Cstop offset='60%25' stop-color='%231D4ED8'/%3E%3Cstop offset='100%25' stop-color='%2338BDF8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z' fill='%23F8FBFF'/%3E%3C/svg%3E">
+  <link rel="alternate" type="application/atom+xml" title="AI Engineer Digest Atom Feed" href="../../feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+  <a class="skip-link visually-hidden" href="#main-content">Skip to main content</a>
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="brand-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#07142B"/>
+            <stop offset="55%" stop-color="#1D4ED8"/>
+            <stop offset="100%" stop-color="#38BDF8"/>
+          </linearGradient>
+        </defs>
+        <rect width="32" height="32" rx="9" fill="url(#brand-grad)"/>
+        <path d="M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z" fill="#F8FBFF"/>
+        <circle cx="16" cy="22.8" r="2" fill="#93C5FD"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-title">AI Engineer Digest</span>
+        <span class="brand-sub">@aiDotEngineer</span>
+      </span>
+    </a>
+    <nav class="header-nav" aria-label="Primary">
+      <a class="nav-link" href="../../index.html">Overview</a>
+      <a class="nav-link" href="../../reflections/index.html" aria-current="page">Monthly Reflection</a>
+      <a class="nav-link" href="../../how-it-works/index.html">How It Works</a>
+      <a class="nav-link" href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a class="nav-link" href="../../feed.xml">RSS</a>
+      <a class="nav-link" href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme">
+        <span class="icon-to-dark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span>Dark</span>
+        </span>
+        <span class="icon-to-light">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <span>Light</span>
+        </span>
+      </button>
+    </nav>
+  </div>
+</header>
+  <main id="main-content" class="container">
+    <div class="deck-topbar">
+  <div class="deck-topbar-left">
+    <nav class="breadcrumb" aria-label="Breadcrumbs" id="top">
+      <ol>
+        <li><a href="../../index.html">Overview</a></li>
+        <li><a href="../../reflections/index.html">Monthly Reflection</a></li>
+        <li><a href="#top" aria-current="page">December 2026</a></li>
+      </ol>
+    </nav>
+    
+  </div>
+  <div class="deck-topbar-actions">
+    <button type="button" id="deck-sorter-toggle" class="deck-tool-btn" aria-pressed="false">
+      <span>Slide Grid</span>
+      <kbd>G</kbd>
+    </button>
+    <button type="button" id="deck-fullscreen-btn" class="deck-tool-btn" aria-pressed="false">
+      <span class="fs-label">Present</span>
+      <kbd>F</kbd>
+    </button>
+    <a class="deck-tool-btn" href="https://github.com/eitri-edd/ai-engineer/blob/main/reflections/2026-12.md" target="_blank" rel="noopener noreferrer">Source .md ↗</a>
+  </div>
+</div>
+
+<section id="reflection-deck" class="deck-shell" aria-roledescription="carousel" aria-label="December 2026 Monthly Reflection Slide Deck">
+  <div id="deck-stage-wrap" class="deck-stage-wrap">
+    <div id="deck-track" class="deck-track" tabindex="0" role="group" aria-label="Slides">
+      <article class="slide slide--navy" id="slide-1" role="group" aria-roledescription="slide" aria-label="1 of 13" data-slide-index="0" data-slide-title="December 2026 Cover" data-marker-name="Go to slide 1: December 2026 Cover">
+  <div class="slide-cover-media" aria-hidden="true">
+    <img src="../../assets/hero-prism.webp" alt="" width="1344" height="756" fetchpriority="high" decoding="async">
+  </div>
+  <div class="optical-frame" aria-hidden="true"></div>
+  <div class="slide-head">
+    <span class="slide-kicker">Monthly Reflection · December 2026</span>
+    <span class="slide-counter">01 / 13</span>
+  </div>
+  <div class="slide-body">
+    <div style="display: grid; gap: 1rem;">
+      <h1 class="slide-title slide-title--cover">The Month Coding Agents Became Infrastructure</h1>
+      <p class="slide-lead">Across 26 December talks from AI Engineer Code Summit and hands-on workshops, the focus moved decisively beyond single-player code generation toward managed sandboxes, multi-agent workstreams, and evidence-based verification.</p>
+    </div>
+    <div class="cover-kpi-grid">
+      <div class="cover-kpi">
+        <span class="cover-kpi-val">26</span>
+        <span class="cover-kpi-lbl">Talks Reviewed</span>
+      </div>
+      <div class="cover-kpi">
+        <span class="cover-kpi-val">05</span>
+        <span class="cover-kpi-lbl">Theme Clusters</span>
+      </div>
+      <div class="cover-kpi">
+        <span class="cover-kpi-val">104</span>
+        <span class="cover-kpi-lbl">Key Insights</span>
+      </div>
+      <div class="cover-kpi">
+        <span class="cover-kpi-val">06</span>
+        <span class="cover-kpi-lbl">Products Spotlighted</span>
+      </div>
+    </div>
+  </div>
+  <div class="slide-foot">
+    <span>AI Engineer Digest · December 2026</span>
+    <span>Use ← / → keys or swipe to advance</span>
+  </div>
+</article><article class="slide slide--ice" id="slide-2" role="group" aria-roledescription="slide" aria-label="2 of 13" data-slide-index="1" data-slide-title="Macro Shifts &amp; Theme Map" data-marker-name="Go to slide 2: Macro Shifts &amp; Theme Map">
+  
+  <div class="slide-head">
+    <span class="slide-kicker">Executive Synthesis · Agenda</span>
+    <span class="slide-counter">02 / 13</span>
+  </div>
+  <div class="slide-body">
+    <div>
+      <h2 class="slide-title">Macro Shifts &amp; Theme Classification</h2>
+      <p class="slide-lead">Every talk from December 2026 grouped into 5 engineering tracks—select any cluster to jump directly to its slides.</p>
+    </div>
+    <div class="slide-split">
+      <ol class="shift-list">
+        <li class="shift-card">
+          <span class="shift-num">01</span>
+          <div>
+            <h3>Verification Replaces Codegen as the Bottleneck</h3>
+            <p>Generating diffs is now abundant; production teams differentiate on grounded PR traces, intent-aware CI verification, AST rules, and aggressive noise filtering.</p>
+          </div>
+        </li><li class="shift-card">
+          <span class="shift-num">02</span>
+          <div>
+            <h3>Thin Harnesses, Purpose-Built Orchestration</h3>
+            <p>Deleting 90% of bespoke tool wrappers cuts tokens and latency while orchestrator sessions, Workstreams, and task-specific UIs eliminate multi-tab polling fatigue.</p>
+          </div>
+        </li><li class="shift-card">
+          <span class="shift-num">03</span>
+          <div>
+            <h3>State, Compute &amp; Credentials Decouple</h3>
+            <p>Agents graduate from local terminals to ephemeral sandboxes, copy-on-write branched databases, egress-proxied secrets, and harness-portable open-weight serving.</p>
+          </div>
+        </li>
+      </ol>
+      <div class="theme-chart-panel">
+        <div class="theme-chart-heading">
+          <span>Talks by Category</span>
+          <span>26 Total</span>
+        </div>
+        <ul class="theme-bars">
+          <li>
+          <button type="button" class="theme-bar-btn" data-jump-slide="2">
+            <span class="theme-bar-top">
+              <span class="theme-bar-name">Products &amp; Launches</span>
+              <span class="theme-bar-meta">6 talks → Slide 03</span>
+            </span>
+            <span class="theme-bar-track" aria-hidden="true">
+              <span class="theme-bar-fill" style="display: block; inline-size: 100%;"></span>
+            </span>
+          </button>
+        </li><li>
+          <button type="button" class="theme-bar-btn" data-jump-slide="4">
+            <span class="theme-bar-top">
+              <span class="theme-bar-name">Agentic Coding &amp; Verification</span>
+              <span class="theme-bar-meta">6 talks → Slide 05</span>
+            </span>
+            <span class="theme-bar-track" aria-hidden="true">
+              <span class="theme-bar-fill" style="display: block; inline-size: 100%;"></span>
+            </span>
+          </button>
+        </li><li>
+          <button type="button" class="theme-bar-btn" data-jump-slide="6">
+            <span class="theme-bar-top">
+              <span class="theme-bar-name">Agent Management &amp; Orchestration</span>
+              <span class="theme-bar-meta">6 talks → Slide 07</span>
+            </span>
+            <span class="theme-bar-track" aria-hidden="true">
+              <span class="theme-bar-fill" style="display: block; inline-size: 100%;"></span>
+            </span>
+          </button>
+        </li><li>
+          <button type="button" class="theme-bar-btn" data-jump-slide="8">
+            <span class="theme-bar-top">
+              <span class="theme-bar-name">Agent Infrastructure &amp; Inference</span>
+              <span class="theme-bar-meta">5 talks → Slide 09</span>
+            </span>
+            <span class="theme-bar-track" aria-hidden="true">
+              <span class="theme-bar-fill" style="display: block; inline-size: 83%;"></span>
+            </span>
+          </button>
+        </li><li>
+          <button type="button" class="theme-bar-btn" data-jump-slide="10">
+            <span class="theme-bar-top">
+              <span class="theme-bar-name">Trust, Security &amp; Agent Search</span>
+              <span class="theme-bar-meta">3 talks → Slide 11</span>
+            </span>
+            <span class="theme-bar-track" aria-hidden="true">
+              <span class="theme-bar-fill" style="display: block; inline-size: 50%;"></span>
+            </span>
+          </button>
+        </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="slide-foot">
+    <span>AI Engineer Digest · December 2026</span>
+    <span>Click any theme bar to jump to its section</span>
+  </div>
+</article><article class="slide slide--navy" id="slide-3" role="group" aria-roledescription="slide" aria-label="3 of 13" data-slide-index="2" data-slide-title="Products &amp; Launches — Key Patterns" data-marker-name="Go to slide 3: Products &amp; Launches — Key Patterns">
+  <div class="optical-frame" aria-hidden="true"></div>
+  <div class="slide-head">
+    <span class="slide-kicker">Theme 01 of 05 · Synthesis</span>
+    <span class="slide-counter">03 / 13</span>
+  </div>
+  <div class="slide-body">
+    <div>
+      <h2 class="slide-title">Products &amp; Launches</h2>
+      <p class="slide-lead">New open-source harnesses, CI verification agents, embedded graph engines, and managed runtimes unveiled on stage.</p>
+    </div>
+    <div class="slide-split--weighted">
+      <ol class="takeaway-list">
+        <li class="takeaway-item">
+          <span class="takeaway-idx">01</span>
+          <span class="takeaway-text">Open-source meta-harnesses (Kiro Crew, Databricks Omnigent) package skills, MCP servers, YAML policies, and custom web UIs into shareable workflows.</span>
+        </li><li class="takeaway-item">
+          <span class="takeaway-idx">02</span>
+          <span class="takeaway-text">CI &amp; PR verification matured into dedicated agent products: Sonar Gitar enforces unwritten business rules and fixes CI breaks, while RelateDB + Tracetoon ground PR claims in verified command graphs.</span>
+        </li><li class="takeaway-item">
+          <span class="takeaway-idx">03</span>
+          <span class="takeaway-text">Google DeepMind expanded remote and real-time agent primitives with Gemini Managed Agents (egress-proxied credentials) and Gemini 3.5/3.8 Live Audio &amp; TTS APIs.</span>
+        </li>
+      </ol>
+      <div class="synth-aside">
+        <div class="synth-metrics"><div class="synth-metric-card">
+          <span class="synth-metric-val">6</span>
+          <span class="synth-metric-lbl">Major product &amp; OSS demos</span>
+          <span class="synth-metric-src">AWS, Sonar, Neo4j, Databricks, DeepMind</span>
+        </div><div class="synth-metric-card">
+          <span class="synth-metric-val">+4.4 pts</span>
+          <span class="synth-metric-lbl">PR quality lift on Codex</span>
+          <span class="synth-metric-src">RelateDB + Tracetoon benchmark</span>
+        </div><div class="synth-metric-card">
+          <span class="synth-metric-val">0 secrets</span>
+          <span class="synth-metric-lbl">Exposed inside agent sandbox</span>
+          <span class="synth-metric-src">Gemini Managed Agents egress proxy</span>
+        </div></div>
+        <div class="spotlight-box">
+          <span class="spotlight-box-title">Launched &amp; Demoed</span>
+          <div class="spotlight-pills"><span class="spotlight-pill">Kiro Crew (AWS)</span><span class="spotlight-pill">Sonar Gitar</span><span class="spotlight-pill">RelateDB &amp; Tracetoon</span><span class="spotlight-pill">Databricks Omnigent</span><span class="spotlight-pill">Gemini Managed Agents</span><span class="spotlight-pill">Gemini Audio &amp; Live API</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-foot">
+    <span>AI Engineer Digest · December 2026</span>
+    <span>Next slide: 6 talk learnings in Products &amp; Launches</span>
+  </div>
+</article><article class="slide slide--ice" id="slide-4" role="group" aria-roledescription="slide" aria-label="4 of 13" data-slide-index="3" data-slide-title="Products &amp; Launches — Talk Learnings" data-marker-name="Go to slide 4: Products &amp; Launches — Talk Learnings">
+  
+  <div class="slide-head">
+    <span class="slide-kicker">Theme 01 of 05 · 6 Talks</span>
+    <span class="slide-counter">04 / 13</span>
+  </div>
+  <div class="slide-body">
+    <div>
+      <h2 class="slide-title">Products &amp; Launches: Talk-by-Talk Learnings</h2>
+    </div>
+    <div class="slide-talk-grid slide-talk-grid--cols-3">
+      <div class="slide-talk-card">
+          <div class="slide-talk-top">
+            <span class="slide-talk-tag">Kiro Crew OSS</span>
+            <span class="slide-talk-date">2026-12-16</span>
+          </div>
+          <h3 class="slide-talk-title"><a href="../../2026-12-16/build-your-first-kiro-crew-app-arundeep-nagaraj-dan-kiuna-aws/index.html">Build Your First Kiro Crew App</a></h3>
+          <div class="slide-talk-speaker">Arundeep Nagaraj &amp; Dan Kiuna · AWS</div>
+          <p class="slide-talk-learning">Kiro Crew packages skills, MCP servers, cron jobs, memory, and custom Kanban web UIs into shareable Backlog Factory apps that replace polling chat windows.</p>
+          <a class="slide-talk-link" href="../../2026-12-16/build-your-first-kiro-crew-app-arundeep-nagaraj-dan-kiuna-aws/index.html">Full talk notes →</a>
+        </div><div class="slide-talk-card">
+          <div class="slide-talk-top">
+            <span class="slide-talk-tag">Sonar Gitar</span>
+            <span class="slide-talk-date">2026-12-16</span>
+          </div>
+          <h3 class="slide-talk-title"><a href="../../2026-12-16/hands-on-gitar-an-ai-code-verification-agent-for-your-ci-taylor-luttrell/index.html">Hands-on Gitar: AI Code Verification for CI</a></h3>
+          <div class="slide-talk-speaker">Taylor Luttrell-Williams · Sonar</div>
+          <p class="slide-talk-learning">Sonar&#x27;s Gitar pairs probabilistic intent-level review with deterministic SAST, catching business-logic exploits and auto-remediating broken CI runs.</p>
+          <a class="slide-talk-link" href="../../2026-12-16/hands-on-gitar-an-ai-code-verification-agent-for-your-ci-taylor-luttrell/index.html">Full talk notes →</a>
+        </div><div class="slide-talk-card">
+          <div class="slide-talk-top">
+            <span class="slide-talk-tag">RelateDB + Tracetoon</span>
+            <span class="slide-talk-date">2026-12-15</span>
+          </div>
+          <h3 class="slide-talk-title"><a href="../../2026-12-15/warning-this-pull-request-contains-graphic-content-stephen-chin-cassandra-chin/index.html">Warning: This PR Contains Graphic Content</a></h3>
+          <div class="slide-talk-speaker">Stephen Chin &amp; Cassandra Chin · Neo4j / Relate</div>
+          <p class="slide-talk-learning">Announced Relate (embedded Rust/WASM graph DB) paired with Tracetoon to ground PR summaries in verified command receipts, lifting quality (+4.4 pts) while cutting token spend.</p>
+          <a class="slide-talk-link" href="../../2026-12-15/warning-this-pull-request-contains-graphic-content-stephen-chin-cassandra-chin/index.html">Full talk notes →</a>
+        </div><div class="slide-talk-card">
+          <div class="slide-talk-top">
+            <span class="slide-talk-tag">Omnigent Meta-Harness</span>
+            <span class="slide-talk-date">2026-12-13</span>
+          </div>
+          <h3 class="slide-talk-title"><a href="../../2026-12-13/agentic-code-review-with-omnigent-elise-gonzales-bradford-chang-databricks/index.html">Agentic Code Review with Omnigent</a></h3>
+          <div class="slide-talk-speaker">Elise Gonzales &amp; Bradford Chang · Databricks</div>
+          <p class="slide-talk-learning">Omnigent wraps Claude Code, Codex, and Cursor behind declarative YAML policies and OS sandboxes to fan one PR across multiple models and catch single-model blind spots.</p>
+          <a class="slide-talk-link" href="../../2026-12-13/agentic-code-review-with-omnigent-elise-gonzales-bradford-chang-databricks/index.html">Full talk notes →</a>
+        </div><div class="slide-talk-card">
+          <div class="slide-talk-top">
+            <span class="slide-talk-tag">Gemini Managed Agents</span>
+            <span class="slide-talk-date">2026-12-09</span>
+          </div>
+          <h3 class="slide-talk-title"><a href="../../2026-12-09/afk-engineering-part-2-gemini-managed-agents-philipp-schmid-google-deepmind/index.html">AFK Engineering (Pt. 2): Gemini Managed Agents</a></h3>
+          <div class="slide-talk-speaker">Philipp Schmid · Google DeepMind</div>
+          <p class="slide-talk-learning">Serverless Ubuntu sandboxes decouple model context from compute state while an egress proxy injects credentials outside the sandbox to neutralize prompt-injection exfiltration.</p>
+          <a class="slide-talk-link" href="../../2026-12-09/afk-engineering-part-2-gemini-managed-agents-philipp-schmid-google-deepmind/index.html">Full talk notes →</a>
+        </div><div class="slide-talk-card">
+          <div class="slide-talk-top">
+            <span class="slide-talk-tag">Gemini Live &amp; TTS</span>
+            <span class="slide-talk-date">2026-12-09</span>
+          </div>
+          <h3 class="slide-talk-title"><a href="../../2026-12-09/afk-engineering-part-3-gemini-audio-live-api-thor-schaeff-google-deepmind/index.html">AFK Engineering (Pt. 3): Gemini Audio &amp; Live API</a></h3>
+          <div class="slide-talk-speaker">Thor Schaeff · Google DeepMind</div>
+          <p class="slide-talk-learning">Showcased Gemini 3.5 real-time transcription, Gemini 3.8 Flash expressive multi-speaker TTS, and Live API WebSockets—balancing native audio fluidity against cascade pipeline control.</p>
+          <a class="slide-talk-link" href="../../2026-12-09/afk-engineering-part-3-gemini-audio-live-api-thor-schaeff-google-deepmind/index.html">Full talk notes →</a>
+        </div>
+    </div>
+  </div>
+  <div class="slide-foot">
+    <span>AI Engineer Digest · December 2026</span>
+    <span>Click any talk title to open its full engineering notes</span>
+  </div>
+</article><article class="slide slide--navy" id="slide-5" role="group" aria-roledescription="slide" aria-label="5 of 13" data-slide-index="4" data-slide-title="Agentic Coding &amp; Verification — Key Patterns" data-marker-name="Go to slide 5: Agentic Coding &amp; Verification — Key Patterns">
+  <div class="optical-frame" aria-hidden="true"></div>
+  <div class="slide-head">
+    <span class="slide-kicker">Theme 02 of 05 · Synthesis</span>
+    <span class="slide-counter">05 / 13</span>
+  </div>
+  <div class="slide-body">
+    <div>
+      <h2 class="slide-title">Agentic Coding &amp; Verification</h2>
+      <p class="slide-lead">Why coding agents crossed into daily engineering drivers—and why harness simplicity and verification now dominate outcomes.</p>
+    </div>
+    <div class="slide-split--weighted">
+      <ol class="takeaway-list">
+        <li class="takeaway-item">
+          <span class="takeaway-idx">01</span>
+          <span class="takeaway-text">Marginal model reliability gains (Opus 4.5, GPT-5.1) flipped existing harnesses from novelty to daily driver—making re-testing scaffolds on new models high leverage.</span>
+        </li><li class="takeaway-item">
+          <span class="takeaway-idx">02</span>
+          <span class="takeaway-text">Simpler bash-centric harnesses match bloated custom toolsets at much lower token cost; cognitive ergonomics and fresh-context adversarial reviews beat complex one-shot chains.</span>
+        </li><li class="takeaway-item">
+          <span class="takeaway-idx">03</span>
+          <span class="takeaway-text">At scale (PostHog&#x27;s 66k PRs, Sonar&#x27;s Safe Factory, ast-grep migrations), durable markdown memory, deterministic static rules, and evidence-based merge gates prevent codebase slop.</span>
+        </li>
+      </ol>
+      <div class="synth-aside">
+        <div class="synth-metrics"><div class="synth-metric-card">
+          <span class="synth-metric-val">66k+ PRs</span>
+          <span class="synth-metric-lbl">23k+ merged via self-driving pipeline</span>
+          <span class="synth-metric-src">PostHog</span>
+        </div><div class="synth-metric-card">
+          <span class="synth-metric-val">-90%</span>
+          <span class="synth-metric-lbl">Harness code deleted with better efficiency</span>
+          <span class="synth-metric-src">Google DeepMind</span>
+        </div><div class="synth-metric-card">
+          <span class="synth-metric-val">Nov 2025</span>
+          <span class="synth-metric-lbl">Everyday coding-agent reliability inflection</span>
+          <span class="synth-metric-src">Simon Willison</span>
+        </div></div>
+        <div class="spotlight-box">
+          <span class="spotlight-box-title">Key Tools &amp; Patterns</span>
+          <div class="spotlight-pills"><span class="spotlight-pill">PostHog Self-Driving</span><span class="spotlight-pill">Minimal Bash Harnesses</span><span class="spotlight-pill">ast-grep + Throwaway Skills</span><span class="spotlight-pill">Evidence-Based Merge Gates</span><span class="spotlight-pill">L-Plan Cognitive Ergonomics</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-foot">
+    <span>AI Engineer Digest · December 2026</span>
+    <span>Next slide: 6 talk learnings in Agentic Coding &amp; Verification</span>
+  </div>
+</article><article class="slide slide--ice" id="slide-6" role="group" aria-roledescription="slide" aria-label="6 of 13" data-slide-index="5" data-slide-title="Agentic Coding &amp; Verification — Talk Learnings" data-marker-name="Go to slide 6: Agentic Coding &amp; Verification — Talk Learnings">
+  
+  <div class="slide-head">
+    <span class="slide-kicker">Theme 02 of 05 · 6 Talks</span>
+    <span class="slide-counter">06 / 13</span>
+  </div>
+  <div class="slide-body">
+    <div>
+      <h2 class="slide-title">Agentic Coding &amp; Verification: Talk-by-Talk Learnings</h2>
+    </div>
+    <div class="slide-talk-grid slide-talk-grid--cols-3">
+      <div class="slide-talk-card">
+          <div class="slide-talk-top">
+            <span class="slide-talk-tag">Reliability Inflection</span>
+            <span class="slide-talk-date">2026-12-27</span>
+          </div>
+          <h3 class="slide-talk-title"><a href="../../2026-12-27/when-coding-agents-became-an-everyday-tool/index.html">When Coding Agents Became an Everyday Tool</a></h3>
+          <div class="slide-talk-speaker">Simon Willison (@swillison)</div>
+          <p class="slide-talk-learning">Harnesses like Claude Code and Codex predated daily adoption; marginal tool-driving gains in Opus 4.5 and GPT-5.1 pushed them over the qualitative reliability threshold.</p>
+          <a class="slide-talk-link" href="../../2026-12-27/when-coding-agents-became-an-everyday-tool/index.html">Full talk notes →</a>
+        </div><div class="slide-talk-card">
+          <div class="slide-talk-top">
+            <span class="slide-talk-tag">23k+ Merged PRs</span>
+            <span class="slide-talk-date">2026-12-15</span>
+          </div>
+          <h3 class="slide-talk-title"><a href="../../2026-12-15/our-agents-shipped-6-000-prs-now-they-build-features-alex-lebedev-posthog/index.html">Our Agents Shipped 6,000 PRs. Now They Build Features</a></h3>
+          <div class="slide-talk-speaker">Alex Lebedev · PostHog</div>
+          <p class="slide-talk-learning">Across 2.8M sandboxes and 23k merged PRs, PostHog proved codegen is commodity—verified reports, neural noise ranking, rubric evals, and markdown memory are the real product.</p>
+          <a class="slide-talk-link" href="../../2026-12-15/our-agents-shipped-6-000-prs-now-they-build-features-alex-lebedev-posthog/index.html">Full talk notes →</a>
+        </div><div class="slide-talk-card">
+          <div class="slide-talk-top">
+            <span class="slide-talk-tag">Cognitive Ergonomics</span>
+            <span class="slide-talk-date">2026-12-11</span>
+          </div>
+          <h3 class="slide-talk-title"><a href="../../2026-12-11/forget-agi-you-re-surrounded-by-low-hanging-fruit-lucas-meijer/index.html">Forget AGI. You&#x27;re Surrounded by Low-Hanging Fruit</a></h3>
+          <div class="slide-talk-speaker">Lucas Meijer</div>
+          <p class="slide-talk-learning">Optimize for cognitive ergonomics with structured L-Plans, fast human-in-the-loop verification tools, and fresh-context adversarial reviews instead of fragile one-shot architectures.</p>
+          <a class="slide-talk-link" href="../../2026-12-11/forget-agi-you-re-surrounded-by-low-hanging-fruit-lucas-meijer/index.html">Full talk notes →</a>
+        </div><div class="slide-talk-card">
+          <div class="slide-talk-top">
+            <span class="slide-talk-tag">Evidence Merge Gates</span>
+            <span class="slide-talk-date">2026-12-10</span>
+          </div>
+          <h3 class="slide-talk-title"><a href="../../2026-12-10/building-a-safe-software-factory-andrew-finch-sonar/index.html">Building a Safe Software Factory</a></h3>
+          <div class="slide-talk-speaker">Andrew Finch · Sonar</div>
+          <p class="slide-talk-learning">Evolve CI/CD into a multi-loop defense-in-depth factory using evidence-based merge gates, post-deploy rollout monitors, and automated remediation pull requests.</p>
+          <a class="slide-talk-link" href="../../2026-12-10/building-a-safe-software-factory-andrew-finch-sonar/index.html">Full talk notes →</a>
+        </div><div class="slide-talk-card">
+          <div class="slide-talk-top">
+            <span class="slide-talk-tag">Minimal Bash Harness</span>
+            <span class="slide-talk-date">2026-12-07</span>
+          </div>
+          <h3 class="slide-talk-title"><a href="../../2026-12-07/i-deleted-90-of-my-harness-and-it-got-better-philipp-schmid-google-deepmind/index.html">I Deleted 90% of My Harness (And It Got Better)</a></h3>
+          <div class="slide-talk-speaker">Philipp Schmid · Google DeepMind</div>
+          <p class="slide-talk-learning">Frontier models chaining general-purpose bash commands match complex specialized-tool harnesses on accuracy while slashing token consumption and latency.</p>
+          <a class="slide-talk-link" href="../../2026-12-07/i-deleted-90-of-my-harness-and-it-got-better-philipp-schmid-google-deepmind/index.html">Full talk notes →</a>
+        </div><div class="slide-talk-card">
+          <div class="slide-talk-top">
+            <span class="slide-talk-tag">ast-grep + Skills</span>
+            <span class="slide-talk-date">2026-12-07</span>
+          </div>
+          <h3 class="slide-talk-title"><a href="../../2026-12-07/one-rule-one-throwaway-skill-agent-migrations-with-ast-grep-justin-poehnelt/index.html">One Rule, One Throwaway Skill: Migrations with ast-grep</a></h3>
+          <div class="slide-talk-speaker">Justin Poehnelt · Helen&#x27;s Foundry</div>
+          <p class="slide-talk-learning">Combine persistent engineering skills with temporary migration skills and deterministic ast-grep rules so agents cannot shortcut migrations by copying legacy slop.</p>
+          <a class="slide-talk-link" href="../../2026-12-07/one-rule-one-throwaway-skill-agent-migrations-with-ast-grep-justin-poehnelt/index.html">Full talk notes →</a>
+        </div>
+    </div>
+  </div>
+  <div class="slide-foot">
+    <span>AI Engineer Digest · December 2026</span>
+    <span>Click any talk title to open its full engineering notes</span>
+  </div>
+</article><article class="slide slide--navy" id="slide-7" role="group" aria-roledescription="slide" aria-label="7 of 13" data-slide-index="6" data-slide-title="Agent Management &amp; Orchestration — Key Patterns" data-marker-name="Go to slide 7: Agent Management &amp; Orchestration — Key Patterns">
+  <div class="optical-frame" aria-hidden="true"></div>
+  <div class="slide-head">
+    <span class="slide-kicker">Theme 03 of 05 · Synthesis</span>
+    <span class="slide-counter">07 / 13</span>
+  </div>
+  <div class="slide-body">
+    <div>
+      <h2 class="slide-title">Agent Management &amp; Orchestration</h2>
+      <p class="slide-lead">Scaling from solo terminal loops to orchestrators, multiplayer factories, OS-style workstreams, and company-wide swarms.</p>
+    </div>
+    <div class="slide-split--weighted">
+      <ol class="takeaway-list">
+        <li class="takeaway-item">
+          <span class="takeaway-idx">01</span>
+          <span class="takeaway-text">Humans break down as &#x27;meat proxies&#x27; juggling 8 terminal tabs; single orchestrators (Claude Code Projects, Slack Devin, Kiro Crew) absorb decomposition, tracking, and multi-model review.</span>
+        </li><li class="takeaway-item">
+          <span class="takeaway-idx">02</span>
+          <span class="takeaway-text">Org-scale autonomy must be earned checkpoint-by-checkpoint (L1–L4): Factory&#x27;s Workstreams cut tokens 16x via code mode and track regret-free merge rate, while Tessl outlines ownership partitioning and speculative merge queues.</span>
+        </li><li class="takeaway-item">
+          <span class="takeaway-idx">03</span>
+          <span class="takeaway-text">Operational swarms outside Git (Composio&#x27;s 106+ SaaS apps) demand strict one-agent-per-surface scoping, bidirectional SLM prompt-injection firewalls, and periodic pruning to halt linear swarm sprawl.</span>
+        </li>
+      </ol>
+      <div class="synth-aside">
+        <div class="synth-metrics"><div class="synth-metric-card">
+          <span class="synth-metric-val">3,000+/wk</span>
+          <span class="synth-metric-lbl">PR velocity via Kiro assembly line</span>
+          <span class="synth-metric-src">Kiro</span>
+        </div><div class="synth-metric-card">
+          <span class="synth-metric-val">52% / 16x</span>
+          <span class="synth-metric-lbl">Autonomous PR share &amp; code-mode token cut</span>
+          <span class="synth-metric-src">Factory Workstreams</span>
+        </div><div class="synth-metric-card">
+          <span class="synth-metric-val">8 → 1</span>
+          <span class="synth-metric-lbl">Parallel worker threads unified in one chat</span>
+          <span class="synth-metric-src">Anthropic Claude Code</span>
+        </div></div>
+        <div class="spotlight-box">
+          <span class="spotlight-box-title">Key Tools &amp; Patterns</span>
+          <div class="spotlight-pills"><span class="spotlight-pill">Claude Code Orchestrator</span><span class="spotlight-pill">Factory Workstreams (L1–L4)</span><span class="spotlight-pill">Multiplayer Merge Queues</span><span class="spotlight-pill">Devin in Slack + SWE2 Flash</span><span class="spotlight-pill">Composio Swarm Firewall</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-foot">
+    <span>AI Engineer Digest · December 2026</span>
+    <span>Next slide: 6 talk learnings in Agent Management &amp; Orchestration</span>
+  </div>
+</article><article class="slide slide--ice" id="slide-8" role="group" aria-roledescription="slide" aria-label="8 of 13" data-slide-index="7" data-slide-title="Agent Management &amp; Orchestration — Talk Learnings" data-marker-name="Go to slide 8: Agent Management &amp; Orchestration — Talk Learnings">
+  
+  <div class="slide-head">
+    <span class="slide-kicker">Theme 03 of 05 · 6 Talks</span>
+    <span class="slide-counter">08 / 13</span>
+  </div>
+  <div class="slide-body">
+    <div>
+      <h2 class="slide-title">Agent Management &amp; Orchestration: Talk-by-Talk Learnings</h2>
+    </div>
+    <div class="slide-talk-grid slide-talk-grid--cols-3">
+      <div class="slide-talk-card">
+          <div class="slide-talk-top">
+            <span class="slide-talk-tag">Single Orchestrator</span>
+            <span class="slide-talk-date">2026-12-26</span>
+          </div>
+          <h3 class="slide-talk-title"><a href="../../2026-12-26/eight-claude-code-sessions-one-conversation/index.html">Eight Claude Code Sessions, One Conversation</a></h3>
+          <div class="slide-talk-speaker">Lydia Hallie · Anthropic</div>
+          <p class="slide-talk-learning">Using Claude Code Projects beta, a single orchestrator decomposes goals into isolated worker threads, monitors outputs, and automates verification to eliminate human context switching.</p>
+          <a class="slide-talk-link" href="../../2026-12-26/eight-claude-code-sessions-one-conversation/index.html">Full talk notes →</a>
+        </div><div class="slide-talk-card">
+          <div class="slide-talk-top">
+            <span class="slide-talk-tag">Multiplayer Factories</span>
+            <span class="slide-talk-date">2026-12-14</span>
+          </div>
+          <h3 class="slide-talk-title"><a href="../../2026-12-14/multiplayer-software-factories-patrick-debois-tessl/index.html">Multiplayer Software Factories</a></h3>
+          <div class="slide-talk-speaker">Patrick Debois · Tessl</div>
+          <p class="slide-talk-learning">Org-wide concurrent agents shift bottlenecks to shared backlogs and main branches—requiring planning-time ownership partitioning, frozen-world isolation, and speculative merge queues.</p>
+          <a class="slide-talk-link" href="../../2026-12-14/multiplayer-software-factories-patrick-debois-tessl/index.html">Full talk notes →</a>
+        </div><div class="slide-talk-card">
+          <div class="slide-talk-top">
+            <span class="slide-talk-tag">Slack Agents + SWE2</span>
+            <span class="slide-talk-date">2026-12-14</span>
+          </div>
+          <h3 class="slide-talk-title"><a href="../../2026-12-14/do-it-all-with-devin-charlie-meyer-giovanni-d-antonio-cognition/index.html">Do it All with Devin</a></h3>
+          <div class="slide-talk-speaker">Charlie Meyer &amp; Giovanni D&#x27;Antonio · Cognition</div>
+          <p class="slide-talk-learning">Public Slack Devin agents with dreaming memory consolidation eliminate &#x27;meat proxy&#x27; relay work, backed by mid-trained SWE2 Flash (3x faster) and human-graded security verifiers.</p>
+          <a class="slide-talk-link" href="../../2026-12-14/do-it-all-with-devin-charlie-meyer-giovanni-d-antonio-cognition/index.html">Full talk notes →</a>
+        </div><div class="slide-talk-card">
+          <div class="slide-talk-top">
+            <span class="slide-talk-tag">Company Swarms + WAF</span>
+            <span class="slide-talk-date">2026-12-12</span>
+          </div>
+          <h3 class="slide-talk-title"><a href="../../2026-12-12/what-it-takes-to-run-a-company-on-agent-swarms-karan-vaidya-composio/index.html">What It Takes to Run a Company on Agent Swarms</a></h3>
+          <div class="slide-talk-speaker">Karan Vaidya · Composio</div>
+          <p class="slide-talk-learning">Runs security and 14-minute post-deploy SRE swarms using one agent per surface area, bidirectional SLM prompt-injection firewalls, and periodic audits to prune 3–4/day agent sprawl.</p>
+          <a class="slide-talk-link" href="../../2026-12-12/what-it-takes-to-run-a-company-on-agent-swarms-karan-vaidya-composio/index.html">Full talk notes →</a>
+        </div><div class="slide-talk-card">
+          <div class="slide-talk-top">
+            <span class="slide-talk-tag">Workstreams OS</span>
+            <span class="slide-talk-date">2026-12-12</span>
+          </div>
+          <h3 class="slide-talk-title"><a href="../../2026-12-12/earning-autonomy-from-missions-to-workstreams-luke-alvoeiro-factory/index.html">Earning Autonomy: From Missions to Workstreams</a></h3>
+          <div class="slide-talk-speaker">Luke Alvoeiro · Factory</div>
+          <p class="slide-talk-learning">Replaced upfront agent DAGs with OS-style Workstreams featuring programmatic tool calling (~16x token savings), VPC sandboxes, and policy-isolated risk judges shipping 52% of PRs autonomously.</p>
+          <a class="slide-talk-link" href="../../2026-12-12/earning-autonomy-from-missions-to-workstreams-luke-alvoeiro-factory/index.html">Full talk notes →</a>
+        </div><div class="slide-talk-card">
+          <div class="slide-talk-top">
+            <span class="slide-talk-tag">Multi-Model Assembly</span>
+            <span class="slide-talk-date">2026-12-11</span>
+          </div>
+          <h3 class="slide-talk-title"><a href="../../2026-12-11/ship-more-as-a-team-of-one-with-kiro-crew-doug-clauson-kiro/index.html">Ship More as a Team of One with Kiro Crew</a></h3>
+          <div class="slide-talk-speaker">Doug Clauson · Kiro</div>
+          <p class="slide-talk-learning">Removed the human bottleneck with tiered assembly-line orchestration and heterogeneous multi-model reviews, scaling team output past 3,000 PRs/week with 10x individual leverage.</p>
+          <a class="slide-talk-link" href="../../2026-12-11/ship-more-as-a-team-of-one-with-kiro-crew-doug-clauson-kiro/index.html">Full talk notes →</a>
+        </div>
+    </div>
+  </div>
+  <div class="slide-foot">
+    <span>AI Engineer Digest · December 2026</span>
+    <span>Click any talk title to open its full engineering notes</span>
+  </div>
+</article><article class="slide slide--navy" id="slide-9" role="group" aria-roledescription="slide" aria-label="9 of 13" data-slide-index="8" data-slide-title="Agent Infrastructure &amp; Inference — Key Patterns" data-marker-name="Go to slide 9: Agent Infrastructure &amp; Inference — Key Patterns">
+  <div class="optical-frame" aria-hidden="true"></div>
+  <div class="slide-head">
+    <span class="slide-kicker">Theme 04 of 05 · Synthesis</span>
+    <span class="slide-counter">09 / 13</span>
+  </div>
+  <div class="slide-body">
+    <div>
+      <h2 class="slide-title">Agent Infrastructure &amp; Inference</h2>
+      <p class="slide-lead">Re-architecting serving stacks, copy-on-write state, and durable serverless runtimes for long-running agent workloads.</p>
+    </div>
+    <div class="slide-split--weighted">
+      <ol class="takeaway-list">
+        <li class="takeaway-item">
+          <span class="takeaway-idx">01</span>
+          <span class="takeaway-text">Own your open-weight inference without abandoning favorite harnesses: vLLM Agentic API normalizes OpenAI Responses &amp; Anthropic Messages state while systems-level routing and KV-cache affinity cut serving cost.</span>
+        </li><li class="takeaway-item">
+          <span class="takeaway-idx">02</span>
+          <span class="takeaway-text">Parallel agent exploration needs branchable reality: copy-on-write databases, filesystems, and memory (Neon/Postgres) let multi-agent teams simulate hypotheses safely and distill conflicts.</span>
+        </li><li class="takeaway-item">
+          <span class="takeaway-idx">03</span>
+          <span class="takeaway-text">Production agent harnesses decouple the LLM &#x27;brain&#x27; from sandboxed execution &#x27;hands&#x27;, pairing durable serverless workflows with codified personal taste and daily memory persistence.</span>
+        </li>
+      </ol>
+      <div class="synth-aside">
+        <div class="synth-metrics"><div class="synth-metric-card">
+          <span class="synth-metric-val">CoW</span>
+          <span class="synth-metric-lbl">Branchable DB, FS &amp; agent memory</span>
+          <span class="synth-metric-src">Databricks / Neon</span>
+        </div><div class="synth-metric-card">
+          <span class="synth-metric-val">2 APIs</span>
+          <span class="synth-metric-lbl">OpenAI Responses + Anthropic Messages unified</span>
+          <span class="synth-metric-src">vLLM Agentic API</span>
+        </div><div class="synth-metric-card">
+          <span class="synth-metric-val">Brain/Hands</span>
+          <span class="synth-metric-lbl">Durable serverless orchestration split</span>
+          <span class="synth-metric-src">Vercel Eve</span>
+        </div></div>
+        <div class="spotlight-box">
+          <span class="spotlight-box-title">Key Tools &amp; Patterns</span>
+          <div class="spotlight-pills"><span class="spotlight-pill">vLLM Agentic API</span><span class="spotlight-pill">Copy-on-Write State Branching</span><span class="spotlight-pill">Vercel Eve Durable Harness</span><span class="spotlight-pill">KV Cache Compaction &amp; Routing</span><span class="spotlight-pill">AFK Remote Memory Dumps</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-foot">
+    <span>AI Engineer Digest · December 2026</span>
+    <span>Next slide: 5 talk learnings in Agent Infrastructure &amp; Inference</span>
+  </div>
+</article><article class="slide slide--ice" id="slide-10" role="group" aria-roledescription="slide" aria-label="10 of 13" data-slide-index="9" data-slide-title="Agent Infrastructure &amp; Inference — Talk Learnings" data-marker-name="Go to slide 10: Agent Infrastructure &amp; Inference — Talk Learnings">
+  
+  <div class="slide-head">
+    <span class="slide-kicker">Theme 04 of 05 · 5 Talks</span>
+    <span class="slide-counter">10 / 13</span>
+  </div>
+  <div class="slide-body">
+    <div>
+      <h2 class="slide-title">Agent Infrastructure &amp; Inference: Talk-by-Talk Learnings</h2>
+    </div>
+    <div class="slide-talk-grid slide-talk-grid--cols-3">
+      <div class="slide-talk-card">
+          <div class="slide-talk-top">
+            <span class="slide-talk-tag">vLLM Agentic API</span>
+            <span class="slide-talk-date">2026-12-13</span>
+          </div>
+          <h3 class="slide-talk-title"><a href="../../2026-12-13/keep-the-harness-own-your-inference-francisco-javier-arceo-baseten/index.html">Keep the Harness, Own Your Inference</a></h3>
+          <div class="slide-talk-speaker">Francisco Javier Arceo · Baseten</div>
+          <p class="slide-talk-learning">Introduces open-source vLLM Agentic API middleware normalizing Responses and Messages contracts so teams keep Codex or Claude Code harnesses while self-hosting vLLM, SGLang, or Dynamo.</p>
+          <a class="slide-talk-link" href="../../2026-12-13/keep-the-harness-own-your-inference-francisco-javier-arceo-baseten/index.html">Full talk notes →</a>
+        </div><div class="slide-talk-card">
+          <div class="slide-talk-top">
+            <span class="slide-talk-tag">Codified Taste &amp; AFK</span>
+            <span class="slide-talk-date">2026-12-09</span>
+          </div>
+          <h3 class="slide-talk-title"><a href="../../2026-12-09/afk-engineering-part-1-from-terminal-to-remote-agents-ivan-leo-google-deepmind/index.html">AFK Engineering (Pt. 1): Terminal to Remote Agents</a></h3>
+          <div class="slide-talk-speaker">Ivan Leo · Google DeepMind</div>
+          <p class="slide-talk-learning">Transitions from ad-hoc prompting to durable remote workflows by codifying subjective taste in persistent state, having agents build/test their own tools, and persisting daily memory dumps.</p>
+          <a class="slide-talk-link" href="../../2026-12-09/afk-engineering-part-1-from-terminal-to-remote-agents-ivan-leo-google-deepmind/index.html">Full talk notes →</a>
+        </div><div class="slide-talk-card">
+          <div class="slide-talk-top">
+            <span class="slide-talk-tag">Vercel Eve Harness</span>
+            <span class="slide-talk-date">2026-12-08</span>
+          </div>
+          <h3 class="slide-talk-title"><a href="../../2026-12-08/build-your-own-agent-harness-with-eve-and-vercel-owen-kephart-vercel/index.html">Build Your Own Agent Harness with eve and Vercel</a></h3>
+          <div class="slide-talk-speaker">Owen Kephart · Vercel</div>
+          <p class="slide-talk-learning">Eve structures production multi-user agents around durable serverless execution, sandboxed credential isolation, separating the LLM &#x27;brain&#x27; from execution &#x27;hands&#x27;, and curbing tool bloat.</p>
+          <a class="slide-talk-link" href="../../2026-12-08/build-your-own-agent-harness-with-eve-and-vercel-owen-kephart-vercel/index.html">Full talk notes →</a>
+        </div><div class="slide-talk-card">
+          <div class="slide-talk-top">
+            <span class="slide-talk-tag">Branchable CoW Infra</span>
+            <span class="slide-talk-date">2026-12-08</span>
+          </div>
+          <h3 class="slide-talk-title"><a href="../../2026-12-08/the-rise-of-the-agent-workforce-rethinking-agent-infrastructure-ankit-mathur/index.html">The Rise of the Agent Workforce: Agent Infrastructure</a></h3>
+          <div class="slide-talk-speaker">Ankit Mathur · Databricks</div>
+          <p class="slide-talk-learning">Enables safe parallel decision-space exploration using copy-on-write branching across PostgreSQL databases, filesystems, and branchable memory with periodic conflict distillation.</p>
+          <a class="slide-talk-link" href="../../2026-12-08/the-rise-of-the-agent-workforce-rethinking-agent-infrastructure-ankit-mathur/index.html">Full talk notes →</a>
+        </div><div class="slide-talk-card">
+          <div class="slide-talk-top">
+            <span class="slide-talk-tag">Routing &amp; KV Affinity</span>
+            <span class="slide-talk-date">2026-12-06</span>
+          </div>
+          <h3 class="slide-talk-title"><a href="../../2026-12-06/inference-engineering-for-coding-agents-philip-kiely-baseten/index.html">Inference Engineering for Coding Agents</a></h3>
+          <div class="slide-talk-speaker">Philip Kiely · Baseten</div>
+          <p class="slide-talk-learning">Moves beyond kernel micro-tuning to end-to-end systems optimization: difficulty estimation from internal activations, cost-adjusted model routing, session affinity, and KV-cache compaction.</p>
+          <a class="slide-talk-link" href="../../2026-12-06/inference-engineering-for-coding-agents-philip-kiely-baseten/index.html">Full talk notes →</a>
+        </div>
+    </div>
+  </div>
+  <div class="slide-foot">
+    <span>AI Engineer Digest · December 2026</span>
+    <span>Click any talk title to open its full engineering notes</span>
+  </div>
+</article><article class="slide slide--navy" id="slide-11" role="group" aria-roledescription="slide" aria-label="11 of 13" data-slide-index="10" data-slide-title="Trust, Security &amp; Agent Search — Key Patterns" data-marker-name="Go to slide 11: Trust, Security &amp; Agent Search — Key Patterns">
+  <div class="optical-frame" aria-hidden="true"></div>
+  <div class="slide-head">
+    <span class="slide-kicker">Theme 05 of 05 · Synthesis</span>
+    <span class="slide-counter">11 / 13</span>
+  </div>
+  <div class="slide-body">
+    <div>
+      <h2 class="slide-title">Trust, Security &amp; Agent Search</h2>
+      <p class="slide-lead">Hardening agent autonomy boundaries with policy-driven machine trust while grounding decisions in token-dense semantic retrieval.</p>
+    </div>
+    <div class="slide-split--weighted">
+      <ol class="takeaway-list">
+        <li class="takeaway-item">
+          <span class="takeaway-idx">01</span>
+          <span class="takeaway-text">Move from &#x27;trust but verify&#x27; to trustworthy-by-default systems: define explicit base vs. ceiling access policies, harden model layers with inference hooks, and tune boundaries via OTEL shrink-and-grow loops.</span>
+        </li><li class="takeaway-item">
+          <span class="takeaway-idx">02</span>
+          <span class="takeaway-text">Closed-book parametric knowledge lags reality by 4–8 months and raw HTML wastes tokens; query-conditioned semantic retrieval lifts Atlas benchmark accuracy from 9% to 56% while cutting token spend 28%.</span>
+        </li><li class="takeaway-item">
+          <span class="takeaway-idx">03</span>
+          <span class="takeaway-text">Modern personal agents reduce to an 80/20 four-block stack—inference, semantic search highlights, cloud browser, and memory—bridged into asynchronous messaging (iMessage/RCS) with proactive monitors.</span>
+        </li>
+      </ol>
+      <div class="synth-aside">
+        <div class="synth-metrics"><div class="synth-metric-card">
+          <span class="synth-metric-val">9% → 56%</span>
+          <span class="synth-metric-lbl">Atlas retrieval consistency lift</span>
+          <span class="synth-metric-src">Exa Search</span>
+        </div><div class="synth-metric-card">
+          <span class="synth-metric-val">-28%</span>
+          <span class="synth-metric-lbl">Token cost cut via extractive highlights</span>
+          <span class="synth-metric-src">Exa Search</span>
+        </div><div class="synth-metric-card">
+          <span class="synth-metric-val">Base / Ceiling</span>
+          <span class="synth-metric-lbl">Dynamic policy model for agent autonomy</span>
+          <span class="synth-metric-src">Anthropic Machine Trust</span>
+        </div></div>
+        <div class="spotlight-box">
+          <span class="spotlight-box-title">Key Tools &amp; Patterns</span>
+          <div class="spotlight-pills"><span class="spotlight-pill">Base vs. Ceiling Policies</span><span class="spotlight-pill">OTEL Shrink-and-Grow Loops</span><span class="spotlight-pill">Exa Atlas Benchmark</span><span class="spotlight-pill">Query-Conditioned Highlights</span><span class="spotlight-pill">80/20 Personal Agent Stack</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-foot">
+    <span>AI Engineer Digest · December 2026</span>
+    <span>Next slide: 3 talk learnings in Trust, Security &amp; Agent Search</span>
+  </div>
+</article><article class="slide slide--ice" id="slide-12" role="group" aria-roledescription="slide" aria-label="12 of 13" data-slide-index="11" data-slide-title="Trust, Security &amp; Agent Search — Talk Learnings" data-marker-name="Go to slide 12: Trust, Security &amp; Agent Search — Talk Learnings">
+  
+  <div class="slide-head">
+    <span class="slide-kicker">Theme 05 of 05 · 3 Talks</span>
+    <span class="slide-counter">12 / 13</span>
+  </div>
+  <div class="slide-body">
+    <div>
+      <h2 class="slide-title">Trust, Security &amp; Agent Search: Talk-by-Talk Learnings</h2>
+    </div>
+    <div class="slide-talk-grid slide-talk-grid--cols-3">
+      <div class="slide-talk-card">
+          <div class="slide-talk-top">
+            <span class="slide-talk-tag">Personal Agent Stack</span>
+            <span class="slide-talk-date">2026-12-17</span>
+          </div>
+          <h3 class="slide-talk-title"><a href="../../2026-12-17/build-a-personal-agent-with-exa-search-jakub-hojsan-exa/index.html">Build a Personal Agent with Exa Search</a></h3>
+          <div class="slide-talk-speaker">Jakub Hojsan · Exa</div>
+          <p class="slide-talk-learning">Deconstructs personal agents into four commodity blocks (OpenRouter/Qwen, Exa highlights, Kernel browser, Mem0) wired to iMessage/RCS webhooks with non-streaming UX and proactive alerts.</p>
+          <a class="slide-talk-link" href="../../2026-12-17/build-a-personal-agent-with-exa-search-jakub-hojsan-exa/index.html">Full talk notes →</a>
+        </div><div class="slide-talk-card">
+          <div class="slide-talk-top">
+            <span class="slide-talk-tag">Atlas Benchmark 56%</span>
+            <span class="slide-talk-date">2026-12-10</span>
+          </div>
+          <h3 class="slide-talk-title"><a href="../../2026-12-10/what-your-ai-doesn-t-know-the-latest-trends-in-agent-searches-jeffrey-pinner-exa/index.html">What Your AI Doesn&#x27;t Know: Agent Search Trends</a></h3>
+          <div class="slide-talk-speaker">Jeffrey Pinner · Exa</div>
+          <p class="slide-talk-learning">Agents issue constraint-heavy sentences that break keyword search; Exa&#x27;s semantic index + query-aware extraction jumps Atlas accuracy from 9% (closed-book) and 28% (keyword) to 56%.</p>
+          <a class="slide-talk-link" href="../../2026-12-10/what-your-ai-doesn-t-know-the-latest-trends-in-agent-searches-jeffrey-pinner-exa/index.html">Full talk notes →</a>
+        </div><div class="slide-talk-card">
+          <div class="slide-talk-top">
+            <span class="slide-talk-tag">Trust-by-Default</span>
+            <span class="slide-talk-date">2026-12-06</span>
+          </div>
+          <h3 class="slide-talk-title"><a href="../../2026-12-06/machine-trust-cj-avilla-anthropic/index.html">Machine Trust</a></h3>
+          <div class="slide-talk-speaker">CJ Avilla · Anthropic</div>
+          <p class="slide-talk-learning">Treats agent autonomy as a configurable vulnerability boundary enforced via base/ceiling policies, inference hooks, and OpenTelemetry shrink-and-grow observability feedback loops.</p>
+          <a class="slide-talk-link" href="../../2026-12-06/machine-trust-cj-avilla-anthropic/index.html">Full talk notes →</a>
+        </div>
+    </div>
+  </div>
+  <div class="slide-foot">
+    <span>AI Engineer Digest · December 2026</span>
+    <span>Click any talk title to open its full engineering notes</span>
+  </div>
+</article><article class="slide slide--navy" id="slide-13" role="group" aria-roledescription="slide" aria-label="13 of 13" data-slide-index="12" data-slide-title="Engineering Playbook" data-marker-name="Go to slide 13: Engineering Playbook">
+  <div class="optical-frame" aria-hidden="true"></div>
+  <div class="slide-head">
+    <span class="slide-kicker">Actionable Playbook · December 2026</span>
+    <span class="slide-counter">13 / 13</span>
+  </div>
+  <div class="slide-body">
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem;">
+      <div>
+        <h2 class="slide-title">Engineering Playbook: What to Adopt Next</h2>
+        <p class="slide-lead">Six concrete practices distilled from December 2026&rsquo;s 26 AI Engineer talks.</p>
+      </div>
+      <a class="btn btn-primary" href="../../index.html#archive">Explore all 26 talks →</a>
+    </div>
+    <div class="playbook-grid">
+      <div class="playbook-card">
+          <div class="playbook-head">
+            <span class="playbook-num">ACTION 01</span>
+            <span>Agentic Coding</span>
+          </div>
+          <h3>Prune Bloated Harnesses Down to Shell &amp; Code Mode</h3>
+          <p>Audit custom tool wrappers against minimal bash or programmatic tool calling; track cost-per-verified-task rather than raw benchmark pass rate.</p>
+        </div><div class="playbook-card">
+          <div class="playbook-head">
+            <span class="playbook-num">ACTION 02</span>
+            <span>Products &amp; Launches</span>
+          </div>
+          <h3>Pair Probabilistic AI Review With Deterministic Gates</h3>
+          <p>Combine multi-model intent review (Omnigent, Gitar) with deterministic ast-grep rules, SAST, and grounded test-receipt briefs to eliminate PR hallucinations.</p>
+        </div><div class="playbook-card">
+          <div class="playbook-head">
+            <span class="playbook-num">ACTION 03</span>
+            <span>Agent Management</span>
+          </div>
+          <h3>Consolidate Multi-Tab Sessions Under One Orchestrator</h3>
+          <p>Replace manual context switching across parallel terminals with a single orchestrator session, purpose-built Kanban/Slack UIs, and L1–L4 autonomy checkpoints.</p>
+        </div><div class="playbook-card">
+          <div class="playbook-head">
+            <span class="playbook-num">ACTION 04</span>
+            <span>Trust &amp; Security</span>
+          </div>
+          <h3>Keep Credentials Out of Sandboxes via Egress Proxies</h3>
+          <p>Adopt base/ceiling access policies, egress-proxied secrets, and bidirectional prompt-injection filtering whenever agents touch untrusted web or SaaS inputs.</p>
+        </div><div class="playbook-card">
+          <div class="playbook-head">
+            <span class="playbook-num">ACTION 05</span>
+            <span>Infrastructure</span>
+          </div>
+          <h3>Branch State With Copy-on-Write for Parallel Agents</h3>
+          <p>Isolate databases, filesystems, and shared memory per agent run using CoW branching so parallel hypotheses never corrupt production or main branches.</p>
+        </div><div class="playbook-card">
+          <div class="playbook-head">
+            <span class="playbook-num">ACTION 06</span>
+            <span>Trust &amp; Search</span>
+          </div>
+          <h3>Feed Query-Conditioned Highlights, Not Raw HTML</h3>
+          <p>Swap keyword scraping and full-page dumps for semantic retrieval with extractive highlights—boosting factual consistency while cutting context token cost.</p>
+        </div>
+    </div>
+  </div>
+  <div class="slide-foot">
+    <span>AI Engineer Digest · December 2026</span>
+    <span>End of December 2026 Deck</span>
+  </div>
+</article>
+    </div>
+  </div>
+
+  <div id="deck-sorter" class="deck-sorter" aria-label="Slide overview grid" hidden>
+    <button type="button" class="sorter-card sorter-card--navy" data-sorter-idx="0">
+      <span class="sorter-card-top">
+        <span>Slide 01</span>
+        <span>Monthly Reflection</span>
+      </span>
+      <span class="sorter-card-title">December 2026 Cover</span>
+      <span class="sorter-card-sub">26 talks · 5 theme clusters</span>
+    </button><button type="button" class="sorter-card sorter-card--ice" data-sorter-idx="1">
+      <span class="sorter-card-top">
+        <span>Slide 02</span>
+        <span>Executive Synthesis</span>
+      </span>
+      <span class="sorter-card-title">Macro Shifts &amp; Theme Map</span>
+      <span class="sorter-card-sub">3 macro shifts &amp; category distribution</span>
+    </button><button type="button" class="sorter-card sorter-card--navy" data-sorter-idx="2">
+      <span class="sorter-card-top">
+        <span>Slide 03</span>
+        <span>Theme 01 of 05</span>
+      </span>
+      <span class="sorter-card-title">Products &amp; Launches — Key Patterns</span>
+      <span class="sorter-card-sub">Core takeaways &amp; proof points (6 talks)</span>
+    </button><button type="button" class="sorter-card sorter-card--ice" data-sorter-idx="3">
+      <span class="sorter-card-top">
+        <span>Slide 04</span>
+        <span>Theme 01 of 05</span>
+      </span>
+      <span class="sorter-card-title">Products &amp; Launches — Talk Learnings</span>
+      <span class="sorter-card-sub">6 classified talks with direct links</span>
+    </button><button type="button" class="sorter-card sorter-card--navy" data-sorter-idx="4">
+      <span class="sorter-card-top">
+        <span>Slide 05</span>
+        <span>Theme 02 of 05</span>
+      </span>
+      <span class="sorter-card-title">Agentic Coding &amp; Verification — Key Patterns</span>
+      <span class="sorter-card-sub">Core takeaways &amp; proof points (6 talks)</span>
+    </button><button type="button" class="sorter-card sorter-card--ice" data-sorter-idx="5">
+      <span class="sorter-card-top">
+        <span>Slide 06</span>
+        <span>Theme 02 of 05</span>
+      </span>
+      <span class="sorter-card-title">Agentic Coding &amp; Verification — Talk Learnings</span>
+      <span class="sorter-card-sub">6 classified talks with direct links</span>
+    </button><button type="button" class="sorter-card sorter-card--navy" data-sorter-idx="6">
+      <span class="sorter-card-top">
+        <span>Slide 07</span>
+        <span>Theme 03 of 05</span>
+      </span>
+      <span class="sorter-card-title">Agent Management &amp; Orchestration — Key Patterns</span>
+      <span class="sorter-card-sub">Core takeaways &amp; proof points (6 talks)</span>
+    </button><button type="button" class="sorter-card sorter-card--ice" data-sorter-idx="7">
+      <span class="sorter-card-top">
+        <span>Slide 08</span>
+        <span>Theme 03 of 05</span>
+      </span>
+      <span class="sorter-card-title">Agent Management &amp; Orchestration — Talk Learnings</span>
+      <span class="sorter-card-sub">6 classified talks with direct links</span>
+    </button><button type="button" class="sorter-card sorter-card--navy" data-sorter-idx="8">
+      <span class="sorter-card-top">
+        <span>Slide 09</span>
+        <span>Theme 04 of 05</span>
+      </span>
+      <span class="sorter-card-title">Agent Infrastructure &amp; Inference — Key Patterns</span>
+      <span class="sorter-card-sub">Core takeaways &amp; proof points (5 talks)</span>
+    </button><button type="button" class="sorter-card sorter-card--ice" data-sorter-idx="9">
+      <span class="sorter-card-top">
+        <span>Slide 10</span>
+        <span>Theme 04 of 05</span>
+      </span>
+      <span class="sorter-card-title">Agent Infrastructure &amp; Inference — Talk Learnings</span>
+      <span class="sorter-card-sub">5 classified talks with direct links</span>
+    </button><button type="button" class="sorter-card sorter-card--navy" data-sorter-idx="10">
+      <span class="sorter-card-top">
+        <span>Slide 11</span>
+        <span>Theme 05 of 05</span>
+      </span>
+      <span class="sorter-card-title">Trust, Security &amp; Agent Search — Key Patterns</span>
+      <span class="sorter-card-sub">Core takeaways &amp; proof points (3 talks)</span>
+    </button><button type="button" class="sorter-card sorter-card--ice" data-sorter-idx="11">
+      <span class="sorter-card-top">
+        <span>Slide 12</span>
+        <span>Theme 05 of 05</span>
+      </span>
+      <span class="sorter-card-title">Trust, Security &amp; Agent Search — Talk Learnings</span>
+      <span class="sorter-card-sub">3 classified talks with direct links</span>
+    </button><button type="button" class="sorter-card sorter-card--navy" data-sorter-idx="12">
+      <span class="sorter-card-top">
+        <span>Slide 13</span>
+        <span>Actionable Playbook</span>
+      </span>
+      <span class="sorter-card-title">Engineering Playbook</span>
+      <span class="sorter-card-sub">6 concrete practices to adopt</span>
+    </button>
+  </div>
+
+  <p id="deck-status" class="visually-hidden" role="status" aria-live="polite"></p>
+
+  <div id="deck-dock" class="deck-dock">
+    <button type="button" class="deck-nav-btn" data-deck-action="prev" aria-label="Previous slide" disabled>
+      <span aria-hidden="true">←</span>
+      <span class="deck-nav-label">Previous</span>
+    </button>
+    <div class="deck-dock-center">
+      <div class="deck-dock-status">
+        <span id="deck-dock-counter" class="deck-dock-counter">01 / 13</span>
+        <span id="deck-dock-title" class="deck-dock-title">December 2026 Cover</span>
+      </div>
+      <nav class="deck-markers" aria-label="Choose a slide"></nav>
+    </div>
+    <button type="button" class="deck-nav-btn" data-deck-action="next" aria-label="Next slide">
+      <span class="deck-nav-label">Next</span>
+      <span aria-hidden="true">→</span>
+    </button>
+  </div>
+</section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Engineering notes from <a href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">@aiDotEngineer</a> talks.</span>
+      <span><a href="../../reflections/index.html">Monthly Reflection</a> · <a href="../../how-it-works/index.html">How it works</a> · <a href="../../feed.xml">RSS</a> · <a href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

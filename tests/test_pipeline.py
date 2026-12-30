@@ -425,3 +425,169 @@ def test_bento_week_layout_packs_complete_12_col_rows() -> None:
             assert 0.25 <= ratio <= 0.38, f"Unexpected navy ratio {ratio:.2f} for total={total}"
 
 
+def test_monthly_reflection_generation_storage_and_slide_deck(tmp_path: Path) -> None:
+    from ai_engineer_summarizer.cli import _previous_calendar_month, build_parser
+    from ai_engineer_summarizer.models import (
+        MonthlyReflectionSchema,
+        PlaybookAction,
+        ReflectionGroup,
+        ReflectionMacroShift,
+        ReflectionStat,
+        ReflectionTalkItem,
+    )
+    from ai_engineer_summarizer.storage import (
+        load_all_reflections,
+        load_summaries_for_month,
+        write_reflection_file,
+    )
+    from ai_engineer_summarizer.summarizer import generate_monthly_reflection
+
+    video1 = VideoItem(
+        video_id="DMhL3UD7x5I",
+        title="When Coding Agents Became an Everyday Tool",
+        url="https://www.youtube.com/watch?v=DMhL3UD7x5I",
+        published_at=datetime(2026, 12, 27, 3, 0, 30, tzinfo=timezone.utc),
+    )
+    video2 = VideoItem(
+        video_id="CFDid-L4ZOE",
+        title="Eight Claude Code Sessions, One Conversation",
+        url="https://www.youtube.com/watch?v=CFDid-L4ZOE",
+        published_at=datetime(2026, 12, 26, 15, 0, 23, tzinfo=timezone.utc),
+    )
+    summary = _make_sample_summary()
+    write_summary_file(tmp_path, video1, summary, model="gemini-helium", method="gemini-youtube-transcript")
+    write_summary_file(tmp_path, video2, summary, model="gemini-helium", method="gemini-youtube-video")
+
+    dec_docs = load_summaries_for_month(tmp_path, "2026-12")
+    assert len(dec_docs) == 2
+
+    # Simulate Gemini returning only video1 to verify deterministic 100% coverage backfill for video2
+    payload = MonthlyReflectionSchema(
+        headline="Coding Agents Enter Everyday Production",
+        subtitle="December marked the shift from solo experiments to orchestrated coding agents.",
+        macro_shifts=[
+            ReflectionMacroShift(title="Reliability Threshold Crossed", detail="Small model improvements unlocked daily use."),
+            ReflectionMacroShift(title="Single Orchestrators Win", detail="One orchestrator eliminates juggling parallel tabs."),
+            ReflectionMacroShift(title="Verification Drives Quality", detail="Fast test loops reduce compounding errors."),
+        ],
+        groups=[
+            ReflectionGroup(
+                id="products",
+                name="Products & Launches",
+                tagline="New harnesses and tooling.",
+                key_takeaways=["Harnesses matured rapidly.", "Verification built in."],
+                metrics=[ReflectionStat(value="2", label="Talks reviewed", source="AI Engineer")],
+                spotlight_items=["Claude Code", "Codex"],
+                talks=[
+                    ReflectionTalkItem(
+                        video_id="DMhL3UD7x5I",
+                        title="When Coding Agents Became an Everyday Tool",
+                        published_date="2026-12-27",
+                        speakers="Simon Willison",
+                        key_learning="Incremental model gains flipped coding agents into daily drivers.",
+                        highlight_tag="Inflection Point",
+                    )
+                ],
+            ),
+            ReflectionGroup(
+                id="agentic-coding",
+                name="Agentic Coding",
+                tagline="Practical coding workflows.",
+                key_takeaways=["Scoped specs beat giant prompts.", "Sandboxes enable parallelism."],
+                talks=[
+                    ReflectionTalkItem(
+                        video_id="DMhL3UD7x5I",  # duplicate should be deduplicated
+                        title="Duplicate Entry",
+                        published_date="2026-12-27",
+                        key_learning="Duplicate.",
+                    )
+                ],
+            ),
+            ReflectionGroup(
+                id="agent-management",
+                name="Agent Management",
+                tagline="Coordinating multiple sessions.",
+                key_takeaways=["Single conversation orchestrates workers.", "Automated verification closes loops."],
+                talks=[
+                    ReflectionTalkItem(
+                        video_id="DMhL3UD7x5I",  # duplicate should be deduplicated; CFDid-L4ZOE backfilled here
+                        title="Duplicate Entry 2",
+                        published_date="2026-12-27",
+                        key_learning="Duplicate 2.",
+                    )
+                ],
+            ),
+        ],
+        playbook=[
+            PlaybookAction(title="Pair Agents With Fast Tests", detail="Run deterministic tests in every loop.", category="Agentic Coding"),
+            PlaybookAction(title="Use One Orchestrator", detail="Consolidate parallel sessions.", category="Agent Management"),
+            PlaybookAction(title="Scope Specs Narrowly", detail="Define file boundaries upfront.", category="Agentic Coding"),
+            PlaybookAction(title="Isolate Worktrees", detail="Run concurrent experiments safely.", category="Infrastructure"),
+        ],
+    )
+
+    client = _FakeClient([SimpleNamespace(output_text=payload.model_dump_json())])
+    generated = generate_monthly_reflection(client, "2026-12", dec_docs, model="gemini-helium")
+    covered_ids = [t.video_id for g in generated.groups for t in g.talks]
+    assert set(covered_ids) == {"DMhL3UD7x5I", "CFDid-L4ZOE"}
+    assert len(covered_ids) == 2
+
+    refl_path = write_reflection_file(tmp_path, "2026-12", generated, dec_docs, model="gemini-helium")
+    assert refl_path == tmp_path / "reflections" / "2026-12.md"
+
+    loaded_refls = load_all_reflections(tmp_path)
+    assert len(loaded_refls) == 1
+    assert loaded_refls[0].month_key == "2026-12"
+    assert loaded_refls[0].month_label == "December 2026"
+
+    site_dir = tmp_path / "_site"
+    build_site(tmp_path, site_dir)
+
+    index_html = (site_dir / "index.html").read_text(encoding="utf-8")
+    assert "./reflections/index.html" in index_html
+    assert "./reflections/2026-12/index.html" in index_html
+    assert "Coding Agents Enter Everyday Production" in index_html
+    assert "reflection-banner" in index_html
+
+    deck_latest = site_dir / "reflections" / "index.html"
+    deck_month = site_dir / "reflections" / "2026-12" / "index.html"
+    assert deck_latest.exists()
+    assert deck_month.exists()
+    assert (site_dir / "reflections" / "2026-12.md").exists()
+
+    deck_html = deck_month.read_text(encoding="utf-8")
+    assert 'aria-roledescription="carousel"' in deck_html
+    assert 'aria-roledescription="slide"' in deck_html
+    assert 'id="deck-sorter"' in deck_html
+    assert 'id="deck-status"' in deck_html
+    assert "../../2026-12-27/when-coding-agents-became-an-everyday-tool/index.html" in deck_html
+    assert "../../2026-12-26/eight-claude-code-sessions-one-conversation/index.html" in deck_html
+
+    catalog = json.loads((site_dir / "summaries.json").read_text(encoding="utf-8"))
+    assert len(catalog["reflections"]) == 1
+    assert catalog["reflections"][0]["month"] == "2026-12"
+
+    # CLI reflect subcommand defaults and previous month helper
+    parser = build_parser()
+    reflect_args = parser.parse_args(["reflect", "--month", "2026-12"])
+    assert reflect_args.month == "2026-12"
+    assert reflect_args.site_dir == "docs"
+    assert _previous_calendar_month(datetime(2027, 1, 1, 9, 30, tzinfo=timezone.utc)) == "2026-12"
+    assert _previous_calendar_month(datetime(2026, 12, 15, 0, 0, tzinfo=timezone.utc)) == "2026-11"
+
+
+def test_december_2026_reflection_covers_all_archived_talks() -> None:
+    from ai_engineer_summarizer.storage import load_all_reflections, load_summaries_for_month
+
+    repo_root = Path(__file__).resolve().parent.parent
+    dec_docs = load_summaries_for_month(repo_root, "2026-12")
+    refls = [r for r in load_all_reflections(repo_root, docs=dec_docs) if r.month_key == "2026-12"]
+    assert len(refls) == 1
+    refl = refls[0]
+    classified_ids = [str(t["video_id"]) for g in refl.groups for t in (g.get("talks") or [])]
+    assert len(classified_ids) == len(set(classified_ids)), "Duplicate video_id in reflections/2026-12.md"
+    assert set(classified_ids) == {d.video_id for d in dec_docs}
+    assert len(refl.groups) >= 4
+
+
+

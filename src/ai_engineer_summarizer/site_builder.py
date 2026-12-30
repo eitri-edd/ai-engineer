@@ -15,8 +15,8 @@ from pathlib import Path
 
 import markdown
 
-from .models import SummaryDocument
-from .storage import load_all_summaries, week_bucket, write_overview_index_md
+from .models import MonthlyReflectionDocument, SummaryDocument
+from .storage import load_all_reflections, load_all_summaries, week_bucket, write_overview_index_md
 
 DEFAULT_REPO_URL = "https://github.com/eitri-edd/ai-engineer"
 DEFAULT_CHANNEL_URL = "https://www.youtube.com/@aiDotEngineer"
@@ -2456,6 +2456,1212 @@ STYLES_CSS = """@layer reset, tokens, base, layout, components, utilities;
     gap: 0.75rem 1.15rem;
   }
 
+  /* =====================================================================
+     Monthly Reflection Spotlight Banner (Main Overview Page)
+     ===================================================================== */
+  .reflection-banner {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    padding: 1.5rem;
+    margin-block-end: 2.25rem;
+    align-items: center;
+  }
+
+  @media (min-width: 64rem) {
+    .reflection-banner {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 1.75rem;
+      padding: 1.85rem 2.2rem;
+    }
+  }
+
+  .reflection-banner-copy {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .reflection-banner-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #93c5fd;
+  }
+
+  .reflection-banner-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.32rem, 2.2vw, 1.78rem);
+    line-height: 1.16;
+    letter-spacing: -0.025em;
+    font-weight: 700;
+    color: #ffffff;
+    text-wrap: balance;
+  }
+
+  .reflection-banner-desc {
+    font-size: 0.93rem;
+    line-height: 1.56;
+    color: #c7dcf8;
+    max-inline-size: 56ch;
+  }
+
+  .reflection-banner-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding-block-start: 0.15rem;
+  }
+
+  .reflection-banner-pill {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    padding: 0.24rem 0.65rem;
+    border-radius: var(--radius-pill);
+    background: rgba(96, 165, 250, 0.15);
+    border: 1px solid rgba(147, 197, 253, 0.24);
+    color: #dbeafe;
+  }
+
+  .reflection-banner-cta {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding: 1.15rem 1.25rem;
+    border-radius: var(--radius-lg);
+    background: rgba(6, 18, 38, 0.56);
+    border: 1px solid rgba(147, 197, 253, 0.22);
+    backdrop-filter: blur(12px);
+  }
+
+  .reflection-banner-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .reflection-stat-mini {
+    display: grid;
+    gap: 0.12rem;
+  }
+
+  .reflection-stat-mini strong {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    font-variant-numeric: tabular-nums;
+    color: #ffffff;
+  }
+
+  .reflection-stat-mini span {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #93c5fd;
+  }
+
+  .reflection-banner-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  /* =====================================================================
+     PowerPoint-Style Monthly Reflection Slide Deck
+     ===================================================================== */
+  .deck-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem 1rem;
+    margin-block-end: 0.85rem;
+  }
+
+  main:has(.deck-shell) {
+    padding-block: 1.15rem 2.25rem;
+  }
+
+  @media (min-width: 64rem) {
+    main:has(.deck-shell) {
+      padding-block: 1.25rem 2.5rem;
+    }
+  }
+
+  .deck-topbar-left {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem 1rem;
+  }
+
+  .deck-topbar .breadcrumb {
+    margin-block-end: 0;
+  }
+
+  .deck-month-select {
+    min-block-size: 2.25rem;
+    padding-inline: 0.85rem 2rem;
+    padding-block: 0.38rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-pill);
+    background: var(--bg-surface);
+    color: var(--ink-primary);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color var(--transition-fast), background-color var(--transition-fast);
+
+    &:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-surface-hover);
+    }
+  }
+
+  .deck-topbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .deck-tool-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-block-size: 2.25rem;
+    padding-inline: 0.85rem;
+    padding-block: 0.38rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-surface);
+    color: var(--ink-secondary);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
+
+    &:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-surface-hover);
+      color: var(--ink-primary);
+    }
+
+    &[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    kbd {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 0.08rem 0.36rem;
+      border-radius: 5px;
+      border: 1px solid currentColor;
+      opacity: 0.65;
+    }
+  }
+
+  .deck-shell {
+    display: grid;
+    gap: 0.85rem;
+    position: relative;
+  }
+
+  .deck-shell:fullscreen {
+    background: var(--bg-canvas);
+    background-image:
+      radial-gradient(ellipse 68% 46% at 88% -6%, var(--mesh-1), transparent 62%),
+      radial-gradient(ellipse 56% 42% at 6% 18%, var(--mesh-2), transparent 64%),
+      radial-gradient(ellipse 56% 40% at 50% 100%, var(--mesh-3), transparent 72%);
+    padding: 1.5rem 2.25rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1rem;
+    overflow: auto;
+  }
+
+  .deck-shell:fullscreen .deck-track {
+    max-inline-size: 84rem;
+    inline-size: 100%;
+    margin-inline: auto;
+  }
+
+  .deck-shell:fullscreen .slide {
+    min-block-size: min(76dvh, 46rem);
+  }
+
+  .deck-shell:fullscreen .deck-dock {
+    max-inline-size: 84rem;
+    inline-size: 100%;
+    margin-inline: auto;
+  }
+
+  .deck-stage-wrap {
+    position: relative;
+    min-inline-size: 0;
+  }
+
+  .deck-track {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    touch-action: pan-x pan-y;
+    border-radius: var(--radius-xl);
+    padding-block: 0.1rem 0.25rem;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .deck-track {
+      scroll-behavior: smooth;
+    }
+  }
+
+  .slide {
+    flex: 0 0 100%;
+    inline-size: 100%;
+    min-inline-size: 0;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+    position: relative;
+    border-radius: var(--radius-xl);
+    overflow: clip;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.15rem;
+    padding: 1.35rem 1.25rem 1.15rem;
+    min-block-size: 26rem;
+  }
+
+  @media (min-width: 48rem) {
+    .slide {
+      padding: 1.75rem 2rem 1.3rem;
+      min-block-size: 32rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .slide {
+      padding: 1.9rem 2.45rem 1.3rem;
+      gap: 1.1rem;
+      min-block-size: clamp(32.5rem, 63dvh, 38.5rem);
+    }
+  }
+
+  .slide--ice {
+    background: linear-gradient(160deg, var(--bg-surface) 0%, var(--bg-surface-subtle) 100%);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-card);
+    color: var(--ink-primary);
+  }
+
+  .slide--navy {
+    background:
+      radial-gradient(circle at 86% 12%, rgba(56, 189, 248, 0.22), transparent 50%),
+      radial-gradient(circle at 12% 92%, rgba(37, 99, 235, 0.18), transparent 48%),
+      linear-gradient(145deg, var(--navy-950) 0%, var(--navy-900) 54%, var(--navy-800) 100%);
+    border: 1px solid rgba(147, 197, 253, 0.2);
+    box-shadow: var(--shadow-navy);
+    color: #f8fbff;
+  }
+
+  .slide-head {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-block-end: 0.7rem;
+    border-block-end: 1px solid var(--border-subtle);
+  }
+
+  .slide--navy .slide-head {
+    border-block-end-color: rgba(147, 197, 253, 0.16);
+  }
+
+  .slide-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.73rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .slide--navy .slide-kicker {
+    color: #93c5fd;
+  }
+
+  .slide-counter {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    padding: 0.22rem 0.65rem;
+    border-radius: var(--radius-pill);
+    background: var(--bg-surface-subtle);
+    border: 1px solid var(--border-subtle);
+    color: var(--ink-secondary);
+    flex-shrink: 0;
+  }
+
+  .slide--navy .slide-counter {
+    background: rgba(6, 18, 38, 0.52);
+    border-color: rgba(147, 197, 253, 0.24);
+    color: #dbeafe;
+  }
+
+  .slide-body {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 1.1rem;
+  }
+
+  @media (min-width: 64rem) {
+    .slide-body {
+      justify-content: center;
+      gap: 1.15rem;
+    }
+  }
+
+  .slide-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.55rem, 2.8vw, 2.25rem);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+    text-wrap: balance;
+    color: var(--ink-primary);
+  }
+
+  .slide--navy .slide-title {
+    color: #ffffff;
+  }
+
+  .slide-title--cover {
+    font-size: clamp(2.1rem, 4.3vw, 3.4rem);
+    line-height: 1.05;
+    letter-spacing: -0.038em;
+    max-inline-size: 18ch;
+  }
+
+  .slide-lead {
+    font-size: clamp(0.96rem, 1.3vw, 1.08rem);
+    line-height: 1.58;
+    color: var(--ink-secondary);
+    max-inline-size: 62ch;
+  }
+
+  .slide--navy .slide-lead {
+    color: #c7dcf8;
+  }
+
+  .slide-foot {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding-block-start: 0.8rem;
+    border-block-start: 1px solid var(--border-subtle);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+  }
+
+  .slide--navy .slide-foot {
+    border-block-start-color: rgba(147, 197, 253, 0.14);
+    color: #8fb4e8;
+  }
+
+  /* Cover slide backdrop & KPI strip */
+  .slide-cover-media {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    inline-size: min(56%, 34rem);
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.52;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 42%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 42%);
+    display: none;
+  }
+
+  @media (min-width: 48rem) {
+    .slide-cover-media {
+      display: block;
+    }
+  }
+
+  .slide-cover-media img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  .cover-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin-block-start: 0.5rem;
+  }
+
+  @media (min-width: 48rem) {
+    .cover-kpi-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+  }
+
+  .cover-kpi {
+    padding: 1rem 1.15rem;
+    border-radius: var(--radius-lg);
+    background: rgba(6, 18, 38, 0.62);
+    border: 1px solid rgba(147, 197, 253, 0.22);
+    backdrop-filter: blur(12px);
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .cover-kpi-val {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 3vw, 2.45rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    color: #ffffff;
+  }
+
+  .cover-kpi-lbl {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #93c5fd;
+  }
+
+  /* Slide 2: Executive Map split layout */
+  .slide-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  @media (min-width: 56rem) {
+    .slide-split {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 1.75rem;
+    }
+  }
+
+  .slide-split--weighted {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  @media (min-width: 56rem) {
+    .slide-split--weighted {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 1.75rem;
+    }
+  }
+
+  .shift-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .shift-card {
+    padding: 1rem 1.15rem;
+    border-radius: var(--radius-lg);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.85rem;
+    align-items: start;
+  }
+
+  .shift-num {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    border-radius: 8px;
+    padding: 0.24rem 0.48rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .shift-card h3 {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    line-height: 1.24;
+    letter-spacing: -0.015em;
+    color: var(--ink-primary);
+    margin-block-end: 0.25rem;
+  }
+
+  .shift-card p {
+    font-size: 0.86rem;
+    line-height: 1.5;
+    color: var(--ink-secondary);
+  }
+
+  .theme-chart-panel {
+    padding: 1.2rem 1.25rem;
+    border-radius: var(--radius-lg);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .theme-chart-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+  }
+
+  .theme-bars {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .theme-bar-btn {
+    inline-size: 100%;
+    text-align: start;
+    padding: 0.65rem 0.8rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-surface-subtle);
+    cursor: pointer;
+    display: grid;
+    gap: 0.42rem;
+    transition: border-color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast);
+
+    &:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-surface-hover);
+      transform: translateX(3px);
+    }
+  }
+
+  .theme-bar-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.6rem;
+  }
+
+  .theme-bar-name {
+    font-family: var(--font-display);
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .theme-bar-meta {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .theme-bar-track {
+    block-size: 0.42rem;
+    border-radius: var(--radius-pill);
+    background: var(--accent-soft);
+    overflow: hidden;
+  }
+
+  .theme-bar-fill {
+    block-size: 100%;
+    border-radius: var(--radius-pill);
+    background: linear-gradient(90deg, var(--accent) 0%, var(--accent-bright) 100%);
+  }
+
+  /* Category Synthesis Slide (Navy) */
+  .takeaway-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .takeaway-item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.85rem;
+    align-items: start;
+    padding: 0.95rem 1.1rem;
+    border-radius: var(--radius-lg);
+    background: rgba(6, 18, 38, 0.48);
+    border: 1px solid rgba(147, 197, 253, 0.18);
+  }
+
+  .takeaway-idx {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #7dd3fc;
+    padding-block-start: 0.1rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .takeaway-text {
+    font-size: 0.94rem;
+    line-height: 1.56;
+    color: #e6f0ff;
+  }
+
+  .synth-aside {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .synth-metrics {
+    display: grid;
+    gap: 0.7rem;
+  }
+
+  .synth-metric-card {
+    padding: 0.9rem 1.05rem;
+    border-radius: var(--radius-md);
+    background: rgba(6, 18, 38, 0.58);
+    border: 1px solid rgba(147, 197, 253, 0.22);
+    display: grid;
+    gap: 0.18rem;
+  }
+
+  .synth-metric-val {
+    font-family: var(--font-display);
+    font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    color: #ffffff;
+  }
+
+  .synth-metric-lbl {
+    font-size: 0.83rem;
+    color: #d6e6fb;
+    line-height: 1.35;
+  }
+
+  .synth-metric-src {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: #93c5fd;
+  }
+
+  .spotlight-box {
+    padding: 0.95rem 1.05rem;
+    border-radius: var(--radius-md);
+    background: rgba(14, 36, 77, 0.52);
+    border: 1px solid rgba(147, 197, 253, 0.18);
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .spotlight-box-title {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #93c5fd;
+  }
+
+  .spotlight-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .spotlight-pill {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    padding: 0.26rem 0.62rem;
+    border-radius: var(--radius-pill);
+    background: rgba(96, 165, 250, 0.16);
+    border: 1px solid rgba(147, 197, 253, 0.28);
+    color: #e0f2fe;
+  }
+
+  /* Category Talk Learnings Grid Slide (Ice) */
+  .slide-talk-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.85rem;
+  }
+
+  @media (min-width: 48rem) {
+    .slide-talk-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.95rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .slide-talk-grid--cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .slide-talk-grid--cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .slide-talk-card {
+    padding: 1rem 1.1rem;
+    border-radius: var(--radius-lg);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 0.48rem;
+    transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+
+    &:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-card);
+    }
+  }
+
+  .slide-talk-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .slide-talk-tag {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 0.18rem 0.55rem;
+    border-radius: var(--radius-pill);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    color: var(--accent);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-inline-size: 70%;
+  }
+
+  .slide-talk-date {
+    font-family: var(--font-mono);
+    font-size: 0.69rem;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+  }
+
+  .slide-talk-title {
+    font-family: var(--font-display);
+    font-size: 0.98rem;
+    line-height: 1.24;
+    letter-spacing: -0.018em;
+    font-weight: 700;
+
+    a {
+      color: var(--ink-primary);
+      text-decoration: none;
+
+      &:hover {
+        color: var(--accent);
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .slide-talk-speaker {
+    font-size: 0.77rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+  }
+
+  .slide-talk-learning {
+    font-size: 0.84rem;
+    line-height: 1.48;
+    color: var(--ink-secondary);
+    flex: 1;
+  }
+
+  .slide-talk-link {
+    font-size: 0.77rem;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+    margin-block-start: 0.15rem;
+
+    &:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+  }
+
+  /* Playbook Closing Slide (Navy) */
+  .playbook-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.85rem;
+  }
+
+  @media (min-width: 48rem) {
+    .playbook-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .playbook-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+  }
+
+  .playbook-card {
+    padding: 1.05rem 1.15rem;
+    border-radius: var(--radius-lg);
+    background: rgba(6, 18, 38, 0.56);
+    border: 1px solid rgba(147, 197, 253, 0.2);
+    display: grid;
+    align-content: start;
+    gap: 0.42rem;
+  }
+
+  .playbook-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.69rem;
+    color: #93c5fd;
+  }
+
+  .playbook-num {
+    font-weight: 700;
+    color: #7dd3fc;
+  }
+
+  .playbook-card h3 {
+    font-family: var(--font-display);
+    font-size: 0.98rem;
+    line-height: 1.24;
+    letter-spacing: -0.015em;
+    color: #ffffff;
+  }
+
+  .playbook-card p {
+    font-size: 0.83rem;
+    line-height: 1.48;
+    color: #c7dcf8;
+  }
+
+  /* Deck Navigation Dock (PowerPoint Controls Bar) */
+  .deck-dock {
+    position: sticky;
+    inset-block-end: 0.65rem;
+    z-index: 15;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    padding: 0.65rem 0.95rem;
+    border-radius: var(--radius-xl);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-card);
+    backdrop-filter: blur(12px) saturate(135%);
+  }
+
+  .deck-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-block-size: 2.5rem;
+    min-inline-size: 2.5rem;
+    padding-inline: 1rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-surface-subtle);
+    color: var(--ink-primary);
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: border-color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast), opacity var(--transition-fast);
+
+    &:hover:not(:disabled) {
+      border-color: var(--border-strong);
+      background: var(--bg-surface-hover);
+      transform: translateY(-1px);
+    }
+
+    &:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+  }
+
+  @media (max-width: 36rem) {
+    .deck-nav-btn .deck-nav-label {
+      display: none;
+    }
+    .deck-nav-btn {
+      padding-inline: 0.75rem;
+    }
+  }
+
+  .deck-dock-center {
+    display: grid;
+    gap: 0.35rem;
+    justify-items: center;
+    min-inline-size: 0;
+  }
+
+  .deck-dock-status {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.78rem;
+    color: var(--ink-secondary);
+    max-inline-size: 100%;
+    overflow: hidden;
+  }
+
+  .deck-dock-counter {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .deck-dock-title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 500;
+  }
+
+  .deck-markers {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.12rem;
+  }
+
+  /* WCAG 2.5.8 >=24x24 target size via transparent padding + background-clip,
+     WCAG 1.4.1 non-color active indicator via wider pill + outline border */
+  .deck-marker {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 24px;
+    min-block-size: 24px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .deck-marker-dot {
+    display: block;
+    inline-size: 8px;
+    block-size: 8px;
+    border-radius: var(--radius-pill);
+    background: var(--ink-muted);
+    opacity: 0.45;
+    border: 1.5px solid transparent;
+    transition: inline-size var(--transition-fast), background-color var(--transition-fast), opacity var(--transition-fast), border-color var(--transition-fast);
+  }
+
+  .deck-marker:hover .deck-marker-dot {
+    opacity: 0.85;
+    background: var(--accent);
+  }
+
+  .deck-marker[aria-current="true"] .deck-marker-dot {
+    inline-size: 22px;
+    block-size: 9px;
+    background: var(--accent);
+    opacity: 1;
+    border-color: var(--accent-bright);
+    box-shadow: 0 0 0 2px var(--accent-soft);
+  }
+
+  /* Slide Sorter Overview Grid (PowerPoint Grid View) */
+  .deck-sorter {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  @media (min-width: 44rem) {
+    .deck-sorter {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .deck-sorter {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.05rem;
+    }
+  }
+
+  .sorter-card {
+    text-align: start;
+    padding: 1.1rem 1.2rem;
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    display: grid;
+    gap: 0.45rem;
+    align-content: start;
+    min-block-size: 8.5rem;
+    transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+
+    &:hover {
+      transform: translateY(-2px);
+    }
+
+    &[aria-current="true"] {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+  }
+
+  .sorter-card--ice {
+    background: linear-gradient(160deg, var(--bg-surface) 0%, var(--bg-surface-subtle) 100%);
+    border: 1px solid var(--border-subtle);
+    color: var(--ink-primary);
+  }
+
+  .sorter-card--navy {
+    background: linear-gradient(145deg, var(--navy-950) 0%, var(--navy-900) 60%, var(--navy-800) 100%);
+    border: 1px solid rgba(147, 197, 253, 0.22);
+    color: #f8fbff;
+  }
+
+  .sorter-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+  }
+
+  .sorter-card--navy .sorter-card-top {
+    color: #93c5fd;
+  }
+
+  .sorter-card-title {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.24;
+    letter-spacing: -0.015em;
+  }
+
+  .sorter-card-sub {
+    font-size: 0.8rem;
+    line-height: 1.42;
+    color: var(--ink-secondary);
+  }
+
+  .sorter-card--navy .sorter-card-sub {
+    color: #c7dcf8;
+  }
+
+  /* Print-friendly PowerPoint PDF export */
+  @media print {
+    .site-header,
+    .site-footer,
+    .deck-topbar,
+    .deck-dock,
+    .deck-sorter {
+      display: none !important;
+    }
+
+    .deck-track {
+      display: block !important;
+      overflow: visible !important;
+    }
+
+    .slide {
+      break-after: page;
+      page-break-after: always;
+      margin-block-end: 1rem;
+      min-block-size: auto;
+      box-shadow: none !important;
+    }
+  }
+
   /* Restrained entrance motion (strictly opt-in for reduced-motion safety) */
   @media (prefers-reduced-motion: no-preference) {
     .reveal-card {
@@ -2468,7 +3674,9 @@ STYLES_CSS = """@layer reset, tokens, base, layout, components, utilities;
     .nav-link,
     .theme-toggle,
     .tag-chip,
-    .btn {
+    .btn,
+    .deck-tool-btn,
+    .deck-nav-btn {
       min-block-size: 2.75rem;
     }
   }
@@ -2477,6 +3685,9 @@ STYLES_CSS = """@layer reset, tokens, base, layout, components, utilities;
     .nav-link[aria-current="page"],
     .breadcrumb a[aria-current="page"] {
       text-decoration: underline;
+    }
+    .deck-marker[aria-current="true"] .deck-marker-dot {
+      outline: 2px solid ButtonText;
     }
   }
 }
@@ -2586,74 +3797,405 @@ APP_JS = """(() => {
   const clearBtn = document.getElementById("clear-filters");
   const noMatches = document.getElementById("no-matches");
 
-  if (!cards.length) return;
+  if (cards.length) {
+    let activeTag = "";
 
-  let activeTag = "";
+    function updateFilter() {
+      const query = (searchInput ? searchInput.value : "").trim().toLowerCase();
+      const selectedWeek = weekSelect ? weekSelect.value : "";
+      let visibleCount = 0;
 
-  function updateFilter() {
-    const query = (searchInput ? searchInput.value : "").trim().toLowerCase();
-    const selectedWeek = weekSelect ? weekSelect.value : "";
-    let visibleCount = 0;
+      for (const card of cards) {
+        const haystack = card.dataset.search || "";
+        const cardTags = (card.dataset.tags || "").split(",").filter(Boolean);
+        const cardWeek = card.dataset.week || "";
 
-    for (const card of cards) {
-      const haystack = card.dataset.search || "";
-      const cardTags = (card.dataset.tags || "").split(",").filter(Boolean);
-      const cardWeek = card.dataset.week || "";
+        const matchQuery = !query || haystack.includes(query);
+        const matchTag = !activeTag || cardTags.includes(activeTag);
+        const matchWeek = !selectedWeek || cardWeek === selectedWeek;
 
-      const matchQuery = !query || haystack.includes(query);
-      const matchTag = !activeTag || cardTags.includes(activeTag);
-      const matchWeek = !selectedWeek || cardWeek === selectedWeek;
+        const visible = matchQuery && matchTag && matchWeek;
+        card.hidden = !visible;
+        if (visible) visibleCount += 1;
+      }
 
-      const visible = matchQuery && matchTag && matchWeek;
-      card.hidden = !visible;
-      if (visible) visibleCount += 1;
+      for (const section of weekSections) {
+        const hasVisible = section.querySelector(".talk-card:not([hidden])") !== null;
+        section.hidden = !hasVisible;
+      }
+
+      const hasFilters = Boolean(query || activeTag || selectedWeek);
+      if (resultsCount) {
+        resultsCount.textContent = hasFilters
+          ? `Showing ${visibleCount} of ${cards.length} talks`
+          : `${cards.length} ${cards.length === 1 ? "talk" : "talks"}`;
+      }
+      if (clearBtn) {
+        clearBtn.hidden = !hasFilters;
+      }
+      if (noMatches) {
+        noMatches.hidden = visibleCount > 0;
+      }
     }
 
-    for (const section of weekSections) {
-      const hasVisible = section.querySelector(".talk-card:not([hidden])") !== null;
-      section.hidden = !hasVisible;
+    if (searchInput) {
+      searchInput.addEventListener("input", updateFilter);
     }
-
-    const hasFilters = Boolean(query || activeTag || selectedWeek);
-    if (resultsCount) {
-      resultsCount.textContent = hasFilters
-        ? `Showing ${visibleCount} of ${cards.length} talks`
-        : `${cards.length} ${cards.length === 1 ? "talk" : "talks"}`;
+    if (weekSelect) {
+      weekSelect.addEventListener("change", updateFilter);
+    }
+    for (const btn of tagButtons) {
+      btn.addEventListener("click", () => {
+        const tag = btn.dataset.tag || "";
+        activeTag = activeTag === tag ? "" : tag;
+        for (const b of tagButtons) {
+          b.setAttribute("aria-pressed", String(b.dataset.tag === activeTag));
+        }
+        updateFilter();
+      });
     }
     if (clearBtn) {
-      clearBtn.hidden = !hasFilters;
-    }
-    if (noMatches) {
-      noMatches.hidden = visibleCount > 0;
+      clearBtn.addEventListener("click", () => {
+        if (searchInput) searchInput.value = "";
+        if (weekSelect) weekSelect.value = "";
+        activeTag = "";
+        for (const b of tagButtons) {
+          b.setAttribute("aria-pressed", "false");
+        }
+        updateFilter();
+      });
     }
   }
 
-  if (searchInput) {
-    searchInput.addEventListener("input", updateFilter);
-  }
-  if (weekSelect) {
-    weekSelect.addEventListener("change", updateFilter);
-  }
-  for (const btn of tagButtons) {
-    btn.addEventListener("click", () => {
-      const tag = btn.dataset.tag || "";
-      activeTag = activeTag === tag ? "" : tag;
-      for (const b of tagButtons) {
-        b.setAttribute("aria-pressed", String(b.dataset.tag === activeTag));
+  // Monthly Reflection Slide Deck controller (scroll-snap + keyboard + overview + fullscreen)
+  const deckShell = document.getElementById("reflection-deck");
+  const deckTrack = document.getElementById("deck-track");
+  if (!deckShell || !deckTrack) return;
+
+  const slides = Array.from(deckTrack.querySelectorAll(".slide"));
+  if (!slides.length) return;
+
+  const prevBtn = deckShell.querySelector('[data-deck-action="prev"]');
+  const nextBtn = deckShell.querySelector('[data-deck-action="next"]');
+  const markerNav = deckShell.querySelector(".deck-markers");
+  const dockCounter = document.getElementById("deck-dock-counter");
+  const dockTitle = document.getElementById("deck-dock-title");
+  const liveStatus = document.getElementById("deck-status");
+  const sorterToggle = document.getElementById("deck-sorter-toggle");
+  const sorterGrid = document.getElementById("deck-sorter");
+  const stageWrap = document.getElementById("deck-stage-wrap");
+  const deckDock = document.getElementById("deck-dock");
+  const fullscreenBtn = document.getElementById("deck-fullscreen-btn");
+  const monthSelect = document.getElementById("deck-month-select");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  if (monthSelect) {
+    monthSelect.addEventListener("change", () => {
+      if (monthSelect.value) {
+        window.location.href = monthSelect.value;
       }
-      updateFilter();
     });
   }
-  if (clearBtn) {
-    clearBtn.addEventListener("click", () => {
-      if (searchInput) searchInput.value = "";
-      if (weekSelect) weekSelect.value = "";
-      activeTag = "";
-      for (const b of tagButtons) {
-        b.setAttribute("aria-pressed", "false");
-      }
-      updateFilter();
+
+  // Build slide marker buttons dynamically from slide metadata
+  const markers = [];
+  if (markerNav) {
+    markerNav.innerHTML = "";
+    slides.forEach((slide, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "deck-marker";
+      const label = slide.dataset.markerName || `Go to slide ${idx + 1}`;
+      btn.setAttribute("aria-label", label);
+      btn.dataset.slideTarget = String(idx);
+      const dot = document.createElement("span");
+      dot.className = "deck-marker-dot";
+      dot.setAttribute("aria-hidden", "true");
+      btn.appendChild(dot);
+      btn.addEventListener("click", () => goToSlide(idx));
+      markerNav.appendChild(btn);
+      markers.push(btn);
     });
+  }
+
+  const sorterCards = sorterGrid ? Array.from(sorterGrid.querySelectorAll(".sorter-card")) : [];
+
+  let activeIdx = 0;
+  let settledIdx = 0;
+  let pendingIdx = null;
+  let scrollRaf = null;
+  let settleTimer = null;
+
+  function nearestSlideIndex() {
+    const trackRect = deckTrack.getBoundingClientRect();
+    const trackCenter = trackRect.left + trackRect.width / 2;
+    let bestIdx = 0;
+    let bestDist = Infinity;
+    for (let i = 0; i < slides.length; i += 1) {
+      const r = slides[i].getBoundingClientRect();
+      const dist = Math.abs(r.left + r.width / 2 - trackCenter);
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestIdx = i;
+      }
+    }
+    return bestIdx;
+  }
+
+  function syncTrackHeight(idx) {
+    const activeSlide = slides[idx];
+    if (!activeSlide) return;
+    const h = activeSlide.offsetHeight;
+    if (h > 0) {
+      deckTrack.style.height = `${h + 6}px`;
+    }
+  }
+
+  function updateIndicators(idx) {
+    activeIdx = idx;
+    const total = slides.length;
+    const numStr = String(idx + 1).padStart(2, "0");
+    const totalStr = String(total).padStart(2, "0");
+    if (dockCounter) dockCounter.textContent = `${numStr} / ${totalStr}`;
+    if (dockTitle) dockTitle.textContent = slides[idx].dataset.slideTitle || "";
+    syncTrackHeight(idx);
+
+    markers.forEach((m, i) => {
+      if (i === idx) {
+        m.setAttribute("aria-current", "true");
+      } else {
+        m.removeAttribute("aria-current");
+      }
+    });
+    sorterCards.forEach((c, i) => {
+      if (i === idx) {
+        c.setAttribute("aria-current", "true");
+      } else {
+        c.removeAttribute("aria-current");
+      }
+    });
+  }
+
+  window.addEventListener("resize", () => {
+    syncTrackHeight(activeIdx);
+  });
+
+  function updateNavButtons(idx) {
+    const atStart = idx <= 0;
+    const atEnd = idx >= slides.length - 1;
+    if (prevBtn) {
+      const wasFocused = document.activeElement === prevBtn;
+      prevBtn.disabled = atStart;
+      if (atStart && wasFocused && nextBtn && !nextBtn.disabled) {
+        nextBtn.focus();
+      }
+    }
+    if (nextBtn) {
+      const wasFocused = document.activeElement === nextBtn;
+      nextBtn.disabled = atEnd;
+      if (atEnd && wasFocused && prevBtn && !prevBtn.disabled) {
+        prevBtn.focus();
+      }
+    }
+  }
+
+  function syncHash(idx) {
+    const hash = `#slide-${idx + 1}`;
+    if (window.location.hash !== hash) {
+      try {
+        history.replaceState(null, "", hash);
+      } catch (e) {}
+    }
+  }
+
+  function onScrollSettled(silent) {
+    const idx = nearestSlideIndex();
+    pendingIdx = null;
+    updateIndicators(idx);
+    updateNavButtons(idx);
+    syncHash(idx);
+    if (!silent && idx !== settledIdx && liveStatus) {
+      const title = slides[idx].dataset.slideTitle || "";
+      liveStatus.textContent = `Slide ${idx + 1} of ${slides.length}${title ? `: ${title}` : ""}`;
+    }
+    settledIdx = idx;
+  }
+
+  function goToSlide(targetIdx, { instant = false, focusHeading = false } = {}) {
+    const clamped = Math.max(0, Math.min(slides.length - 1, targetIdx));
+    if (sorterGrid && !sorterGrid.hidden) {
+      setSorterOpen(false);
+    }
+    pendingIdx = clamped;
+    updateIndicators(clamped);
+    updateNavButtons(clamped);
+
+    const targetSlide = slides[clamped];
+    const targetLeft = targetSlide.offsetLeft - deckTrack.offsetLeft;
+    const behavior = instant || reducedMotion.matches ? "auto" : "smooth";
+    deckTrack.scrollTo({ left: targetLeft, behavior });
+
+    if (instant || reducedMotion.matches) {
+      onScrollSettled(false);
+    }
+    if (focusHeading) {
+      const h = targetSlide.querySelector("h1, h2");
+      if (h) {
+        h.setAttribute("tabindex", "-1");
+        h.focus({ preventScroll: true });
+      }
+    }
+  }
+
+  function stepSlide(delta) {
+    const base = pendingIdx !== null ? pendingIdx : nearestSlideIndex();
+    const target = Math.max(0, Math.min(slides.length - 1, base + delta));
+    if (target !== base) {
+      goToSlide(target);
+    }
+  }
+
+  if (prevBtn) prevBtn.addEventListener("click", () => stepSlide(-1));
+  if (nextBtn) nextBtn.addEventListener("click", () => stepSlide(1));
+
+  // Jump links inside slides (e.g. Slide 2 theme bars)
+  deckShell.querySelectorAll("[data-jump-slide]").forEach((el) => {
+    el.addEventListener("click", () => {
+      const idx = Number.parseInt(el.dataset.jumpSlide || "0", 10);
+      if (!Number.isNaN(idx)) {
+        goToSlide(idx, { focusHeading: true });
+      }
+    });
+  });
+
+  // Slide sorter toggle
+  function setSorterOpen(open) {
+    if (!sorterGrid || !stageWrap || !deckDock || !sorterToggle) return;
+    sorterGrid.hidden = !open;
+    stageWrap.hidden = open;
+    deckDock.hidden = open;
+    sorterToggle.setAttribute("aria-pressed", String(open));
+  }
+
+  if (sorterToggle && sorterGrid) {
+    sorterToggle.addEventListener("click", () => {
+      setSorterOpen(sorterGrid.hidden);
+    });
+    sorterCards.forEach((card, idx) => {
+      card.addEventListener("click", () => {
+        goToSlide(idx, { instant: true, focusHeading: true });
+      });
+    });
+  }
+
+  // Fullscreen presentation toggle
+  if (fullscreenBtn) {
+    if (!document.fullscreenEnabled || !deckShell.requestFullscreen) {
+      fullscreenBtn.hidden = true;
+    } else {
+      fullscreenBtn.addEventListener("click", () => {
+        if (document.fullscreenElement === deckShell) {
+          document.exitFullscreen().catch(() => {});
+        } else {
+          deckShell.requestFullscreen().catch(() => {});
+        }
+      });
+      document.addEventListener("fullscreenchange", () => {
+        const isFs = document.fullscreenElement === deckShell;
+        fullscreenBtn.setAttribute("aria-pressed", String(isFs));
+        const lbl = fullscreenBtn.querySelector(".fs-label");
+        if (lbl) lbl.textContent = isFs ? "Exit" : "Present";
+        // Re-align snapped slide after viewport geometry changes
+        requestAnimationFrame(() => goToSlide(activeIdx, { instant: true }));
+      });
+    }
+  }
+
+  // Scroll listeners: rAF live markers + scrollend (with debounced scroll fallback)
+  const supportsScrollEnd = "onscrollend" in window;
+  deckTrack.addEventListener(
+    "scroll",
+    () => {
+      if (pendingIdx === null && scrollRaf === null) {
+        scrollRaf = requestAnimationFrame(() => {
+          scrollRaf = null;
+          const idx = nearestSlideIndex();
+          if (idx !== activeIdx) {
+            updateIndicators(idx);
+          }
+        });
+      }
+      if (!supportsScrollEnd) {
+        clearTimeout(settleTimer);
+        settleTimer = setTimeout(() => onScrollSettled(false), 140);
+      }
+    },
+    { passive: true },
+  );
+
+  if (supportsScrollEnd) {
+    deckTrack.addEventListener("scrollend", () => onScrollSettled(false));
+  }
+
+  // Keyboard navigation (preserves native behavior on form controls, links, and buttons)
+  document.addEventListener("keydown", (event) => {
+    if (event.metaKey || event.ctrlKey || event.altKey) return;
+    const tag = (event.target && event.target.tagName) ? event.target.tagName.toLowerCase() : "";
+    if (tag === "input" || tag === "textarea" || tag === "select") return;
+
+    const sorterOpen = Boolean(sorterGrid && !sorterGrid.hidden);
+
+    if (event.key === "Escape" && sorterOpen) {
+      event.preventDefault();
+      setSorterOpen(false);
+      if (sorterToggle) sorterToggle.focus();
+      return;
+    }
+
+    if (event.key === "g" || event.key === "G") {
+      if (sorterToggle) {
+        event.preventDefault();
+        setSorterOpen(!sorterOpen);
+      }
+      return;
+    }
+
+    if (event.key === "f" || event.key === "F") {
+      if (fullscreenBtn && !fullscreenBtn.hidden) {
+        event.preventDefault();
+        fullscreenBtn.click();
+      }
+      return;
+    }
+
+    if (sorterOpen) return;
+
+    if (event.key === "ArrowRight" || event.key === "PageDown") {
+      event.preventDefault();
+      stepSlide(1);
+    } else if (event.key === "ArrowLeft" || event.key === "PageUp") {
+      event.preventDefault();
+      stepSlide(-1);
+    } else if (event.key === "Home") {
+      event.preventDefault();
+      goToSlide(0);
+    } else if (event.key === "End") {
+      event.preventDefault();
+      goToSlide(slides.length - 1);
+    }
+  });
+
+  // Initial sync from URL hash (#slide-N) without live announcement on load
+  const hashMatch = /^#slide-(\\d+)$/.exec(window.location.hash);
+  if (hashMatch) {
+    const startIdx = Math.max(0, Math.min(slides.length - 1, Number.parseInt(hashMatch[1], 10) - 1));
+    goToSlide(startIdx, { instant: true });
+    settledIdx = startIdx;
+    if (liveStatus) liveStatus.textContent = "";
+  } else {
+    updateIndicators(0);
+    updateNavButtons(0);
+    settledIdx = 0;
   }
 })();
 """
@@ -2801,6 +4343,11 @@ def _render_sparkbar_svg(docs: list[SummaryDocument]) -> str:
     )
 
 
+def _reflection_slide_count(reflection: MonthlyReflectionDocument) -> int:
+    """Return total slide count for a monthly reflection deck."""
+    return 2 + 2 * len(reflection.groups) + (1 if reflection.playbook else 0)
+
+
 def _render_header(
     prefix: str,
     repo_url: str,
@@ -2809,6 +4356,7 @@ def _render_header(
     active_page: str = "",
 ) -> str:
     overview_current = ' aria-current="page"' if active_page == "overview" else ""
+    reflections_current = ' aria-current="page"' if active_page == "reflections" else ""
     how_current = ' aria-current="page"' if active_page == "how-it-works" else ""
     return f"""<header class="site-header">
   <a class="skip-link visually-hidden" href="#main-content">Skip to main content</a>
@@ -2833,6 +4381,7 @@ def _render_header(
     </a>
     <nav class="header-nav" aria-label="Primary">
       <a class="nav-link" href="{prefix}index.html"{overview_current}>Overview</a>
+      <a class="nav-link" href="{prefix}reflections/index.html"{reflections_current}>Monthly Reflection</a>
       <a class="nav-link" href="{prefix}how-it-works/index.html"{how_current}>How It Works</a>
       <a class="nav-link" href="{_esc(channel_url)}" target="_blank" rel="noopener noreferrer">YouTube</a>
       <a class="nav-link" href="{prefix}feed.xml">RSS</a>
@@ -2894,7 +4443,7 @@ def _render_page_shell(
   <footer class="site-footer">
     <div class="container footer-inner">
       <span>Engineering notes from <a href="{_esc(channel_url)}" target="_blank" rel="noopener noreferrer">@aiDotEngineer</a> talks.</span>
-      <span><a href="{prefix}how-it-works/index.html">How it works</a> · <a href="{prefix}feed.xml">RSS</a> · <a href="{_esc(repo_url)}" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+      <span><a href="{prefix}reflections/index.html">Monthly Reflection</a> · <a href="{prefix}how-it-works/index.html">How it works</a> · <a href="{prefix}feed.xml">RSS</a> · <a href="{_esc(repo_url)}" target="_blank" rel="noopener noreferrer">GitHub</a></span>
     </div>
   </footer>
   <script src="{prefix}assets/app.js" defer></script>
@@ -2903,11 +4452,53 @@ def _render_page_shell(
 """
 
 
+def _render_reflection_banner(reflections: list[MonthlyReflectionDocument]) -> str:
+    """Render a high-contrast Monthly Reflection spotlight card for the overview page."""
+    if not reflections:
+        return ""
+    latest = reflections[0]
+    slide_count = _reflection_slide_count(latest)
+    deck_href = f"./reflections/{latest.month_key}/index.html"
+    theme_pills = "".join(
+        f'<span class="reflection-banner-pill">{_esc(str(g.get("name", "")))}</span>'
+        for g in latest.groups[:5]
+    )
+    return f"""<section class="bento-card bento-card--navy reflection-banner reveal-card" style="--reveal-delay: 180ms;" aria-labelledby="monthly-reflection-banner-title">
+  <div class="optical-frame" aria-hidden="true"></div>
+  <div class="reflection-banner-copy">
+    <span class="reflection-banner-kicker">Monthly Reflection Slide Deck · {_esc(latest.month_label)}</span>
+    <h2 id="monthly-reflection-banner-title" class="reflection-banner-title">{_esc(latest.headline)}</h2>
+    <p class="reflection-banner-desc">{_esc(latest.subtitle)}</p>
+    <div class="reflection-banner-pills">{theme_pills}</div>
+  </div>
+  <div class="reflection-banner-cta">
+    <div class="reflection-banner-stats">
+      <div class="reflection-stat-mini">
+        <strong>{slide_count:02d}</strong>
+        <span>Slides</span>
+      </div>
+      <div class="reflection-stat-mini">
+        <strong>{latest.talk_count:02d}</strong>
+        <span>Talks</span>
+      </div>
+      <div class="reflection-stat-mini">
+        <strong>{len(latest.groups):02d}</strong>
+        <span>Themes</span>
+      </div>
+    </div>
+    <div class="reflection-banner-actions">
+      <a class="btn btn-primary" href="{_esc(deck_href)}">Open {_esc(latest.month_label)} Deck →</a>
+    </div>
+  </div>
+</section>"""
+
+
 def _render_index_html(
     docs: list[SummaryDocument],
     *,
     repo_url: str,
     channel_url: str,
+    reflections: list[MonthlyReflectionDocument] | None = None,
 ) -> str:
     grouped: dict[tuple[str, str], list[SummaryDocument]] = defaultdict(list)
     tag_counter: Counter[str] = Counter()
@@ -2931,6 +4522,19 @@ def _render_index_html(
     points_metric = f"{total_points:02d}" if total_points < 100 else str(total_points)
     topic_count = len(tag_counter)
     spark_svg = _render_sparkbar_svg(docs)
+    reflection_list = reflections or []
+    reflection_banner_html = _render_reflection_banner(reflection_list)
+    latest_reflection = reflection_list[0] if reflection_list else None
+    hero_secondary_href = (
+        f"./reflections/{latest_reflection.month_key}/index.html"
+        if latest_reflection is not None
+        else "#archive"
+    )
+    hero_secondary_label = (
+        f"{latest_reflection.month_label} Reflection Deck"
+        if latest_reflection is not None
+        else "Browse all talks"
+    )
 
     if latest_doc is not None:
         spotlight_meta = (
@@ -2960,7 +4564,7 @@ def _render_index_html(
     </div>
     <div class="hero-actions">
       <a class="btn btn-primary" href="{_esc(latest_href)}">Explore latest talk →</a>
-      <a class="btn btn-secondary" href="#archive">Browse all talks</a>
+      <a class="btn btn-secondary" href="{_esc(hero_secondary_href)}">{_esc(hero_secondary_label)}</a>
     </div>
     <div class="hero-art-light" aria-hidden="true">
       <img src="./assets/optical-core.webp" alt="" width="1152" height="864" decoding="async">
@@ -3002,7 +4606,7 @@ def _render_index_html(
 </section>"""
 
     if not docs:
-        body = hero_bento + """<section id="archive" class="empty-state">
+        body = hero_bento + reflection_banner_html + """<section id="archive" class="empty-state">
   <h2>No talk notes published yet</h2>
   <p>Structured engineering notes for recent AI Engineer talks will appear here as soon as the archive is populated. See <a href="./how-it-works/index.html">How It Works</a> for details on how notes are derived.</p>
 </section>"""
@@ -3137,7 +4741,7 @@ def _render_index_html(
         title="AI Engineer Digest — Talk Notes & Engineering Takeaways",
         description="Structured architectures, workflows, and engineering takeaways from AI Engineer (@aiDotEngineer) talks.",
         prefix="./",
-        main_html=hero_bento + toolbar + "\n".join(sections_html) + no_matches,
+        main_html=hero_bento + reflection_banner_html + toolbar + "\n".join(sections_html) + no_matches,
         repo_url=repo_url,
         channel_url=channel_url,
         active_page="overview",
@@ -3716,6 +5320,427 @@ def _render_atom_feed(
 """
 
 
+def _render_reflection_empty_html(
+    *,
+    prefix: str,
+    repo_url: str,
+    channel_url: str,
+) -> str:
+    main_html = f"""<nav class="breadcrumb" aria-label="Breadcrumbs" id="top">
+  <ol>
+    <li><a href="{prefix}index.html">Overview</a></li>
+    <li><a href="#top" aria-current="page">Monthly Reflection</a></li>
+  </ol>
+</nav>
+
+<section class="empty-state">
+  <h1>Monthly Reflections</h1>
+  <p>No monthly reflection slide decks have been generated yet. Run <code>ai-engineer-summarizer reflect --month YYYY-MM</code> to synthesize the month&rsquo;s talks into an interactive slide deck.</p>
+</section>"""
+    return _render_page_shell(
+        title="Monthly Reflection — AI Engineer Digest",
+        description="Slide-based monthly engineering reflections grouping key learnings across @aiDotEngineer talks.",
+        prefix=prefix,
+        main_html=main_html,
+        repo_url=repo_url,
+        channel_url=channel_url,
+        active_page="reflections",
+    )
+
+
+def _render_reflection_deck_html(
+    reflection: MonthlyReflectionDocument,
+    all_reflections: list[MonthlyReflectionDocument],
+    *,
+    prefix: str,
+    month_link_prefix: str,
+    repo_url: str,
+    channel_url: str,
+) -> str:
+    """Render a PowerPoint-like widescreen slide deck for a monthly reflection."""
+    raw_md_url = f"{repo_url.rstrip('/')}/blob/main/{reflection.relative_path}"
+    slides_meta: list[dict[str, str]] = []
+    slides_html: list[str] = []
+
+    total_slides = _reflection_slide_count(reflection)
+    groups = reflection.groups
+    max_group_talks = max((len(g.get("talks") or []) for g in groups), default=1)
+
+    def _add_slide(
+        *,
+        idx: int,
+        variant: str,
+        kicker: str,
+        short_title: str,
+        sorter_sub: str,
+        body_html: str,
+        foot_right: str,
+        extra_backdrop: str = "",
+    ) -> None:
+        num = idx + 1
+        slides_meta.append(
+            {
+                "num": f"{num:02d}",
+                "variant": variant,
+                "kicker": kicker,
+                "title": short_title,
+                "sub": sorter_sub,
+            }
+        )
+        slides_html.append(
+            f"""<article class="slide slide--{variant}" id="slide-{num}" role="group" aria-roledescription="slide" aria-label="{num} of {total_slides}" data-slide-index="{idx}" data-slide-title="{_esc(short_title)}" data-marker-name="Go to slide {num}: {_esc(short_title)}">
+  {extra_backdrop}
+  <div class="slide-head">
+    <span class="slide-kicker">{_esc(kicker)}</span>
+    <span class="slide-counter">{num:02d} / {total_slides:02d}</span>
+  </div>
+  <div class="slide-body">
+    {body_html}
+  </div>
+  <div class="slide-foot">
+    <span>AI Engineer Digest · {_esc(reflection.month_label)}</span>
+    <span>{_esc(foot_right)}</span>
+  </div>
+</article>"""
+        )
+
+    # Slide 1: Cover Slide (Midnight Navy)
+    kpi_products = reflection.product_count or len(
+        [t for g in groups if "product" in str(g.get("id", "")) for t in (g.get("talks") or [])]
+    )
+    cover_backdrop = f"""<div class="slide-cover-media" aria-hidden="true">
+    <img src="{prefix}assets/hero-prism.webp" alt="" width="1344" height="756" fetchpriority="high" decoding="async">
+  </div>
+  <div class="optical-frame" aria-hidden="true"></div>"""
+    cover_body = f"""<div style="display: grid; gap: 1rem;">
+      <h1 class="slide-title slide-title--cover">{_esc(reflection.headline)}</h1>
+      <p class="slide-lead">{_esc(reflection.subtitle)}</p>
+    </div>
+    <div class="cover-kpi-grid">
+      <div class="cover-kpi">
+        <span class="cover-kpi-val">{reflection.talk_count:02d}</span>
+        <span class="cover-kpi-lbl">Talks Reviewed</span>
+      </div>
+      <div class="cover-kpi">
+        <span class="cover-kpi-val">{len(groups):02d}</span>
+        <span class="cover-kpi-lbl">Theme Clusters</span>
+      </div>
+      <div class="cover-kpi">
+        <span class="cover-kpi-val">{reflection.insight_count or reflection.talk_count * 4}</span>
+        <span class="cover-kpi-lbl">Key Insights</span>
+      </div>
+      <div class="cover-kpi">
+        <span class="cover-kpi-val">{kpi_products:02d}</span>
+        <span class="cover-kpi-lbl">Products Spotlighted</span>
+      </div>
+    </div>"""
+    _add_slide(
+        idx=0,
+        variant="navy",
+        kicker=f"Monthly Reflection · {reflection.month_label}",
+        short_title=f"{reflection.month_label} Cover",
+        sorter_sub=f"{reflection.talk_count} talks · {len(groups)} theme clusters",
+        body_html=cover_body,
+        foot_right="Use ← / → keys or swipe to advance",
+        extra_backdrop=cover_backdrop,
+    )
+
+    # Slide 2: Executive Map & Theme Distribution (Ice)
+    shifts_html = "".join(
+        f"""<li class="shift-card">
+          <span class="shift-num">{i:02d}</span>
+          <div>
+            <h3>{_esc(s.get("title", ""))}</h3>
+            <p>{_esc(s.get("detail", ""))}</p>
+          </div>
+        </li>"""
+        for i, s in enumerate(reflection.macro_shifts, start=1)
+    )
+    bars_html_parts: list[str] = []
+    for g_idx, group in enumerate(groups):
+        g_talks = group.get("talks") or []
+        g_count = len(g_talks)
+        pct = max(14, round((g_count / max_group_talks) * 100))
+        target_slide_idx = 2 + g_idx * 2
+        bars_html_parts.append(
+            f"""<li>
+          <button type="button" class="theme-bar-btn" data-jump-slide="{target_slide_idx}">
+            <span class="theme-bar-top">
+              <span class="theme-bar-name">{_esc(str(group.get("name", "")))}</span>
+              <span class="theme-bar-meta">{g_count} {"talk" if g_count == 1 else "talks"} → Slide {target_slide_idx + 1:02d}</span>
+            </span>
+            <span class="theme-bar-track" aria-hidden="true">
+              <span class="theme-bar-fill" style="display: block; inline-size: {pct}%;"></span>
+            </span>
+          </button>
+        </li>"""
+        )
+
+    exec_body = f"""<div>
+      <h2 class="slide-title">Macro Shifts &amp; Theme Classification</h2>
+      <p class="slide-lead">Every talk from {_esc(reflection.month_label)} grouped into {len(groups)} engineering tracks—select any cluster to jump directly to its slides.</p>
+    </div>
+    <div class="slide-split">
+      <ol class="shift-list">
+        {shifts_html}
+      </ol>
+      <div class="theme-chart-panel">
+        <div class="theme-chart-heading">
+          <span>Talks by Category</span>
+          <span>{reflection.talk_count} Total</span>
+        </div>
+        <ul class="theme-bars">
+          {"".join(bars_html_parts)}
+        </ul>
+      </div>
+    </div>"""
+    _add_slide(
+        idx=1,
+        variant="ice",
+        kicker="Executive Synthesis · Agenda",
+        short_title="Macro Shifts & Theme Map",
+        sorter_sub=f"{len(reflection.macro_shifts)} macro shifts & category distribution",
+        body_html=exec_body,
+        foot_right="Click any theme bar to jump to its section",
+    )
+
+    # Slides 3..(2 + 2*len(groups)): Alternating Category Synthesis (Navy) + Category Talk Learnings (Ice)
+    slide_cursor = 2
+    for g_idx, group in enumerate(groups, start=1):
+        g_name = str(group.get("name", "Theme"))
+        g_tagline = str(group.get("tagline", ""))
+        g_takeaways = [str(t) for t in (group.get("key_takeaways") or [])]
+        g_metrics = [m for m in (group.get("metrics") or []) if isinstance(m, dict)]
+        g_spotlights = [str(s) for s in (group.get("spotlight_items") or [])]
+        g_talks = [t for t in (group.get("talks") or []) if isinstance(t, dict)]
+
+        # Synthesis slide (Navy)
+        takeaways_li = "".join(
+            f"""<li class="takeaway-item">
+          <span class="takeaway-idx">{i:02d}</span>
+          <span class="takeaway-text">{_esc(pt)}</span>
+        </li>"""
+            for i, pt in enumerate(g_takeaways, start=1)
+        )
+        metrics_html = "".join(
+            f"""<div class="synth-metric-card">
+          <span class="synth-metric-val">{_esc(str(m.get("value", "")))}</span>
+          <span class="synth-metric-lbl">{_esc(str(m.get("label", "")))}</span>
+          {f'<span class="synth-metric-src">{_esc(str(m.get("source", "")))}</span>' if m.get("source") else ''}
+        </div>"""
+            for m in g_metrics[:3]
+        )
+        spotlight_html = ""
+        if g_spotlights:
+            pills = "".join(f'<span class="spotlight-pill">{_esc(s)}</span>' for s in g_spotlights[:8])
+            spotlight_label = "Launched &amp; Demoed" if "product" in str(group.get("id", "")) else "Key Tools &amp; Patterns"
+            spotlight_html = f"""<div class="spotlight-box">
+          <span class="spotlight-box-title">{spotlight_label}</span>
+          <div class="spotlight-pills">{pills}</div>
+        </div>"""
+
+        synth_body = f"""<div>
+      <h2 class="slide-title">{_esc(g_name)}</h2>
+      <p class="slide-lead">{_esc(g_tagline)}</p>
+    </div>
+    <div class="slide-split--weighted">
+      <ol class="takeaway-list">
+        {takeaways_li}
+      </ol>
+      <div class="synth-aside">
+        {f'<div class="synth-metrics">{metrics_html}</div>' if metrics_html else ''}
+        {spotlight_html}
+      </div>
+    </div>"""
+        _add_slide(
+            idx=slide_cursor,
+            variant="navy",
+            kicker=f"Theme {g_idx:02d} of {len(groups):02d} · Synthesis",
+            short_title=f"{g_name} — Key Patterns",
+            sorter_sub=f"Core takeaways & proof points ({len(g_talks)} talks)",
+            body_html=synth_body,
+            foot_right=f"Next slide: {len(g_talks)} talk learnings in {g_name}",
+            extra_backdrop='<div class="optical-frame" aria-hidden="true"></div>',
+        )
+        slide_cursor += 1
+
+        # Talk Learnings Grid slide (Ice)
+        cols_cls = "slide-talk-grid--cols-2" if len(g_talks) in (2, 4) else "slide-talk-grid--cols-3"
+        talk_cards: list[str] = []
+        for talk in g_talks:
+            t_title = str(talk.get("title", ""))
+            t_date = str(talk.get("published_date", ""))
+            t_speakers = str(talk.get("speakers", ""))
+            t_learning = str(talk.get("key_learning", ""))
+            t_tag = str(talk.get("highlight_tag", ""))
+            t_page = str(talk.get("page_path", ""))
+            t_href = f"{prefix}{t_page}" if t_page else ""
+
+            title_inner = (
+                f'<a href="{_esc(t_href)}">{_esc(t_title)}</a>' if t_href else _esc(t_title)
+            )
+            read_link = (
+                f'<a class="slide-talk-link" href="{_esc(t_href)}">Full talk notes →</a>'
+                if t_href
+                else ""
+            )
+            tag_html = f'<span class="slide-talk-tag">{_esc(t_tag)}</span>' if t_tag else "<span></span>"
+
+            talk_cards.append(
+                f"""<div class="slide-talk-card">
+          <div class="slide-talk-top">
+            {tag_html}
+            <span class="slide-talk-date">{_esc(t_date)}</span>
+          </div>
+          <h3 class="slide-talk-title">{title_inner}</h3>
+          {f'<div class="slide-talk-speaker">{_esc(t_speakers)}</div>' if t_speakers else ''}
+          <p class="slide-talk-learning">{_esc(t_learning)}</p>
+          {read_link}
+        </div>"""
+            )
+
+        talks_body = f"""<div>
+      <h2 class="slide-title">{_esc(g_name)}: Talk-by-Talk Learnings</h2>
+    </div>
+    <div class="slide-talk-grid {cols_cls}">
+      {"".join(talk_cards)}
+    </div>"""
+        _add_slide(
+            idx=slide_cursor,
+            variant="ice",
+            kicker=f"Theme {g_idx:02d} of {len(groups):02d} · {len(g_talks)} {'Talk' if len(g_talks) == 1 else 'Talks'}",
+            short_title=f"{g_name} — Talk Learnings",
+            sorter_sub=f"{len(g_talks)} classified talks with direct links",
+            body_html=talks_body,
+            foot_right="Click any talk title to open its full engineering notes",
+        )
+        slide_cursor += 1
+
+    # Final Slide: Engineering Playbook (Navy)
+    if reflection.playbook:
+        playbook_cards = "".join(
+            f"""<div class="playbook-card">
+          <div class="playbook-head">
+            <span class="playbook-num">ACTION {i:02d}</span>
+            <span>{_esc(a.get("category", ""))}</span>
+          </div>
+          <h3>{_esc(a.get("title", ""))}</h3>
+          <p>{_esc(a.get("detail", ""))}</p>
+        </div>"""
+            for i, a in enumerate(reflection.playbook, start=1)
+        )
+        playbook_body = f"""<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem;">
+      <div>
+        <h2 class="slide-title">Engineering Playbook: What to Adopt Next</h2>
+        <p class="slide-lead">Six concrete practices distilled from {_esc(reflection.month_label)}&rsquo;s {reflection.talk_count} AI Engineer talks.</p>
+      </div>
+      <a class="btn btn-primary" href="{prefix}index.html#archive">Explore all {reflection.talk_count} talks →</a>
+    </div>
+    <div class="playbook-grid">
+      {playbook_cards}
+    </div>"""
+        _add_slide(
+            idx=slide_cursor,
+            variant="navy",
+            kicker=f"Actionable Playbook · {reflection.month_label}",
+            short_title="Engineering Playbook",
+            sorter_sub=f"{len(reflection.playbook)} concrete practices to adopt",
+            body_html=playbook_body,
+            foot_right=f"End of {reflection.month_label} Deck",
+            extra_backdrop='<div class="optical-frame" aria-hidden="true"></div>',
+        )
+
+    # Slide Sorter Grid (PowerPoint Slide Overview)
+    sorter_cards_html = "".join(
+        f"""<button type="button" class="sorter-card sorter-card--{m['variant']}" data-sorter-idx="{i}">
+      <span class="sorter-card-top">
+        <span>Slide {m['num']}</span>
+        <span>{_esc(m['kicker'].split('·')[0].strip())}</span>
+      </span>
+      <span class="sorter-card-title">{_esc(m['title'])}</span>
+      <span class="sorter-card-sub">{_esc(m['sub'])}</span>
+    </button>"""
+        for i, m in enumerate(slides_meta)
+    )
+
+    month_switcher_html = ""
+    if len(all_reflections) > 1:
+        month_opts = "\n".join(
+            f'<option value="{_esc(month_link_prefix)}{_esc(r.month_key)}/index.html"'
+            f'{" selected" if r.month_key == reflection.month_key else ""}>'
+            f'{_esc(r.month_label)} ({r.talk_count} talks)</option>'
+            for r in all_reflections
+        )
+        month_switcher_html = f"""<label class="visually-hidden" for="deck-month-select">Choose reflection month</label>
+    <select id="deck-month-select" class="deck-month-select">{month_opts}</select>"""
+
+    main_html = f"""<div class="deck-topbar">
+  <div class="deck-topbar-left">
+    <nav class="breadcrumb" aria-label="Breadcrumbs" id="top">
+      <ol>
+        <li><a href="{prefix}index.html">Overview</a></li>
+        <li><a href="{prefix}reflections/index.html">Monthly Reflection</a></li>
+        <li><a href="#top" aria-current="page">{_esc(reflection.month_label)}</a></li>
+      </ol>
+    </nav>
+    {month_switcher_html}
+  </div>
+  <div class="deck-topbar-actions">
+    <button type="button" id="deck-sorter-toggle" class="deck-tool-btn" aria-pressed="false">
+      <span>Slide Grid</span>
+      <kbd>G</kbd>
+    </button>
+    <button type="button" id="deck-fullscreen-btn" class="deck-tool-btn" aria-pressed="false">
+      <span class="fs-label">Present</span>
+      <kbd>F</kbd>
+    </button>
+    <a class="deck-tool-btn" href="{_esc(raw_md_url)}" target="_blank" rel="noopener noreferrer">Source .md ↗</a>
+  </div>
+</div>
+
+<section id="reflection-deck" class="deck-shell" aria-roledescription="carousel" aria-label="{_esc(reflection.month_label)} Monthly Reflection Slide Deck">
+  <div id="deck-stage-wrap" class="deck-stage-wrap">
+    <div id="deck-track" class="deck-track" tabindex="0" role="group" aria-label="Slides">
+      {"".join(slides_html)}
+    </div>
+  </div>
+
+  <div id="deck-sorter" class="deck-sorter" aria-label="Slide overview grid" hidden>
+    {sorter_cards_html}
+  </div>
+
+  <p id="deck-status" class="visually-hidden" role="status" aria-live="polite"></p>
+
+  <div id="deck-dock" class="deck-dock">
+    <button type="button" class="deck-nav-btn" data-deck-action="prev" aria-label="Previous slide" disabled>
+      <span aria-hidden="true">←</span>
+      <span class="deck-nav-label">Previous</span>
+    </button>
+    <div class="deck-dock-center">
+      <div class="deck-dock-status">
+        <span id="deck-dock-counter" class="deck-dock-counter">01 / {total_slides:02d}</span>
+        <span id="deck-dock-title" class="deck-dock-title">{_esc(slides_meta[0]["title"])}</span>
+      </div>
+      <nav class="deck-markers" aria-label="Choose a slide"></nav>
+    </div>
+    <button type="button" class="deck-nav-btn" data-deck-action="next" aria-label="Next slide">
+      <span class="deck-nav-label">Next</span>
+      <span aria-hidden="true">→</span>
+    </button>
+  </div>
+</section>"""
+
+    return _render_page_shell(
+        title=f"{reflection.month_label} Reflection — {reflection.headline} | AI Engineer Digest",
+        description=reflection.subtitle or f"Monthly slide deck summarizing {reflection.month_label} @aiDotEngineer talks.",
+        prefix=prefix,
+        main_html=main_html,
+        repo_url=repo_url,
+        channel_url=channel_url,
+        active_page="reflections",
+    )
+
+
 def build_site(
     repo_root: Path,
     output_dir: Path,
@@ -3725,8 +5750,9 @@ def build_site(
     channel_url: str = DEFAULT_CHANNEL_URL,
     update_index_md: bool = True,
 ) -> list[SummaryDocument]:
-    """Compile all /<date>/<video>.md files into a static GitHub Pages bundle in `output_dir`."""
+    """Compile all /<date>/<video>.md files and monthly reflections into a static GitHub Pages bundle."""
     docs = load_all_summaries(repo_root)
+    reflections = load_all_reflections(repo_root, docs=docs)
     if update_index_md:
         write_overview_index_md(repo_root, docs)
 
@@ -3753,8 +5779,45 @@ def build_site(
         docs,
         repo_url=repo_url,
         channel_url=channel_url,
+        reflections=reflections,
     )
     (output_dir / "index.html").write_text(index_html, encoding="utf-8")
+
+    # Monthly Reflection slide decks (docs/reflections/index.html + docs/reflections/<YYYY-MM>/index.html)
+    reflections_out_dir = output_dir / "reflections"
+    reflections_out_dir.mkdir(parents=True, exist_ok=True)
+    if reflections:
+        latest_refl = reflections[0]
+        latest_refl_html = _render_reflection_deck_html(
+            latest_refl,
+            reflections,
+            prefix="../",
+            month_link_prefix="./",
+            repo_url=repo_url,
+            channel_url=channel_url,
+        )
+        (reflections_out_dir / "index.html").write_text(latest_refl_html, encoding="utf-8")
+
+        for refl in reflections:
+            month_dir = reflections_out_dir / refl.month_key
+            month_dir.mkdir(parents=True, exist_ok=True)
+            deck_html = _render_reflection_deck_html(
+                refl,
+                reflections,
+                prefix="../../",
+                month_link_prefix="../",
+                repo_url=repo_url,
+                channel_url=channel_url,
+            )
+            (month_dir / "index.html").write_text(deck_html, encoding="utf-8")
+            shutil.copy2(refl.path, reflections_out_dir / f"{refl.month_key}.md")
+    else:
+        empty_refl_html = _render_reflection_empty_html(
+            prefix="../",
+            repo_url=repo_url,
+            channel_url=channel_url,
+        )
+        (reflections_out_dir / "index.html").write_text(empty_refl_html, encoding="utf-8")
 
     # Dedicated pipeline architecture & metadata page
     how_dir = output_dir / "how-it-works"
@@ -3809,8 +5872,29 @@ def build_site(
         }
         for d in docs
     ]
+    reflections_catalog = [
+        {
+            "month": r.month_key,
+            "month_label": r.month_label,
+            "headline": r.headline,
+            "talk_count": r.talk_count,
+            "group_count": len(r.groups),
+            "slide_count": _reflection_slide_count(r),
+            "markdown_path": r.relative_path,
+            "page_path": f"reflections/{r.month_key}/index.html",
+        }
+        for r in reflections
+    ]
     (output_dir / "summaries.json").write_text(
-        json.dumps({"generated_at": generated_iso, "count": len(docs), "summaries": catalog}, indent=2),
+        json.dumps(
+            {
+                "generated_at": generated_iso,
+                "count": len(docs),
+                "summaries": catalog,
+                "reflections": reflections_catalog,
+            },
+            indent=2,
+        ),
         encoding="utf-8",
     )
     (output_dir / "feed.xml").write_text(
@@ -3819,3 +5903,4 @@ def build_site(
     )
 
     return docs
+

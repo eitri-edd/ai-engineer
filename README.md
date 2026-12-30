@@ -52,32 +52,44 @@ ai-engineer-summarizer run --days 7 --discovery-mode rss --dry-run
 # Retrieve, summarize via Gemini API ($GEMINI_API_KEY), and build GitHub Pages into docs/
 ai-engineer-summarizer run --days 7
 
-# Rebuild docs/ GitHub Pages site from existing /<date>/<video>.md files
+# Synthesize a monthly PowerPoint-style reflection slide deck (reflections/<YYYY-MM>.md) and rebuild docs/
+ai-engineer-summarizer reflect --month 2026-12 --site-dir docs
+
+# Rebuild docs/ GitHub Pages site from existing /<date>/<video>.md and reflections/*.md files
 ai-engineer-summarizer build-site --output-dir docs
 
 # Run tests
 pytest
 ```
 
+## Monthly Reflection Automation
+
+At the start of every month (recommended schedule: **1st of each month at 09:30 AM SGT**, `CRON_TZ=Asia/Singapore 30 9 1 * *`), Antigravity runs [`.agents/skills/monthly-ai-engineer-reflection/SKILL.md`](.agents/skills/monthly-ai-engineer-reflection/SKILL.md) (sidecar template: [`.agents/automations/monthly-ai-engineer-reflection/sidecar.json`](.agents/automations/monthly-ai-engineer-reflection/sidecar.json)) to classify 100% of the previous month's talks into themes (Products & Launches, Agentic Coding, Agent Management, Infrastructure & Inference, Trust & Search), write `reflections/<YYYY-MM>.md`, and compile the interactive slide deck into `docs/reflections/`. See [`reflections/README.md`](reflections/README.md) for the YAML schema and slide density guide.
+
 ## Repository Layout
 
 ```text
 .
-├── AGENTS.md                                            # Workspace rules for Antigravity runs
+├── AGENTS.md                                                  # Workspace rules for Antigravity runs
 ├── .agents/
-│   ├── skills/weekly-ai-engineer-digest/SKILL.md        # Weekly runbook skill for Antigravity
-│   └── automations/weekly-ai-engineer-digest/sidecar.json # Sunday 09:00 SGT automation template
+│   ├── skills/weekly-ai-engineer-digest/SKILL.md              # Weekly digest runbook skill
+│   ├── skills/monthly-ai-engineer-reflection/SKILL.md         # Monthly reflection slide deck runbook skill
+│   ├── automations/weekly-ai-engineer-digest/sidecar.json     # Sunday 09:00 SGT automation template
+│   └── automations/monthly-ai-engineer-reflection/sidecar.json # Monthly 1st 09:30 SGT automation template
 ├── <YYYY-MM-DD>/
-│   └── <video-slug>.md                                  # Generated per-talk learning notes
-├── INDEX.md                                             # Compiled Markdown overview table
-├── docs/                                                # Built GitHub Pages site (served from main:/docs)
+│   └── <video-slug>.md                                        # Generated per-talk learning notes
+├── reflections/
+│   ├── README.md                                              # Monthly reflection schema & automation guide
+│   └── <YYYY-MM>.md                                           # Canonical monthly reflection slide deck source
+├── INDEX.md                                                   # Compiled Markdown overview table
+├── docs/                                                      # Built GitHub Pages site (served from main:/docs)
 ├── pyproject.toml
 ├── src/ai_engineer_summarizer/
-│   ├── cli.py                                           # CLI (`run`, `build-site`)
-│   ├── models.py                                        # Pydantic schemas & dataclasses
-│   ├── youtube.py                                       # Channel resolution, Atom RSS, transcript helper
-│   ├── summarizer.py                                    # Gemini Interactions API discovery & 3-tier summarizer
-│   ├── storage.py                                       # /<date>/<video>.md writer, parser, INDEX.md
-│   └── site_builder.py                                  # GitHub Pages static site generator + Atom feed
+│   ├── cli.py                                                 # CLI (`run`, `reflect`, `build-site`)
+│   ├── models.py                                              # Pydantic schemas & dataclasses
+│   ├── youtube.py                                             # Channel resolution, Atom RSS, transcript helper
+│   ├── summarizer.py                                          # Gemini Interactions API discovery, talk & monthly reflection synthesis
+│   ├── storage.py                                             # /<date>/<video>.md & reflections/<YYYY-MM>.md persistence, INDEX.md
+│   └── site_builder.py                                        # GitHub Pages static site & slide deck generator + Atom feed
 └── tests/
 ```

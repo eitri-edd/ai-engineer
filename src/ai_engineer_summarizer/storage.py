@@ -11,10 +11,17 @@ from typing import Any
 
 import yaml
 
-from .models import SummaryDocument, VideoItem, VideoSummary
+from .models import (
+    MonthlyReflectionDocument,
+    MonthlyReflectionSchema,
+    SummaryDocument,
+    VideoItem,
+    VideoSummary,
+)
 from .youtube import slugify_title
 
 DATE_DIR_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+MONTH_KEY_RE = re.compile(r"^\d{4}-\d{2}$")
 FRONTMATTER_RE = re.compile(r"^---\s*\n(.*?)\n---\s*\n(.*)$", re.DOTALL)
 
 
@@ -238,8 +245,336 @@ def week_bucket(date_str: str) -> tuple[str, str]:
     return key, label
 
 
+def format_month_label(month_key: str) -> str:
+    """Format a YYYY-MM month key into a human-readable month label (e.g. 'December 2026')."""
+    d = date.fromisoformat(f"{month_key[:7]}-01")
+    return d.strftime("%B %Y")
+
+
+def load_summaries_for_month(repo_root: Path, month_key: str) -> list[SummaryDocument]:
+    """Load all talk summaries whose published_date falls in the given YYYY-MM month."""
+    if not MONTH_KEY_RE.match(month_key):
+        raise ValueError(f"Expected month in YYYY-MM format, got: {month_key!r}")
+    return [doc for doc in load_all_summaries(repo_root) if doc.published_date.startswith(f"{month_key}-")]
+
+
+def render_reflection_markdown(
+    month_key: str,
+    reflection: MonthlyReflectionSchema,
+    docs_in_month: list[SummaryDocument],
+    *,
+    model: str = "gemini-helium",
+    generated_at: datetime | None = None,
+) -> str:
+    """Render a MonthlyReflectionSchema as YAML-frontmatter Markdown for reflections/<YYYY-MM>.md."""
+    if not MONTH_KEY_RE.match(month_key):
+        raise ValueError(f"Expected month in YYYY-MM format, got: {month_key!r}")
+
+    ts = (generated_at or datetime.now(timezone.utc)).astimezone(timezone.utc)
+    month_label = format_month_label(month_key)
+    docs_by_id = {d.video_id: d for d in docs_in_month if d.video_id}
+    total_insights = sum(len(d.learning_points_preview) for d in docs_in_month)
+
+    groups_data: list[dict[str, Any]] = []
+    product_items: set[str] = set()
+    for group in reflection.groups:
+        gid = slugify_title(group.id or group.name, fallback="theme", max_length=40)
+        talks_data: list[dict[str, str]] = []
+        for talk in group.talks:
+            matched = docs_by_id.get(talk.video_id)
+            page_path = talk.page_path or (
+                f"{matched.date_folder}/{matched.slug}/index.html" if matched else ""
+            )
+            published_date = talk.published_date or (matched.published_date if matched else f"{month_key}-01")
+            speakers = talk.speakers or (", ".join(matched.speakers) if matched and matched.speakers else "")
+            talks_data.append(
+                {
+                    "video_id": talk.video_id,
+                    "title": talk.title.strip(),
+                    "published_date": published_date,
+                    "speakers": speakers.strip(),
+                    "key_learning": talk.key_learning.strip(),
+                    "highlight_tag": talk.highlight_tag.strip(),
+                    "page_path": page_path,
+                }
+            )
+        if "product" in gid or "launch" in gid:
+            if group.spotlight_items:
+                product_items.update(s.strip() for s in group.spotlight_items if s.strip())
+            else:
+                product_items.update(t["highlight_tag"] for t in talks_data if t["highlight_tag"])
+        groups_data.append(
+            {
+                "id": gid,
+                "name": group.name.strip(),
+                "tagline": group.tagline.strip(),
+                "key_takeaways": [t.strip() for t in group.key_takeaways if t.strip()],
+                "metrics": [
+                    {
+                        "value": m.value.strip(),
+                        "label": m.label.strip(),
+                        "source": m.source.strip(),
+                    }
+                    for m in group.metrics
+                ],
+                "spotlight_items": [s.strip() for s in group.spotlight_items if s.strip()],
+                "talks": talks_data,
+            }
+        )
+
+    all_spotlights = {
+        s.strip()
+        for g in groups_data
+        for s in g.get("spotlight_items", [])
+        if str(s).strip()
+    }
+    product_count = len(product_items) or len(all_spotlights)
+
+    frontmatter: dict[str, Any] = {
+        "month": month_key,
+        "month_label": month_label,
+        "headline": reflection.headline.strip(),
+        "subtitle": reflection.subtitle.strip(),
+        "talk_count": len(docs_in_month) or sum(len(g["talks"]) for g in groups_data),
+        "insight_count": total_insights,
+        "product_count": product_count,
+        "model": model,
+        "generated_at": ts.isoformat(),
+        "macro_shifts": [
+            {"title": s.title.strip(), "detail": s.detail.strip()} for s in reflection.macro_shifts
+        ],
+        "groups": groups_data,
+        "playbook": [
+            {
+                "title": p.title.strip(),
+                "detail": p.detail.strip(),
+                "category": p.category.strip(),
+            }
+            for p in reflection.playbook
+        ],
+    }
+
+    lines: list[str] = [
+        f"# Monthly Reflection: {month_label} — {reflection.headline.strip()}",
+        "",
+        f"> **{month_label}** · **{frontmatter['talk_count']} talks** across **{len(groups_data)} thematic clusters**",
+        "",
+        reflection.subtitle.strip(),
+        "",
+        "## Macro Shifts",
+        "",
+    ]
+    for shift in frontmatter["macro_shifts"]:
+        lines.append(f"- **{shift['title']}:** {shift['detail']}")
+    lines.append("")
+
+    for group in groups_data:
+        lines.append(f"## {group['name']} ({len(group['talks'])} talks)")
+        lines.append("")
+        lines.append(f"*{group['tagline']}*")
+        lines.append("")
+        if group["key_takeaways"]:
+            lines.append("### Key Takeaways")
+            lines.append("")
+            for item in group["key_takeaways"]:
+                lines.append(f"- {item}")
+            lines.append("")
+        if group["spotlight_items"]:
+            lines.append("### Spotlight")
+            lines.append("")
+            lines.append(", ".join(f"`{s}`" for s in group["spotlight_items"]))
+            lines.append("")
+        lines.append("### Talks in This Group")
+        lines.append("")
+        lines.append("| Date | Talk | Key Learning |")
+        lines.append("| --- | --- | --- |")
+        for talk in group["talks"]:
+            matched = docs_by_id.get(talk["video_id"])
+            title_esc = talk["title"].replace("|", "\\|")
+            learning_esc = talk["key_learning"].replace("|", "\\|")
+            link = f"[{title_esc}](../{matched.relative_path})" if matched else title_esc
+            lines.append(f"| `{talk['published_date']}` | {link} | {learning_esc} |")
+        lines.append("")
+
+    lines.extend(["## Engineering Playbook", ""])
+    for idx, action in enumerate(frontmatter["playbook"], start=1):
+        cat = f" *({action['category']})*" if action["category"] else ""
+        lines.append(f"{idx}. **{action['title']}**{cat} — {action['detail']}")
+    lines.append("")
+
+    yaml_block = yaml.safe_dump(
+        frontmatter,
+        sort_keys=False,
+        allow_unicode=True,
+        width=110,
+    ).strip()
+    body = "\n".join(lines).rstrip() + "\n"
+    return f"---\n{yaml_block}\n---\n\n{body}"
+
+
+def write_reflection_file(
+    repo_root: Path,
+    month_key: str,
+    reflection: MonthlyReflectionSchema,
+    docs_in_month: list[SummaryDocument],
+    *,
+    model: str = "gemini-helium",
+    generated_at: datetime | None = None,
+) -> Path:
+    """Persist a monthly reflection to <repo_root>/reflections/<YYYY-MM>.md."""
+    content = render_reflection_markdown(
+        month_key,
+        reflection,
+        docs_in_month,
+        model=model,
+        generated_at=generated_at,
+    )
+    reflections_dir = repo_root / "reflections"
+    reflections_dir.mkdir(parents=True, exist_ok=True)
+    target = reflections_dir / f"{month_key}.md"
+    target.write_text(content, encoding="utf-8")
+    return target
+
+
+def parse_reflection_file(
+    path: Path,
+    repo_root: Path,
+    docs_by_video_id: dict[str, SummaryDocument] | None = None,
+) -> MonthlyReflectionDocument | None:
+    """Parse a single reflections/<YYYY-MM>.md file into a MonthlyReflectionDocument."""
+    raw = path.read_text(encoding="utf-8")
+    match = FRONTMATTER_RE.match(raw)
+    if not match:
+        return None
+    meta_raw, body = match.group(1), match.group(2)
+    meta = yaml.safe_load(meta_raw) or {}
+    if not isinstance(meta, dict):
+        return None
+
+    month_key = str(meta.get("month") or path.stem)
+    if not MONTH_KEY_RE.match(month_key):
+        return None
+
+    month_label = str(meta.get("month_label") or format_month_label(month_key))
+    docs_lookup = docs_by_video_id or {}
+
+    groups: list[dict[str, Any]] = []
+    for raw_group in meta.get("groups") or []:
+        if not isinstance(raw_group, dict):
+            continue
+        talks: list[dict[str, str]] = []
+        for raw_talk in raw_group.get("talks") or []:
+            if not isinstance(raw_talk, dict):
+                continue
+            vid = str(raw_talk.get("video_id") or "")
+            matched = docs_lookup.get(vid)
+            page_path = str(raw_talk.get("page_path") or "")
+            if not page_path and matched is not None:
+                page_path = f"{matched.date_folder}/{matched.slug}/index.html"
+            talks.append(
+                {
+                    "video_id": vid,
+                    "title": str(raw_talk.get("title") or (matched.title if matched else "")),
+                    "published_date": str(
+                        raw_talk.get("published_date") or (matched.published_date if matched else "")
+                    ),
+                    "speakers": str(
+                        raw_talk.get("speakers")
+                        or (", ".join(matched.speakers) if matched and matched.speakers else "")
+                    ),
+                    "key_learning": str(raw_talk.get("key_learning") or (matched.tldr if matched else "")),
+                    "highlight_tag": str(raw_talk.get("highlight_tag") or ""),
+                    "page_path": page_path,
+                }
+            )
+        groups.append(
+            {
+                "id": str(raw_group.get("id") or slugify_title(str(raw_group.get("name") or "theme"))),
+                "name": str(raw_group.get("name") or "Theme"),
+                "tagline": str(raw_group.get("tagline") or ""),
+                "key_takeaways": [str(t) for t in (raw_group.get("key_takeaways") or [])],
+                "metrics": [
+                    {
+                        "value": str(m.get("value") or ""),
+                        "label": str(m.get("label") or ""),
+                        "source": str(m.get("source") or ""),
+                    }
+                    for m in (raw_group.get("metrics") or [])
+                    if isinstance(m, dict)
+                ],
+                "spotlight_items": [str(s) for s in (raw_group.get("spotlight_items") or [])],
+                "talks": talks,
+            }
+        )
+
+    talk_count = int(meta.get("talk_count") or sum(len(g["talks"]) for g in groups))
+    insight_count = int(meta.get("insight_count") or 0)
+    if not insight_count and docs_lookup:
+        insight_count = sum(
+            len(docs_lookup[t["video_id"]].learning_points_preview)
+            for g in groups
+            for t in g["talks"]
+            if t["video_id"] in docs_lookup
+        )
+
+    return MonthlyReflectionDocument(
+        path=path,
+        relative_path=path.relative_to(repo_root).as_posix(),
+        month_key=month_key,
+        month_label=month_label,
+        headline=str(meta.get("headline") or f"{month_label} Reflection"),
+        subtitle=str(meta.get("subtitle") or ""),
+        talk_count=talk_count,
+        insight_count=insight_count,
+        product_count=int(meta.get("product_count") or 0),
+        macro_shifts=[
+            {"title": str(s.get("title") or ""), "detail": str(s.get("detail") or "")}
+            for s in (meta.get("macro_shifts") or [])
+            if isinstance(s, dict)
+        ],
+        groups=groups,
+        playbook=[
+            {
+                "title": str(p.get("title") or ""),
+                "detail": str(p.get("detail") or ""),
+                "category": str(p.get("category") or ""),
+            }
+            for p in (meta.get("playbook") or [])
+            if isinstance(p, dict)
+        ],
+        model=str(meta.get("model") or ""),
+        generated_at=str(meta.get("generated_at") or ""),
+        body_markdown=body.strip(),
+    )
+
+
+def load_all_reflections(
+    repo_root: Path,
+    docs: list[SummaryDocument] | None = None,
+) -> list[MonthlyReflectionDocument]:
+    """Load all persisted reflections/<YYYY-MM>.md files, sorted newest month first."""
+    reflections_dir = repo_root / "reflections"
+    if not reflections_dir.exists() or not reflections_dir.is_dir():
+        return []
+
+    all_docs = docs if docs is not None else load_all_summaries(repo_root)
+    docs_by_id = {d.video_id: d for d in all_docs if d.video_id}
+
+    reflections: list[MonthlyReflectionDocument] = []
+    for md_file in sorted(reflections_dir.glob("*.md"), reverse=True):
+        if not MONTH_KEY_RE.match(md_file.stem):
+            continue
+        parsed = parse_reflection_file(md_file, repo_root, docs_by_video_id=docs_by_id)
+        if parsed is not None:
+            reflections.append(parsed)
+
+    reflections.sort(key=lambda r: r.month_key, reverse=True)
+    return reflections
+
+
 def write_overview_index_md(repo_root: Path, docs: list[SummaryDocument]) -> Path:
     """Compile a clean Markdown overview listing at INDEX.md grouped by week."""
+    reflections = load_all_reflections(repo_root, docs=docs)
     lines: list[str] = [
         "# AI Engineer YouTube Summaries",
         "",
@@ -248,6 +583,17 @@ def write_overview_index_md(repo_root: Path, docs: list[SummaryDocument]) -> Pat
         "powered by the Gemini API.",
         "",
     ]
+
+    if reflections:
+        lines.append("## Monthly Reflections")
+        lines.append("")
+        for refl in reflections:
+            lines.append(
+                f"- **[{refl.month_label}: {refl.headline}](./{refl.relative_path})** "
+                f"— {refl.talk_count} talks grouped into {len(refl.groups)} themes "
+                f"([Slide Deck](https://eitri-edd.github.io/ai-engineer/reflections/{refl.month_key}/))"
+            )
+        lines.append("")
 
     if not docs:
         lines.extend(
@@ -282,3 +628,4 @@ def write_overview_index_md(repo_root: Path, docs: list[SummaryDocument]) -> Pat
     target = repo_root / "INDEX.md"
     target.write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
     return target
+

@@ -148,3 +148,118 @@ class SummaryDocument:
     summarized_at: str = ""
     reading_time_minutes: int = 3
     body_markdown: str = ""
+
+
+class ReflectionStat(BaseModel):
+    """A high-signal numerical metric or benchmark surfaced in a theme cluster."""
+
+    value: str = Field(description="Short punchy metric value (e.g. '66k+ PRs', '16x', '9% → 56%').")
+    label: str = Field(description="Concise metric label (3-7 words).")
+    source: str = Field(default="", description="Speaker, org, or talk attribution (e.g. 'PostHog').")
+
+
+class ReflectionTalkItem(BaseModel):
+    """Distilled learning for a single video classified into a monthly reflection group."""
+
+    video_id: str = Field(description="11-character YouTube video_id matching the archived talk summary.")
+    title: str = Field(description="Concise talk title for slide cards.")
+    published_date: str = Field(description="YYYY-MM-DD publish date.")
+    speakers: str = Field(default="", description="Concise speaker and organization attribution.")
+    key_learning: str = Field(
+        description="Crisp 1-2 sentence distilled engineering takeaway tailored for slide cards."
+    )
+    highlight_tag: str = Field(
+        default="",
+        description="Short 2-4 word badge highlighting a launched product, tool, or core pattern.",
+    )
+    page_path: str = Field(
+        default="",
+        description="Relative HTML path to the talk detail page (e.g. '2026-12-27/slug/index.html').",
+    )
+
+
+class ReflectionGroup(BaseModel):
+    """A thematic group classifying monthly talks with cross-talk synthesis."""
+
+    id: str = Field(description="Lowercase kebab-case category ID (e.g. 'products', 'agentic-coding').")
+    name: str = Field(description="Display group title (e.g. 'Products & Launches', 'Agentic Coding').")
+    tagline: str = Field(description="One-line executive thesis summarizing the group.")
+    key_takeaways: list[str] = Field(
+        min_length=2,
+        max_length=5,
+        description="3-4 cross-talk engineering takeaways synthesized across the group.",
+    )
+    metrics: list[ReflectionStat] = Field(
+        default_factory=list,
+        description="2-3 standout quantitative benchmarks or proof points from this cluster.",
+    )
+    spotlight_items: list[str] = Field(
+        default_factory=list,
+        description="Notable products, frameworks, or patterns spotlighted in this cluster.",
+    )
+    talks: list[ReflectionTalkItem] = Field(
+        min_length=1,
+        description="Every talk from the month classified into this category.",
+    )
+
+
+class ReflectionMacroShift(BaseModel):
+    """A top-level macro trend spanning multiple categories in the month."""
+
+    title: str = Field(description="Concise shift title (3-7 words).")
+    detail: str = Field(description="1-2 sentence synthesis grounded in the month's talks.")
+
+
+class PlaybookAction(BaseModel):
+    """A concrete engineering practice to adopt from the month's learnings."""
+
+    title: str = Field(description="Actionable imperative headline (3-6 words).")
+    detail: str = Field(description="1-2 sentence practice referencing relevant tools or talks.")
+    category: str = Field(default="", description="Related theme category name.")
+
+
+class MonthlyReflectionSchema(BaseModel):
+    """Structured monthly reflection synthesized across all talks in a calendar month."""
+
+    headline: str = Field(description="Punchy 4-8 word cover slide headline capturing the month's overarching thesis.")
+    subtitle: str = Field(description="Crisp 2-sentence executive summary for the cover slide.")
+    macro_shifts: list[ReflectionMacroShift] = Field(
+        min_length=3,
+        max_length=4,
+        description="3-4 overarching shifts observed across all talks during the month.",
+    )
+    groups: list[ReflectionGroup] = Field(
+        min_length=3,
+        max_length=7,
+        description=(
+            "Thematic categories classifying 100% of the month's talks "
+            "(e.g. Products & Launches, Agentic Coding, Agent Management, Infrastructure & Inference, Trust & Search)."
+        ),
+    )
+    playbook: list[PlaybookAction] = Field(
+        min_length=4,
+        max_length=6,
+        description="4-6 concrete engineering practices to apply next month.",
+    )
+
+
+@dataclass
+class MonthlyReflectionDocument:
+    """A persisted reflections/<YYYY-MM>.md monthly reflection parsed from the repository."""
+
+    path: Path
+    relative_path: str
+    month_key: str
+    month_label: str
+    headline: str
+    subtitle: str
+    talk_count: int = 0
+    insight_count: int = 0
+    product_count: int = 0
+    macro_shifts: list[dict[str, str]] = field(default_factory=list)
+    groups: list[dict[str, object]] = field(default_factory=list)
+    playbook: list[dict[str, str]] = field(default_factory=list)
+    model: str = ""
+    generated_at: str = ""
+    body_markdown: str = ""
+

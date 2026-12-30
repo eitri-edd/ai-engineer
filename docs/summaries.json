@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T08:25:34.917858+00:00",
+  "generated_at": "2026-12-30T04:26:13.679606+00:00",
   "count": 26,
   "summaries": [
     {
@@ -1058,6 +1058,18 @@
       "markdown_path": "2026-12-06/inference-engineering-for-coding-agents-philip-kiely-baseten.md",
       "page_path": "2026-12-06/inference-engineering-for-coding-agents-philip-kiely-baseten/index.html",
       "model": "gemini-3.1-flash-lite"
+    }
+  ],
+  "reflections": [
+    {
+      "month": "2026-12",
+      "month_label": "December 2026",
+      "headline": "The Month Coding Agents Became Infrastructure",
+      "talk_count": 26,
+      "group_count": 5,
+      "slide_count": 13,
+      "markdown_path": "reflections/2026-12.md",
+      "page_path": "reflections/2026-12/index.html"
     }
   ]
 }
