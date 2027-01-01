@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+try {
+  var saved = localStorage.getItem("color-scheme");
+  if (saved === "light" || saved === "dark") {
+    document.querySelector('meta[name="color-scheme"]').content = saved;
+  }
+} catch (e) {}
+</script>
+  <title>Build the Workshop Before the Software Factory — Armin Ronacher, Earendil — AI Engineer Digest</title>
+  <meta name="description" content="The core thesis is that rather than rushing to build automated software factories, developers should focus on creating high-quality &#x27;workshops&#x27; that emphasize human-in-the-loop oversight and long-term architectural integrity. As base models improve, agents are becoming more capable with existing harnesses, making the focus shift from prompt engineering tricks to robust, durable, and collaborative software workflows.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%2307142B'/%3E%3Cstop offset='60%25' stop-color='%231D4ED8'/%3E%3Cstop offset='100%25' stop-color='%2338BDF8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z' fill='%23F8FBFF'/%3E%3C/svg%3E">
+  <link rel="alternate" type="application/atom+xml" title="AI Engineer Digest Atom Feed" href="../../feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+  <a class="skip-link visually-hidden" href="#main-content">Skip to main content</a>
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="brand-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#07142B"/>
+            <stop offset="55%" stop-color="#1D4ED8"/>
+            <stop offset="100%" stop-color="#38BDF8"/>
+          </linearGradient>
+        </defs>
+        <rect width="32" height="32" rx="9" fill="url(#brand-grad)"/>
+        <path d="M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z" fill="#F8FBFF"/>
+        <circle cx="16" cy="22.8" r="2" fill="#93C5FD"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-title">AI Engineer Digest</span>
+        <span class="brand-sub">@aiDotEngineer</span>
+      </span>
+    </a>
+    <nav class="header-nav" aria-label="Primary">
+      <a class="nav-link" href="../../index.html">Overview</a>
+      <a class="nav-link" href="../../reflections/index.html">Monthly Reflection</a>
+      <a class="nav-link" href="../../how-it-works/index.html">How It Works</a>
+      <a class="nav-link" href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a class="nav-link" href="../../feed.xml">RSS</a>
+      <a class="nav-link" href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme">
+        <span class="icon-to-dark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span>Dark</span>
+        </span>
+        <span class="icon-to-light">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <span>Light</span>
+        </span>
+      </button>
+    </nav>
+  </div>
+</header>
+  <main id="main-content" class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumbs" id="top">
+  <ol>
+    <li><a href="../../index.html">Overview</a></li>
+    <li><a href="../../index.html#week-2026-W47">Week of Nov 16 – Nov 22, 2026</a></li>
+    <li><a href="#top" aria-current="page">2026-11-22</a></li>
+  </ol>
+</nav>
+
+<section class="article-hero-bento">
+  <header class="bento-card bento-card--ice article-header-card reveal-card" style="--reveal-delay: 0ms;">
+    <div>
+      <span class="hero-kicker">AI Engineer · 2026-11-22</span>
+      <h1>Build the Workshop Before the Software Factory — Armin Ronacher, Earendil</h1>
+    </div>
+    <div class="article-meta">
+      <span>3 min read</span>
+      <span>Speakers: Armin Ronacher (Earendil)</span>
+    </div>
+    <div class="card-tags"><span class="mini-tag">#agentic-workflows</span><span class="mini-tag">#architecture</span><span class="mini-tag">#coding-agents</span><span class="mini-tag">#durable-agents</span><span class="mini-tag">#software-engineering</span></div>
+    <div class="article-actions">
+      <a class="btn btn-primary" href="https://www.youtube.com/watch?v=JNexz3Tbiu8" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+      <a class="btn btn-secondary" href="https://github.com/eitri-edd/ai-engineer/blob/main/2026-11-22/build-the-workshop-before-the-software-factory-armin-ronacher-earendil.md" target="_blank" rel="noopener noreferrer">Source Markdown</a>
+    </div>
+  </header>
+
+  <div class="bento-card bento-card--navy article-media-card reveal-card" style="--reveal-delay: 70ms;">
+    <a class="video-hero" href="https://www.youtube.com/watch?v=JNexz3Tbiu8" target="_blank" rel="noopener noreferrer">
+      <img src="https://i.ytimg.com/vi/JNexz3Tbiu8/hqdefault.jpg" alt="Build the Workshop Before the Software Factory — Armin Ronacher, Earendil" width="960" height="540" fetchpriority="high" decoding="async">
+      <div class="optical-frame" aria-hidden="true"></div>
+      <span class="play-pill">▶ Watch full talk</span>
+    </a>
+    <div class="media-telemetry">
+      <span>4 key insights</span>
+      <span>8 concepts &amp; tools</span>
+    </div>
+  </div>
+</section>
+
+<div class="article-shell">
+  <div>
+    <article class="prose-card">
+      <div class="prose">
+        <h2 id="tldr">TL;DR</h2>
+<p>The core thesis is that rather than rushing to build automated software factories, developers should focus on creating high-quality 'workshops' that emphasize human-in-the-loop oversight and long-term architectural integrity. As base models improve, agents are becoming more capable with existing harnesses, making the focus shift from prompt engineering tricks to robust, durable, and collaborative software workflows.</p>
+<h2 id="key-learning-points">Key Learning Points</h2>
+<h3 id="1-models-improve-faster-than-harnesses-0130">1. Models improve faster than harnesses <code>[01:30]</code></h3>
+<p>Agent harnesses like the one used at Earendil have remained structurally unchanged for a year, yet agent performance has skyrocketed purely through advancements in base models. This suggests that engineers should stop over-engineering complex prompt hacks and focus on stable, simple interfaces that allow models to exhibit emergent behavior.</p>
+<h3 id="2-the-shift-toward-longer-running-agent-sessions-0310">2. The shift toward longer-running agent sessions <code>[03:10]</code></h3>
+<p>P90 execution times for agentic tasks have shifted from ~2.5 minutes to over 14 minutes as agent ambition increases. This transition requires moving away from synchronous, babysitted sessions toward 'durable agents' that can suspend, resume, and manage long-term state across interruptions.</p>
+<h3 id="3-human-attention-remains-the-primary-bottleneck-0450">3. Human attention remains the primary bottleneck <code>[04:50]</code></h3>
+<p>While generating new projects has become trivial, maintaining them over time has not. Automated agents tend to generate massive volumes of commits, which creates a 'Simpson car' of features if not moderated by human oversight and consistent architectural judgment.</p>
+<h3 id="4-replacing-complex-plugins-with-model-capabilities-0210">4. Replacing complex plugins with model capabilities <code>[02:10]</code></h3>
+<p>Many early agentic 'tricks' or specialized plugins (like Auto-Research) are now obsolete because state-of-the-art models handle these sub-tasks natively. Simplifying the tool harness often improves reliability and reduces the maintenance burden.</p>
+<h3 id="5-standardization-as-a-defense-against-uncontrolled-growth-1130">5. Standardization as a defense against uncontrolled growth <code>[11:30]</code></h3>
+<p>AI-generated code increases the risk of 'wildwuchs' (uncontrolled growth) and implementation drift across file formats. Promoting open, standardized protocols and strict file specifications is essential to ensure that AI-generated software remains interoperable and maintainable as output volumes explode.</p>
+<h3 id="6-orchestrating-logic-with-javascript-rather-than-prompts-1710">6. Orchestrating logic with JavaScript rather than prompts <code>[17:10]</code></h3>
+<p>Moving from stuffing tool calls into the model context to allowing the harness to execute JavaScript-based workflows significantly improves efficiency. This approach allows the agent to handle large-scale logic and decision points (e.g., using small classifier models like 'Jeff') without incurring the high cost of full LLM context.</p>
+<h2 id="technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</h2>
+<ul>
+<li>Earendil</li>
+<li>Pi coding agent</li>
+<li>Claude 3.5 Sonnet</li>
+<li>Claude 3 Opus</li>
+<li>Jeff (classifier model)</li>
+<li>Rust</li>
+<li>GitHub</li>
+<li>Electron</li>
+</ul>
+<h2 id="key-timestamps">Key Timestamps</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th scope="col">Timestamp</th>
+<th scope="col">Topic</th>
+<th scope="col">Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>01:25</code></td>
+<td><strong>The stability of the harness</strong></td>
+<td>Discussion on how agent performance improved without changing the underlying software harness.</td>
+</tr>
+<tr>
+<td><code>03:15</code></td>
+<td><strong>P90 runtime metrics</strong></td>
+<td>Data showing that modern agents run significantly longer, necessitating new infrastructure patterns.</td>
+</tr>
+<tr>
+<td><code>07:20</code></td>
+<td><strong>The maintenance trap</strong></td>
+<td>The observation that while starting projects is easy, maintaining them requires consistent human attention and interest.</td>
+</tr>
+<tr>
+<td><code>15:45</code></td>
+<td><strong>Durable workflows</strong></td>
+<td>The necessity of building agents that can persist state and handle long-running, asynchronous tasks.</td>
+</tr>
+<tr>
+<td><code>17:15</code></td>
+<td><strong>Code mode and orchestration</strong></td>
+<td>Shifting complex decision-making to programmatic logic via JavaScript rather than relying on LLM context.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</h2>
+<ul>
+<li>Stop chasing prompt-engineering fads; favor stable, minimal tool harnesses that leverage the latest model's base intelligence.</li>
+<li>Implement durable, resumable workflows for agent tasks that run for longer than 5 minutes to save on compute costs and handle failures gracefully.</li>
+<li>Incorporate executive summaries and human-readable checkpoints into agent workflows to maintain oversight as project volume scales.</li>
+<li>Prioritize the use of small, fast classifier models (e.g., for logic routing) to handle high-volume decision tasks instead of sending everything to an expensive LLM.</li>
+</ul>
+<h2 id="transcript-review-notes">Transcript Review Notes</h2>
+<p>Keynote presentation focusing on the engineering philosophy of building reliable AI-agent infrastructure rather than just increasing output volume.</p>
+      </div>
+    </article>
+    <nav class="pager" aria-label="Adjacent summaries"><a class="pager-link" href="../../2026-11-23/12-rules-for-a-software-factory-that-doesn-t-ship-slop-dex-horthy-factory/index.html">
+  <span class="pager-label">← Newer talk (2026-11-23)</span>
+  <span class="pager-title">12 Rules for a Software Factory That Doesn&#x27;t Ship Slop — Dex Horthy, Factory</span>
+</a><a class="pager-link" href="../../2026-11-21/what-runs-where-local-ai-in-production-ahmad-osman-osmantic/index.html">
+  <span class="pager-label">Older talk (2026-11-21) →</span>
+  <span class="pager-title">What Runs Where? Local AI in Production — Ahmad Osman, Osmantic</span>
+</a></nav>
+  </div>
+
+  <aside class="article-aside" aria-label="Talk navigation">
+    <nav class="aside-card aside-card--ice" aria-label="On this page">
+      <h2>On This Page</h2>
+      <ul class="toc-list">
+        <li><a href="#tldr">TL;DR</a></li><li><a href="#key-learning-points">Key Learning Points</a></li><li><a href="#technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</a></li><li><a href="#key-timestamps">Key Timestamps</a></li><li><a href="#actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</a></li><li><a href="#transcript-review-notes">Transcript Review Notes</a></li>
+      </ul>
+    </nav>
+    <div class="aside-card aside-card--navy">
+  <h2>Stack &amp; Concepts</h2>
+  <div class="card-tags"><span class="mini-tag">Earendil</span><span class="mini-tag">Pi coding agent</span><span class="mini-tag">Claude 3.5 Sonnet</span><span class="mini-tag">Claude 3 Opus</span><span class="mini-tag">Jeff (classifier model)</span><span class="mini-tag">Rust</span><span class="mini-tag">GitHub</span><span class="mini-tag">Electron</span></div>
+</div>
+    <div class="aside-card aside-card--ice">
+      <h2>At a Glance</h2>
+      <div class="aside-metrics">
+        <div class="aside-metric-item">
+          <span class="aside-metric-val">04</span>
+          <span class="aside-metric-lbl">Insights</span>
+        </div>
+        <div class="aside-metric-item">
+          <span class="aside-metric-val">03m</span>
+          <span class="aside-metric-lbl">Read Time</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Engineering notes from <a href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">@aiDotEngineer</a> talks.</span>
+      <span><a href="../../reflections/index.html">Monthly Reflection</a> · <a href="../../how-it-works/index.html">How it works</a> · <a href="../../feed.xml">RSS</a> · <a href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

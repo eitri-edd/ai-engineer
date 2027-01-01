@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+try {
+  var saved = localStorage.getItem("color-scheme");
+  if (saved === "light" || saved === "dark") {
+    document.querySelector('meta[name="color-scheme"]').content = saved;
+  }
+} catch (e) {}
+</script>
+  <title>Your AI Agents Shouldn&#x27;t Care Where They Run - Nikhil Harithas, Factory — AI Engineer Digest</title>
+  <meta name="description" content="Factory addresses enterprise constraints for autonomous agents by introducing an &#x27;Open Computer&#x27; abstraction layer. This architecture decouples agent execution from infrastructure, allowing agents to run within a customer&#x27;s VPC while maintaining full control over compute lifecycle, identity, and security.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%2307142B'/%3E%3Cstop offset='60%25' stop-color='%231D4ED8'/%3E%3Cstop offset='100%25' stop-color='%2338BDF8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z' fill='%23F8FBFF'/%3E%3C/svg%3E">
+  <link rel="alternate" type="application/atom+xml" title="AI Engineer Digest Atom Feed" href="../../feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+  <a class="skip-link visually-hidden" href="#main-content">Skip to main content</a>
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="brand-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#07142B"/>
+            <stop offset="55%" stop-color="#1D4ED8"/>
+            <stop offset="100%" stop-color="#38BDF8"/>
+          </linearGradient>
+        </defs>
+        <rect width="32" height="32" rx="9" fill="url(#brand-grad)"/>
+        <path d="M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z" fill="#F8FBFF"/>
+        <circle cx="16" cy="22.8" r="2" fill="#93C5FD"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-title">AI Engineer Digest</span>
+        <span class="brand-sub">@aiDotEngineer</span>
+      </span>
+    </a>
+    <nav class="header-nav" aria-label="Primary">
+      <a class="nav-link" href="../../index.html">Overview</a>
+      <a class="nav-link" href="../../reflections/index.html">Monthly Reflection</a>
+      <a class="nav-link" href="../../how-it-works/index.html">How It Works</a>
+      <a class="nav-link" href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a class="nav-link" href="../../feed.xml">RSS</a>
+      <a class="nav-link" href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme">
+        <span class="icon-to-dark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span>Dark</span>
+        </span>
+        <span class="icon-to-light">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <span>Light</span>
+        </span>
+      </button>
+    </nav>
+  </div>
+</header>
+  <main id="main-content" class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumbs" id="top">
+  <ol>
+    <li><a href="../../index.html">Overview</a></li>
+    <li><a href="../../index.html#week-2026-W45">Week of Nov 02 – Nov 08, 2026</a></li>
+    <li><a href="#top" aria-current="page">2026-11-03</a></li>
+  </ol>
+</nav>
+
+<section class="article-hero-bento">
+  <header class="bento-card bento-card--ice article-header-card reveal-card" style="--reveal-delay: 0ms;">
+    <div>
+      <span class="hero-kicker">AI Engineer · 2026-11-03</span>
+      <h1>Your AI Agents Shouldn&#x27;t Care Where They Run - Nikhil Harithas, Factory</h1>
+    </div>
+    <div class="article-meta">
+      <span>3 min read</span>
+      <span>Speakers: Nikhil Harithas (Lead for Developer Engineering, Factory)</span>
+    </div>
+    <div class="card-tags"><span class="mini-tag">#agents</span><span class="mini-tag">#compute-abstraction</span><span class="mini-tag">#enterprise-ai</span><span class="mini-tag">#infrastructure</span><span class="mini-tag">#security</span></div>
+    <div class="article-actions">
+      <a class="btn btn-primary" href="https://www.youtube.com/watch?v=XIHZpZtYCzo" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+      <a class="btn btn-secondary" href="https://github.com/eitri-edd/ai-engineer/blob/main/2026-11-03/your-ai-agents-shouldn-t-care-where-they-run-nikhil-harithas-factory.md" target="_blank" rel="noopener noreferrer">Source Markdown</a>
+    </div>
+  </header>
+
+  <div class="bento-card bento-card--navy article-media-card reveal-card" style="--reveal-delay: 70ms;">
+    <a class="video-hero" href="https://www.youtube.com/watch?v=XIHZpZtYCzo" target="_blank" rel="noopener noreferrer">
+      <img src="https://i.ytimg.com/vi/XIHZpZtYCzo/hqdefault.jpg" alt="Your AI Agents Shouldn&#x27;t Care Where They Run - Nikhil Harithas, Factory" width="960" height="540" fetchpriority="high" decoding="async">
+      <div class="optical-frame" aria-hidden="true"></div>
+      <span class="play-pill">▶ Watch full talk</span>
+    </a>
+    <div class="media-telemetry">
+      <span>4 key insights</span>
+      <span>7 concepts &amp; tools</span>
+    </div>
+  </div>
+</section>
+
+<div class="article-shell">
+  <div>
+    <article class="prose-card">
+      <div class="prose">
+        <h2 id="tldr">TL;DR</h2>
+<p>Factory addresses enterprise constraints for autonomous agents by introducing an 'Open Computer' abstraction layer. This architecture decouples agent execution from infrastructure, allowing agents to run within a customer's VPC while maintaining full control over compute lifecycle, identity, and security.</p>
+<h2 id="key-learning-points">Key Learning Points</h2>
+<h3 id="1-decoupling-control-plane-from-compute-plane-0515">1. Decoupling Control Plane from Compute Plane <code>[05:15]</code></h3>
+<p>To satisfy strict enterprise security requirements (like those at Blackstone), the architecture separates the agent's control plane (where logic resides) from the compute plane (where the agent executes). By using a relay and compute gateway, agents run exclusively within a customer's VPC, ensuring no inward ingress connections are required.</p>
+<h3 id="2-egress-only-communication-patterns-0715">2. Egress-Only Communication Patterns <code>[07:15]</code></h3>
+<p>To bypass strict enterprise firewall restrictions, the agent daemon establishes an outbound-only WebSocket connection to a relay. This design avoids the need for opening inbound ports in the customer's VPC, significantly reducing security friction during the procurement and deployment process.</p>
+<h3 id="3-abstracting-compute-lifecycle-with-drivers-0930">3. Abstracting Compute Lifecycle with Drivers <code>[09:30]</code></h3>
+<p>The 'Open Computer' project uses a driver-based architecture to standardize compute operations like start, pause, resume, and destroy. By defining a common spec, the system can seamlessly switch between EC2, Kubernetes, or microVM providers without changing the underlying agent logic.</p>
+<h3 id="4-snapshotting-and-forking-for-multi-day-missions-1120">4. Snapshotting and Forking for Multi-Day Missions <code>[11:20]</code></h3>
+<p>Long-running autonomous agents often exceed provider-specific timeouts (e.g., microVM session caps). Snapshotting state allows the system to persist the agent's memory and environment, enabling it to resume or fork into sub-tasks, which is essential for multi-day mission-based engineering workflows.</p>
+<h3 id="5-moving-beyond-temporary-identity-delegation-0345">5. Moving Beyond Temporary Identity Delegation <code>[03:45]</code></h3>
+<p>The speaker argues that relying on user-impersonation tokens for agents is a temporary, unsustainable pattern. Instead, agents should be treated as formal, non-deterministic applications with their own scoped identities and compute environments managed via standardized infrastructure code.</p>
+<h2 id="technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</h2>
+<ul>
+<li>Open Computer (Project)</li>
+<li>Factory (Company)</li>
+<li>Droid (Agent)</li>
+<li>AWS EC2</li>
+<li>Kubernetes</li>
+<li>WebSockets</li>
+<li>AWS Bedrock</li>
+</ul>
+<h2 id="key-timestamps">Key Timestamps</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th scope="col">Timestamp</th>
+<th scope="col">Topic</th>
+<th scope="col">Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>02:15</code></td>
+<td><strong>The Enterprise Problem</strong></td>
+<td>Outlines the constraints of large financial institutions regarding agent compute and data security.</td>
+</tr>
+<tr>
+<td><code>05:15</code></td>
+<td><strong>The Architecture Pattern</strong></td>
+<td>Explains the relationship between the compute gateway, relay, and the customer-hosted sandbox.</td>
+</tr>
+<tr>
+<td><code>07:15</code></td>
+<td><strong>Egress-Only Networking</strong></td>
+<td>Details why the egress-only approach is critical for enterprise security compliance.</td>
+</tr>
+<tr>
+<td><code>09:30</code></td>
+<td><strong>Driver-based Abstractions</strong></td>
+<td>Discusses how to implement drivers to normalize different compute environments.</td>
+</tr>
+<tr>
+<td><code>11:20</code></td>
+<td><strong>State Persistence</strong></td>
+<td>Covers snapshotting and forking to handle long-running agent missions.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</h2>
+<ul>
+<li>Implement an egress-only communication model (outbound WebSockets) to bypass firewall hurdles in enterprise environments.</li>
+<li>Adopt a driver-based architecture for your compute layer to ensure your agent stack remains platform-agnostic (K8s/EC2/GCloud).</li>
+<li>Treat agents as persistent applications with their own lifecycle rather than ad-hoc scripts using user-borrowed identity.</li>
+<li>Develop snapshotting mechanisms for agent state to support long-duration tasks and handle infrastructure-enforced session timeouts.</li>
+</ul>
+<h2 id="transcript-review-notes">Transcript Review Notes</h2>
+<p>This is a technical talk summarizing field experience from deploying autonomous coding agents in highly regulated environments. It focuses on infrastructure architecture and lifecycle management rather than model performance.</p>
+      </div>
+    </article>
+    <nav class="pager" aria-label="Adjacent summaries"><a class="pager-link" href="../../2026-11-03/make-your-ai-agents-predictable-with-graph-engineering-zachary-blumenfeld-neo4j/index.html">
+  <span class="pager-label">← Newer talk (2026-11-03)</span>
+  <span class="pager-title">Make Your AI Agents Predictable With Graph Engineering - Zachary Blumenfeld, Neo4j</span>
+</a><a class="pager-link" href="../../2026-11-03/better-search-took-this-ai-agent-from-36-to-98-accuracy-aamir-shakir-mixedbread/index.html">
+  <span class="pager-label">Older talk (2026-11-03) →</span>
+  <span class="pager-title">Better Search Took This AI Agent From 36% to 98% Accuracy - Aamir Shakir, Mixedbread</span>
+</a></nav>
+  </div>
+
+  <aside class="article-aside" aria-label="Talk navigation">
+    <nav class="aside-card aside-card--ice" aria-label="On this page">
+      <h2>On This Page</h2>
+      <ul class="toc-list">
+        <li><a href="#tldr">TL;DR</a></li><li><a href="#key-learning-points">Key Learning Points</a></li><li><a href="#technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</a></li><li><a href="#key-timestamps">Key Timestamps</a></li><li><a href="#actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</a></li><li><a href="#transcript-review-notes">Transcript Review Notes</a></li>
+      </ul>
+    </nav>
+    <div class="aside-card aside-card--navy">
+  <h2>Stack &amp; Concepts</h2>
+  <div class="card-tags"><span class="mini-tag">Open Computer (Project)</span><span class="mini-tag">Factory (Company)</span><span class="mini-tag">Droid (Agent)</span><span class="mini-tag">AWS EC2</span><span class="mini-tag">Kubernetes</span><span class="mini-tag">WebSockets</span><span class="mini-tag">AWS Bedrock</span></div>
+</div>
+    <div class="aside-card aside-card--ice">
+      <h2>At a Glance</h2>
+      <div class="aside-metrics">
+        <div class="aside-metric-item">
+          <span class="aside-metric-val">04</span>
+          <span class="aside-metric-lbl">Insights</span>
+        </div>
+        <div class="aside-metric-item">
+          <span class="aside-metric-val">03m</span>
+          <span class="aside-metric-lbl">Read Time</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Engineering notes from <a href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">@aiDotEngineer</a> talks.</span>
+      <span><a href="../../reflections/index.html">Monthly Reflection</a> · <a href="../../how-it-works/index.html">How it works</a> · <a href="../../feed.xml">RSS</a> · <a href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

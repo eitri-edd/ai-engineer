@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+try {
+  var saved = localStorage.getItem("color-scheme");
+  if (saved === "light" || saved === "dark") {
+    document.querySelector('meta[name="color-scheme"]').content = saved;
+  }
+} catch (e) {}
+</script>
+  <title>Your Coding Agent Can&#x27;t Undo Its Own Mistakes - Tanmay Sah &amp; Dolly Sah — AI Engineer Digest</title>
+  <meta name="description" content="Coding agents frequently fail to recover from runtime errors because they lack mechanisms to reverse state changes outside of git. This talk introduces UndoBench and EvoUndo to demonstrate that agent capability improvements often introduce recovery defects, necessitating state-witnessing and formal verification to achieve reliable autonomy.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%2307142B'/%3E%3Cstop offset='60%25' stop-color='%231D4ED8'/%3E%3Cstop offset='100%25' stop-color='%2338BDF8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z' fill='%23F8FBFF'/%3E%3C/svg%3E">
+  <link rel="alternate" type="application/atom+xml" title="AI Engineer Digest Atom Feed" href="../../feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+  <a class="skip-link visually-hidden" href="#main-content">Skip to main content</a>
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="brand-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#07142B"/>
+            <stop offset="55%" stop-color="#1D4ED8"/>
+            <stop offset="100%" stop-color="#38BDF8"/>
+          </linearGradient>
+        </defs>
+        <rect width="32" height="32" rx="9" fill="url(#brand-grad)"/>
+        <path d="M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z" fill="#F8FBFF"/>
+        <circle cx="16" cy="22.8" r="2" fill="#93C5FD"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-title">AI Engineer Digest</span>
+        <span class="brand-sub">@aiDotEngineer</span>
+      </span>
+    </a>
+    <nav class="header-nav" aria-label="Primary">
+      <a class="nav-link" href="../../index.html">Overview</a>
+      <a class="nav-link" href="../../reflections/index.html">Monthly Reflection</a>
+      <a class="nav-link" href="../../how-it-works/index.html">How It Works</a>
+      <a class="nav-link" href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a class="nav-link" href="../../feed.xml">RSS</a>
+      <a class="nav-link" href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme">
+        <span class="icon-to-dark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span>Dark</span>
+        </span>
+        <span class="icon-to-light">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <span>Light</span>
+        </span>
+      </button>
+    </nav>
+  </div>
+</header>
+  <main id="main-content" class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumbs" id="top">
+  <ol>
+    <li><a href="../../index.html">Overview</a></li>
+    <li><a href="../../index.html#week-2026-W45">Week of Nov 02 – Nov 08, 2026</a></li>
+    <li><a href="#top" aria-current="page">2026-11-08</a></li>
+  </ol>
+</nav>
+
+<section class="article-hero-bento">
+  <header class="bento-card bento-card--ice article-header-card reveal-card" style="--reveal-delay: 0ms;">
+    <div>
+      <span class="hero-kicker">AI Engineer · 2026-11-08</span>
+      <h1>Your Coding Agent Can&#x27;t Undo Its Own Mistakes - Tanmay Sah &amp; Dolly Sah</h1>
+    </div>
+    <div class="article-meta">
+      <span>3 min read</span>
+      <span>Speakers: Tanmay Sah, Dolly Sah</span>
+    </div>
+    <div class="card-tags"><span class="mini-tag">#coding-agents</span><span class="mini-tag">#evals</span><span class="mini-tag">#fault-tolerance</span><span class="mini-tag">#observability</span><span class="mini-tag">#reliability</span></div>
+    <div class="article-actions">
+      <a class="btn btn-primary" href="https://www.youtube.com/watch?v=BT1Mo-fD-g0" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+      <a class="btn btn-secondary" href="https://github.com/eitri-edd/ai-engineer/blob/main/2026-11-08/your-coding-agent-can-t-undo-its-own-mistakes-tanmay-sah-dolly-sah.md" target="_blank" rel="noopener noreferrer">Source Markdown</a>
+    </div>
+  </header>
+
+  <div class="bento-card bento-card--navy article-media-card reveal-card" style="--reveal-delay: 70ms;">
+    <a class="video-hero" href="https://www.youtube.com/watch?v=BT1Mo-fD-g0" target="_blank" rel="noopener noreferrer">
+      <img src="https://i.ytimg.com/vi/BT1Mo-fD-g0/hqdefault.jpg" alt="Your Coding Agent Can&#x27;t Undo Its Own Mistakes - Tanmay Sah &amp; Dolly Sah" width="960" height="540" fetchpriority="high" decoding="async">
+      <div class="optical-frame" aria-hidden="true"></div>
+      <span class="play-pill">▶ Watch full talk</span>
+    </a>
+    <div class="media-telemetry">
+      <span>4 key insights</span>
+      <span>6 concepts &amp; tools</span>
+    </div>
+  </div>
+</section>
+
+<div class="article-shell">
+  <div>
+    <article class="prose-card">
+      <div class="prose">
+        <h2 id="tldr">TL;DR</h2>
+<p>Coding agents frequently fail to recover from runtime errors because they lack mechanisms to reverse state changes outside of git. This talk introduces UndoBench and EvoUndo to demonstrate that agent capability improvements often introduce recovery defects, necessitating state-witnessing and formal verification to achieve reliable autonomy.</p>
+<h2 id="key-learning-points">Key Learning Points</h2>
+<h3 id="1-success-in-execution-does-not-imply-successful-recovery-0131">1. Success in execution does not imply successful recovery <code>[01:31]</code></h3>
+<p>In experiments with UndoBench, while agents achieved an 84% success rate under normal conditions, only 47% of those successful trials were able to recover when an injected failure occurred. This highlights that recovery is a distinct and significantly harder challenge than task completion.</p>
+<h3 id="2-distinguishing-failed-responses-from-failed-operations-0230">2. Distinguishing failed responses from failed operations <code>[02:30]</code></h3>
+<p>Agents often perform 'naive retries' after receiving a timeout, which can cause duplicate side effects (e.g., creating two tickets instead of one) because the agent cannot distinguish between a dropped response and a failed server-side operation. Proper recovery requires checking the state of the target system before retrying.</p>
+<h3 id="3-the-danger-of-agent-hardness-self-evolution-0524">3. The danger of agent hardness self-evolution <code>[05:24]</code></h3>
+<p>When agents modify their own environment (prompts, tools, middleware, configs) to improve capabilities, they often become less recoverable. Approximately 42% of 'capability improvements' in evaluated tasks contained recovery defects, creating a trade-off between increased performance and system stability.</p>
+<h3 id="4-pre-state-witnessing-for-reliable-rollbacks-0610">4. Pre-state witnessing for reliable rollbacks <code>[06:10]</code></h3>
+<p>Reversing a state change (e.g., changing a 30s timeout back to 30s) requires knowing the original value. EvoUndo captures a 'state witness'—a snapshot of the configuration before mutation—to ensure the agent has the necessary information to restore the system to its prior, known-good state.</p>
+<h3 id="5-decoupling-state-grounding-and-recovery-expressivity-0830">5. Decoupling state grounding and recovery expressivity <code>[08:30]</code></h3>
+<p>Recovery failure often stems from two bottlenecks: lack of state grounding (the agent doesn't know the original state) and limited recovery expressivity (the agent lacks the tools to reverse specific actions). Providing precise state data improved recovery from 0% to 79%, while richer recovery operations pushed that success significantly higher.</p>
+<h3 id="6-formalizing-the-recovery-aware-admission-cycle-1030">6. Formalizing the recovery-aware admission cycle <code>[10:30]</code></h3>
+<p>The EvoUndo algorithm mandates that before a self-evolution mutation is admitted, an independent verifier must confirm that the original state can be restored if the change fails. Recovery becomes a prerequisite for admission, shifting the paradigm from 'fix it later' to 'recoverability-first development'.</p>
+<h2 id="technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</h2>
+<ul>
+<li>UndoBench</li>
+<li>EvoUndo</li>
+<li>Git</li>
+<li>Autonomous Coding Agents</li>
+<li>State-witnessing</li>
+<li>Formal Verification</li>
+</ul>
+<h2 id="key-timestamps">Key Timestamps</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th scope="col">Timestamp</th>
+<th scope="col">Topic</th>
+<th scope="col">Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>01:21</code></td>
+<td><strong>Introducing UndoBench</strong></td>
+<td>Overview of the research benchmark used to test agent ability to recover from failures.</td>
+</tr>
+<tr>
+<td><code>02:22</code></td>
+<td><strong>The Failure Scenario</strong></td>
+<td>Explanation of how timeouts lead to duplicate side effects in external API calls.</td>
+</tr>
+<tr>
+<td><code>04:41</code></td>
+<td><strong>Limitations of Git for Undo</strong></td>
+<td>Discussion on why git-based rollbacks fail for runtime configurations and external side effects.</td>
+</tr>
+<tr>
+<td><code>06:30</code></td>
+<td><strong>The EvoUndo Algorithm</strong></td>
+<td>Step-by-step walkthrough of capturing state witnesses and using independent verifiers.</td>
+</tr>
+<tr>
+<td><code>14:10</code></td>
+<td><strong>When to Retrying vs. Compensate</strong></td>
+<td>Framework for choosing between simple retries, compensation actions, or escalation.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</h2>
+<ul>
+<li>Implement state witnesses by recording configurations or system states before applying autonomous modifications.</li>
+<li>Introduce a decoupling layer between 'execution' and 'recovery' tools to allow agents to perform specific compensation tasks.</li>
+<li>Use independent verification steps to validate the effectiveness of recovery actions, not just the success of the original command.</li>
+<li>Treat recovery as an admission criterion for autonomous agent updates to prevent system rot during self-evolution.</li>
+</ul>
+<h2 id="transcript-review-notes">Transcript Review Notes</h2>
+<p>Technical research presentation detailing methodology and experimental results for improving AI agent reliability through recovery-aware design.</p>
+      </div>
+    </article>
+    <nav class="pager" aria-label="Adjacent summaries"><a class="pager-link" href="../../2026-11-08/how-financial-planners-with-zero-coding-experience-built-their-own-agents-matt/index.html">
+  <span class="pager-label">← Newer talk (2026-11-08)</span>
+  <span class="pager-title">How Financial Planners With Zero Coding Experience Built Their Own Agents - Matt Ragone, Range</span>
+</a><a class="pager-link" href="../../2026-11-08/your-company-has-no-model-of-itself-agents-can-build-one-joao-wenzel-citadel/index.html">
+  <span class="pager-label">Older talk (2026-11-08) →</span>
+  <span class="pager-title">Your Company Has No Model of Itself. Agents Can Build One - Joao Wenzel, Citadel Securities</span>
+</a></nav>
+  </div>
+
+  <aside class="article-aside" aria-label="Talk navigation">
+    <nav class="aside-card aside-card--ice" aria-label="On this page">
+      <h2>On This Page</h2>
+      <ul class="toc-list">
+        <li><a href="#tldr">TL;DR</a></li><li><a href="#key-learning-points">Key Learning Points</a></li><li><a href="#technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</a></li><li><a href="#key-timestamps">Key Timestamps</a></li><li><a href="#actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</a></li><li><a href="#transcript-review-notes">Transcript Review Notes</a></li>
+      </ul>
+    </nav>
+    <div class="aside-card aside-card--navy">
+  <h2>Stack &amp; Concepts</h2>
+  <div class="card-tags"><span class="mini-tag">UndoBench</span><span class="mini-tag">EvoUndo</span><span class="mini-tag">Git</span><span class="mini-tag">Autonomous Coding Agents</span><span class="mini-tag">State-witnessing</span><span class="mini-tag">Formal Verification</span></div>
+</div>
+    <div class="aside-card aside-card--ice">
+      <h2>At a Glance</h2>
+      <div class="aside-metrics">
+        <div class="aside-metric-item">
+          <span class="aside-metric-val">04</span>
+          <span class="aside-metric-lbl">Insights</span>
+        </div>
+        <div class="aside-metric-item">
+          <span class="aside-metric-val">03m</span>
+          <span class="aside-metric-lbl">Read Time</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Engineering notes from <a href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">@aiDotEngineer</a> talks.</span>
+      <span><a href="../../reflections/index.html">Monthly Reflection</a> · <a href="../../how-it-works/index.html">How it works</a> · <a href="../../feed.xml">RSS</a> · <a href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

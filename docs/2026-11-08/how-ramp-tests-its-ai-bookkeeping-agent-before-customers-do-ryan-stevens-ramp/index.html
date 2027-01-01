@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+try {
+  var saved = localStorage.getItem("color-scheme");
+  if (saved === "light" || saved === "dark") {
+    document.querySelector('meta[name="color-scheme"]').content = saved;
+  }
+} catch (e) {}
+</script>
+  <title>How Ramp Tests Its AI Bookkeeping Agent Before Customers Do - Ryan Stevens, Ramp — AI Engineer Digest</title>
+  <meta name="description" content="Building robust AI agents requires treating evaluation as a rigorous software engineering process, moving beyond simple prompt engineering to building synthetic &#x27;worlds&#x27; and datasets. Ramp uses these stable environments to run backtests, perform skill ablation, and test memory systems, ensuring agent reliability in complex domains like accounting.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%2307142B'/%3E%3Cstop offset='60%25' stop-color='%231D4ED8'/%3E%3Cstop offset='100%25' stop-color='%2338BDF8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z' fill='%23F8FBFF'/%3E%3C/svg%3E">
+  <link rel="alternate" type="application/atom+xml" title="AI Engineer Digest Atom Feed" href="../../feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+  <a class="skip-link visually-hidden" href="#main-content">Skip to main content</a>
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="brand-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#07142B"/>
+            <stop offset="55%" stop-color="#1D4ED8"/>
+            <stop offset="100%" stop-color="#38BDF8"/>
+          </linearGradient>
+        </defs>
+        <rect width="32" height="32" rx="9" fill="url(#brand-grad)"/>
+        <path d="M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z" fill="#F8FBFF"/>
+        <circle cx="16" cy="22.8" r="2" fill="#93C5FD"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-title">AI Engineer Digest</span>
+        <span class="brand-sub">@aiDotEngineer</span>
+      </span>
+    </a>
+    <nav class="header-nav" aria-label="Primary">
+      <a class="nav-link" href="../../index.html">Overview</a>
+      <a class="nav-link" href="../../reflections/index.html">Monthly Reflection</a>
+      <a class="nav-link" href="../../how-it-works/index.html">How It Works</a>
+      <a class="nav-link" href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a class="nav-link" href="../../feed.xml">RSS</a>
+      <a class="nav-link" href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme">
+        <span class="icon-to-dark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span>Dark</span>
+        </span>
+        <span class="icon-to-light">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <span>Light</span>
+        </span>
+      </button>
+    </nav>
+  </div>
+</header>
+  <main id="main-content" class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumbs" id="top">
+  <ol>
+    <li><a href="../../index.html">Overview</a></li>
+    <li><a href="../../index.html#week-2026-W45">Week of Nov 02 – Nov 08, 2026</a></li>
+    <li><a href="#top" aria-current="page">2026-11-08</a></li>
+  </ol>
+</nav>
+
+<section class="article-hero-bento">
+  <header class="bento-card bento-card--ice article-header-card reveal-card" style="--reveal-delay: 0ms;">
+    <div>
+      <span class="hero-kicker">AI Engineer · 2026-11-08</span>
+      <h1>How Ramp Tests Its AI Bookkeeping Agent Before Customers Do - Ryan Stevens, Ramp</h1>
+    </div>
+    <div class="article-meta">
+      <span>3 min read</span>
+      <span>Speakers: Ryan Stevens (Applied Science Lead, Ramp)</span>
+    </div>
+    <div class="card-tags"><span class="mini-tag">#agents</span><span class="mini-tag">#benchmarking</span><span class="mini-tag">#evals</span><span class="mini-tag">#ml-engineering</span><span class="mini-tag">#synthetic-data</span></div>
+    <div class="article-actions">
+      <a class="btn btn-primary" href="https://www.youtube.com/watch?v=WJTQBENv0KI" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+      <a class="btn btn-secondary" href="https://github.com/eitri-edd/ai-engineer/blob/main/2026-11-08/how-ramp-tests-its-ai-bookkeeping-agent-before-customers-do-ryan-stevens-ramp.md" target="_blank" rel="noopener noreferrer">Source Markdown</a>
+    </div>
+  </header>
+
+  <div class="bento-card bento-card--navy article-media-card reveal-card" style="--reveal-delay: 70ms;">
+    <a class="video-hero" href="https://www.youtube.com/watch?v=WJTQBENv0KI" target="_blank" rel="noopener noreferrer">
+      <img src="https://i.ytimg.com/vi/WJTQBENv0KI/hqdefault.jpg" alt="How Ramp Tests Its AI Bookkeeping Agent Before Customers Do - Ryan Stevens, Ramp" width="960" height="540" fetchpriority="high" decoding="async">
+      <div class="optical-frame" aria-hidden="true"></div>
+      <span class="play-pill">▶ Watch full talk</span>
+    </a>
+    <div class="media-telemetry">
+      <span>4 key insights</span>
+      <span>6 concepts &amp; tools</span>
+    </div>
+  </div>
+</section>
+
+<div class="article-shell">
+  <div>
+    <article class="prose-card">
+      <div class="prose">
+        <h2 id="tldr">TL;DR</h2>
+<p>Building robust AI agents requires treating evaluation as a rigorous software engineering process, moving beyond simple prompt engineering to building synthetic 'worlds' and datasets. Ramp uses these stable environments to run backtests, perform skill ablation, and test memory systems, ensuring agent reliability in complex domains like accounting.</p>
+<h2 id="key-learning-points">Key Learning Points</h2>
+<h3 id="1-define-task-success-through-granular-benchmarking-0215">1. Define Task Success Through Granular Benchmarking <code>[02:15]</code></h3>
+<p>Before coding an agent, break down a professional process (like bookkeeping) into specific, discrete tasks. Define success criteria (10-20 per task) rather than just evaluating the end result, as this allows for partial credit metrics and clearer diagnostic feedback.</p>
+<h3 id="2-simulate-worlds-with-synthetic-data-0615">2. Simulate Worlds with Synthetic Data <code>[06:15]</code></h3>
+<p>In the absence of production data, use synthetic businesses with full ERP, vendor, and customer datasets. This allows you to create controlled 'worlds' where the agent's performance can be backtested consistently over time without user-driven noise.</p>
+<h3 id="3-adopt-pass-at-k-for-critical-workflows-1030">3. Adopt Pass-at-K for Critical Workflows <code>[10:30]</code></h3>
+<p>While accuracy tracks partial success, use Pass-at-K for high-stakes domains like financial reconciliation where partial correctness is functionally equivalent to failure. Pass-at-K provides an all-or-nothing metric essential for building trust in automated systems.</p>
+<h3 id="4-conduct-skill-ablation-to-optimize-context-1320">4. Conduct Skill Ablation to Optimize Context <code>[13:20]</code></h3>
+<p>Similar to feature selection in traditional machine learning, prune the agent's available skills and tools to identify which contribute to performance versus those that just waste context window space. This systematic removal helps refine agent efficiency and reduce latency.</p>
+<h3 id="5-role-forward-testing-for-memory-systems-1415">5. Role-Forward Testing for Memory Systems <code>[14:15]</code></h3>
+<p>Evaluate memory systems by running consecutive tasks where the agent must read from and write to a persistent store. 'Role-forward' testing verifies if the agent effectively persists learned rules and behaviors from a previous period into the next, which is crucial for long-term agent utility.</p>
+<h2 id="technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</h2>
+<ul>
+<li>Ramp</li>
+<li>Mcor</li>
+<li>Pass-at-K</li>
+<li>Skill Ablation</li>
+<li>Role-Forward Worlds</li>
+<li>Synthetic Data Generation</li>
+</ul>
+<h2 id="key-timestamps">Key Timestamps</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th scope="col">Timestamp</th>
+<th scope="col">Topic</th>
+<th scope="col">Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>02:15</code></td>
+<td><strong>Process Decomposition</strong></td>
+<td>Breaking down the bookkeeping job into discrete, measurable tasks like reconciliation and variance analysis.</td>
+</tr>
+<tr>
+<td><code>06:40</code></td>
+<td><strong>Synthetic Environments</strong></td>
+<td>Creating 'worlds' with complete synthetic data to facilitate rigorous, repeatable offline evaluation.</td>
+</tr>
+<tr>
+<td><code>11:45</code></td>
+<td><strong>Error Analysis</strong></td>
+<td>Categorizing model failures into reasoning, data gathering, or instruction following to target optimizations.</td>
+</tr>
+<tr>
+<td><code>13:20</code></td>
+<td><strong>Skill Ablation</strong></td>
+<td>Using ablation to determine the incremental value of specific skills in the agent’s repertoire.</td>
+</tr>
+<tr>
+<td><code>14:15</code></td>
+<td><strong>Memory Evaluation</strong></td>
+<td>Measuring the effectiveness of persistent memory by testing the agent across multiple time-bound tasks.</td>
+</tr>
+<tr>
+<td><code>15:45</code></td>
+<td><strong>Regression Testing</strong></td>
+<td>Implementing automated background evaluation pipelines to detect performance regressions in CI/CD.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</h2>
+<ul>
+<li>Do not trust raw model performance; build synthetic datasets that mirror your production data to establish a stable ground truth.</li>
+<li>Prioritize building an evaluation platform that runs recurring regression tests rather than relying solely on gated CI/CD checks.</li>
+<li>Avoid the trap of 'auto-researching' agents; focus on manual, principled optimization based on concrete evaluation data.</li>
+<li>Test your agent's memory systems by simulating multi-session state changes to ensure persistence logic actually works.</li>
+</ul>
+<h2 id="transcript-review-notes">Transcript Review Notes</h2>
+<p>This is a tactical, engineering-focused talk by the Applied Science lead at Ramp. It emphasizes the maturity required for production-grade AI agents, focusing on rigorous testing, synthetic data, and performance monitoring.</p>
+      </div>
+    </article>
+    <nav class="pager" aria-label="Adjacent summaries"><a class="pager-link" href="../../2026-11-08/what-ai-coding-leaders-do-differently-martin-harrysson-shilpa-khatana-prakhar/index.html">
+  <span class="pager-label">← Newer talk (2026-11-08)</span>
+  <span class="pager-title">What AI Coding Leaders Do Differently - Martin Harrysson, Shilpa Khatana &amp; Prakhar Dixit, McKinsey</span>
+</a><a class="pager-link" href="../../2026-11-08/claude-code-looked-right-but-missed-800k-natalia-connolly-kevin-madura/index.html">
+  <span class="pager-label">Older talk (2026-11-08) →</span>
+  <span class="pager-title">Claude Code Looked Right but Missed $800K - Natalia Connolly &amp; Kevin Madura, AlixPartners</span>
+</a></nav>
+  </div>
+
+  <aside class="article-aside" aria-label="Talk navigation">
+    <nav class="aside-card aside-card--ice" aria-label="On this page">
+      <h2>On This Page</h2>
+      <ul class="toc-list">
+        <li><a href="#tldr">TL;DR</a></li><li><a href="#key-learning-points">Key Learning Points</a></li><li><a href="#technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</a></li><li><a href="#key-timestamps">Key Timestamps</a></li><li><a href="#actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</a></li><li><a href="#transcript-review-notes">Transcript Review Notes</a></li>
+      </ul>
+    </nav>
+    <div class="aside-card aside-card--navy">
+  <h2>Stack &amp; Concepts</h2>
+  <div class="card-tags"><span class="mini-tag">Ramp</span><span class="mini-tag">Mcor</span><span class="mini-tag">Pass-at-K</span><span class="mini-tag">Skill Ablation</span><span class="mini-tag">Role-Forward Worlds</span><span class="mini-tag">Synthetic Data Generation</span></div>
+</div>
+    <div class="aside-card aside-card--ice">
+      <h2>At a Glance</h2>
+      <div class="aside-metrics">
+        <div class="aside-metric-item">
+          <span class="aside-metric-val">04</span>
+          <span class="aside-metric-lbl">Insights</span>
+        </div>
+        <div class="aside-metric-item">
+          <span class="aside-metric-val">03m</span>
+          <span class="aside-metric-lbl">Read Time</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Engineering notes from <a href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">@aiDotEngineer</a> talks.</span>
+      <span><a href="../../reflections/index.html">Monthly Reflection</a> · <a href="../../how-it-works/index.html">How it works</a> · <a href="../../feed.xml">RSS</a> · <a href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

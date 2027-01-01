@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+try {
+  var saved = localStorage.getItem("color-scheme");
+  if (saved === "light" || saved === "dark") {
+    document.querySelector('meta[name="color-scheme"]').content = saved;
+  }
+} catch (e) {}
+</script>
+  <title>How One Founder Manages 20 AI Coding Agents at Once - Ryan Carson, Untangle — AI Engineer Digest</title>
+  <meta name="description" content="Untangle manages software development by abstracting human-agent interaction into a hierarchical structure where &#x27;manager agents&#x27; oversee groups of &#x27;builder agents&#x27; using a ticket-first workflow. This approach emphasizes human supervision through video verification of PRs and replaces traditional hiring with agent-based performance evaluations.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%2307142B'/%3E%3Cstop offset='60%25' stop-color='%231D4ED8'/%3E%3Cstop offset='100%25' stop-color='%2338BDF8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z' fill='%23F8FBFF'/%3E%3C/svg%3E">
+  <link rel="alternate" type="application/atom+xml" title="AI Engineer Digest Atom Feed" href="../../feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+  <a class="skip-link visually-hidden" href="#main-content">Skip to main content</a>
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="brand-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#07142B"/>
+            <stop offset="55%" stop-color="#1D4ED8"/>
+            <stop offset="100%" stop-color="#38BDF8"/>
+          </linearGradient>
+        </defs>
+        <rect width="32" height="32" rx="9" fill="url(#brand-grad)"/>
+        <path d="M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z" fill="#F8FBFF"/>
+        <circle cx="16" cy="22.8" r="2" fill="#93C5FD"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-title">AI Engineer Digest</span>
+        <span class="brand-sub">@aiDotEngineer</span>
+      </span>
+    </a>
+    <nav class="header-nav" aria-label="Primary">
+      <a class="nav-link" href="../../index.html">Overview</a>
+      <a class="nav-link" href="../../reflections/index.html">Monthly Reflection</a>
+      <a class="nav-link" href="../../how-it-works/index.html">How It Works</a>
+      <a class="nav-link" href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a class="nav-link" href="../../feed.xml">RSS</a>
+      <a class="nav-link" href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme">
+        <span class="icon-to-dark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span>Dark</span>
+        </span>
+        <span class="icon-to-light">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <span>Light</span>
+        </span>
+      </button>
+    </nav>
+  </div>
+</header>
+  <main id="main-content" class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumbs" id="top">
+  <ol>
+    <li><a href="../../index.html">Overview</a></li>
+    <li><a href="../../index.html#week-2026-W46">Week of Nov 09 – Nov 15, 2026</a></li>
+    <li><a href="#top" aria-current="page">2026-11-09</a></li>
+  </ol>
+</nav>
+
+<section class="article-hero-bento">
+  <header class="bento-card bento-card--ice article-header-card reveal-card" style="--reveal-delay: 0ms;">
+    <div>
+      <span class="hero-kicker">AI Engineer · 2026-11-09</span>
+      <h1>How One Founder Manages 20 AI Coding Agents at Once - Ryan Carson, Untangle</h1>
+    </div>
+    <div class="article-meta">
+      <span>3 min read</span>
+      <span>Speakers: Ryan Carson (Founder &amp; CEO, Untangle)</span>
+    </div>
+    <div class="card-tags"><span class="mini-tag">#agentic-workflow</span><span class="mini-tag">#dev-tools</span><span class="mini-tag">#engineering-management</span><span class="mini-tag">#human-in-the-loop</span><span class="mini-tag">#multi-agent-systems</span></div>
+    <div class="article-actions">
+      <a class="btn btn-primary" href="https://www.youtube.com/watch?v=BTtyguoPvBU" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+      <a class="btn btn-secondary" href="https://github.com/eitri-edd/ai-engineer/blob/main/2026-11-09/how-one-founder-manages-20-ai-coding-agents-at-once-ryan-carson-untangle.md" target="_blank" rel="noopener noreferrer">Source Markdown</a>
+    </div>
+  </header>
+
+  <div class="bento-card bento-card--navy article-media-card reveal-card" style="--reveal-delay: 70ms;">
+    <a class="video-hero" href="https://www.youtube.com/watch?v=BTtyguoPvBU" target="_blank" rel="noopener noreferrer">
+      <img src="https://i.ytimg.com/vi/BTtyguoPvBU/hqdefault.jpg" alt="How One Founder Manages 20 AI Coding Agents at Once - Ryan Carson, Untangle" width="960" height="540" fetchpriority="high" decoding="async">
+      <div class="optical-frame" aria-hidden="true"></div>
+      <span class="play-pill">▶ Watch full talk</span>
+    </a>
+    <div class="media-telemetry">
+      <span>4 key insights</span>
+      <span>5 concepts &amp; tools</span>
+    </div>
+  </div>
+</section>
+
+<div class="article-shell">
+  <div>
+    <article class="prose-card">
+      <div class="prose">
+        <h2 id="tldr">TL;DR</h2>
+<p>Untangle manages software development by abstracting human-agent interaction into a hierarchical structure where 'manager agents' oversee groups of 'builder agents' using a ticket-first workflow. This approach emphasizes human supervision through video verification of PRs and replaces traditional hiring with agent-based performance evaluations.</p>
+<h2 id="key-learning-points">Key Learning Points</h2>
+<h3 id="1-hierarchical-agent-management-pattern-0200">1. Hierarchical Agent Management Pattern <code>[02:00]</code></h3>
+<p>Implement a manager agent that oversees 5-25 builder agents. The manager agent pulls tasks from a linear/ticket board and maintains the state, while human supervisors interact primarily with the manager agent to avoid the overhead of individual task tracking.</p>
+<h3 id="2-asynchronous-manager-automations-0420">2. Asynchronous Manager Automations <code>[04:20]</code></h3>
+<p>Don't rely on agent non-determinism. Run a secondary automation script every 15 minutes that forces the manager agent to ingest all child-agent sessions, review progress, and push stalled tasks forward, effectively acting as an automated heartbeat for the org.</p>
+<h3 id="3-video-first-agent-observability-0630">3. Video-First Agent Observability <code>[06:30]</code></h3>
+<p>Require all builder agents to produce a screen-recorded video demonstrating a successful feature build and passing tests. This visual artifact is the primary human-in-the-loop requirement for approving PRs, effectively bridging the gap between agent output and human intent.</p>
+<h3 id="4-agent-to-agent-communication-protocols-0900">4. Agent-to-Agent Communication Protocols <code>[09:00]</code></h3>
+<p>Enable direct messaging between agent sessions to handle task interdependencies. Agents communicate autonomously to resolve blocks without human intervention, which reduces the bottleneck on the human product owner.</p>
+<h3 id="5-the-merge-queue-bottleneck-0950">5. The Merge Queue Bottleneck <code>[09:50]</code></h3>
+<p>Introduce a dedicated 'Merge Queue Manager' agent to coordinate database migrations and concurrent PRs. This prevents race conditions and collisions when multiple agents attempt to commit to the same codebase simultaneously.</p>
+<h3 id="6-agent-centric-hiring-methodology-1120">6. Agent-Centric Hiring Methodology <code>[11:20]</code></h3>
+<p>Eliminate traditional interviews to avoid human bias. Instead, require candidates to submit a 45-minute screen recording of them operating an agent on a codebase, followed by a paid 16-hour project where performance is evaluated by an agent-assisted review.</p>
+<h2 id="technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</h2>
+<ul>
+<li>Devin (AI Software Engineer)</li>
+<li>Cursor</li>
+<li>Linear (Project Management)</li>
+<li>GitHub Merge Queues</li>
+<li>Loom</li>
+</ul>
+<h2 id="key-timestamps">Key Timestamps</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th scope="col">Timestamp</th>
+<th scope="col">Topic</th>
+<th scope="col">Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>02:00</code></td>
+<td><strong>The Agent Org Chart</strong></td>
+<td>Outlines the hierarchy of human managers, manager agents, and child-builder agents.</td>
+</tr>
+<tr>
+<td><code>04:20</code></td>
+<td><strong>Manager Automations</strong></td>
+<td>The necessity of forcing periodic reviews of child agent states to prevent stalls.</td>
+</tr>
+<tr>
+<td><code>06:30</code></td>
+<td><strong>Video Verification</strong></td>
+<td>Why video output is mandatory for human-in-the-loop validation of agent-written code.</td>
+</tr>
+<tr>
+<td><code>09:50</code></td>
+<td><strong>Merge Queue Management</strong></td>
+<td>Strategies for handling collisions and dependencies when multiple agents operate concurrently.</td>
+</tr>
+<tr>
+<td><code>11:20</code></td>
+<td><strong>Agent-Based Hiring</strong></td>
+<td>Moving from human-centric interviews to video-recorded agent operation tests.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</h2>
+<ul>
+<li>Stop coding locally; use cloud-based agent harnesses to enable collaborative, multi-agent workflows.</li>
+<li>Require video documentation for every agent-generated PR to speed up human approval cycles.</li>
+<li>Use a dedicated merge queue manager agent to handle database migrations and concurrent PR collisions.</li>
+<li>Evaluate engineering candidates by reviewing screen-recorded sessions of them operating agents, not by their CV or conversational skills.</li>
+</ul>
+<h2 id="transcript-review-notes">Transcript Review Notes</h2>
+<p>A tactical talk/presentation detailing the operational architecture used at Untangle for managing high-scale AI agent workflows.</p>
+      </div>
+    </article>
+    <nav class="pager" aria-label="Adjacent summaries"><a class="pager-link" href="../../2026-11-09/your-self-hosted-llm-needs-to-say-no-harshul-jain-parv-khatri-audible-sap/index.html">
+  <span class="pager-label">← Newer talk (2026-11-09)</span>
+  <span class="pager-title">Your Self-Hosted LLM Needs to Say No - Harshul Jain &amp; Parv Khatri, Audible &amp; SAP</span>
+</a><a class="pager-link" href="../../2026-11-09/ai-engineer-nyc-2026-closing-remarks-ksenia-se-turing-post-swyx-ai-engineer/index.html">
+  <span class="pager-label">Older talk (2026-11-09) →</span>
+  <span class="pager-title">AI Engineer NYC 2026 Closing Remarks - Ksenia Se, Turing Post &amp; swyx, AI Engineer</span>
+</a></nav>
+  </div>
+
+  <aside class="article-aside" aria-label="Talk navigation">
+    <nav class="aside-card aside-card--ice" aria-label="On this page">
+      <h2>On This Page</h2>
+      <ul class="toc-list">
+        <li><a href="#tldr">TL;DR</a></li><li><a href="#key-learning-points">Key Learning Points</a></li><li><a href="#technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</a></li><li><a href="#key-timestamps">Key Timestamps</a></li><li><a href="#actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</a></li><li><a href="#transcript-review-notes">Transcript Review Notes</a></li>
+      </ul>
+    </nav>
+    <div class="aside-card aside-card--navy">
+  <h2>Stack &amp; Concepts</h2>
+  <div class="card-tags"><span class="mini-tag">Devin (AI Software Engineer)</span><span class="mini-tag">Cursor</span><span class="mini-tag">Linear (Project Management)</span><span class="mini-tag">GitHub Merge Queues</span><span class="mini-tag">Loom</span></div>
+</div>
+    <div class="aside-card aside-card--ice">
+      <h2>At a Glance</h2>
+      <div class="aside-metrics">
+        <div class="aside-metric-item">
+          <span class="aside-metric-val">04</span>
+          <span class="aside-metric-lbl">Insights</span>
+        </div>
+        <div class="aside-metric-item">
+          <span class="aside-metric-val">03m</span>
+          <span class="aside-metric-lbl">Read Time</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Engineering notes from <a href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">@aiDotEngineer</a> talks.</span>
+      <span><a href="../../reflections/index.html">Monthly Reflection</a> · <a href="../../how-it-works/index.html">How it works</a> · <a href="../../feed.xml">RSS</a> · <a href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

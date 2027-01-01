@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+try {
+  var saved = localStorage.getItem("color-scheme");
+  if (saved === "light" || saved === "dark") {
+    document.querySelector('meta[name="color-scheme"]').content = saved;
+  }
+} catch (e) {}
+</script>
+  <title>If Your AI Scores 100%, Your Eval Is Wrong - Ramakrishnan Lokanathan, eslams.com — AI Engineer Digest</title>
+  <meta name="description" content="Evaluation of AI systems is fundamentally a product quality challenge, not just a benchmarking task. The speaker argues that developers must shift from testing static outputs to testing entire workflows against ambitious, failure-prone scenarios to ensure product promises are met in production.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%2307142B'/%3E%3Cstop offset='60%25' stop-color='%231D4ED8'/%3E%3Cstop offset='100%25' stop-color='%2338BDF8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z' fill='%23F8FBFF'/%3E%3C/svg%3E">
+  <link rel="alternate" type="application/atom+xml" title="AI Engineer Digest Atom Feed" href="../../feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+  <a class="skip-link visually-hidden" href="#main-content">Skip to main content</a>
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="brand-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#07142B"/>
+            <stop offset="55%" stop-color="#1D4ED8"/>
+            <stop offset="100%" stop-color="#38BDF8"/>
+          </linearGradient>
+        </defs>
+        <rect width="32" height="32" rx="9" fill="url(#brand-grad)"/>
+        <path d="M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z" fill="#F8FBFF"/>
+        <circle cx="16" cy="22.8" r="2" fill="#93C5FD"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-title">AI Engineer Digest</span>
+        <span class="brand-sub">@aiDotEngineer</span>
+      </span>
+    </a>
+    <nav class="header-nav" aria-label="Primary">
+      <a class="nav-link" href="../../index.html">Overview</a>
+      <a class="nav-link" href="../../reflections/index.html">Monthly Reflection</a>
+      <a class="nav-link" href="../../how-it-works/index.html">How It Works</a>
+      <a class="nav-link" href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a class="nav-link" href="../../feed.xml">RSS</a>
+      <a class="nav-link" href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme">
+        <span class="icon-to-dark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span>Dark</span>
+        </span>
+        <span class="icon-to-light">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <span>Light</span>
+        </span>
+      </button>
+    </nav>
+  </div>
+</header>
+  <main id="main-content" class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumbs" id="top">
+  <ol>
+    <li><a href="../../index.html">Overview</a></li>
+    <li><a href="../../index.html#week-2026-W44">Week of Oct 26 – Nov 01, 2026</a></li>
+    <li><a href="#top" aria-current="page">2026-11-01</a></li>
+  </ol>
+</nav>
+
+<section class="article-hero-bento">
+  <header class="bento-card bento-card--ice article-header-card reveal-card" style="--reveal-delay: 0ms;">
+    <div>
+      <span class="hero-kicker">AI Engineer · 2026-11-01</span>
+      <h1>If Your AI Scores 100%, Your Eval Is Wrong - Ramakrishnan Lokanathan, eslams.com</h1>
+    </div>
+    <div class="article-meta">
+      <span>3 min read</span>
+      <span>Speakers: Ramakrishnan Lokanathan (Independent AI Safety Researcher, Lawrence Berkeley Lab)</span>
+    </div>
+    <div class="card-tags"><span class="mini-tag">#agentic-systems</span><span class="mini-tag">#evals</span><span class="mini-tag">#observability</span><span class="mini-tag">#production-engineering</span><span class="mini-tag">#testing-strategies</span></div>
+    <div class="article-actions">
+      <a class="btn btn-primary" href="https://www.youtube.com/watch?v=7WUzHIF32vA" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+      <a class="btn btn-secondary" href="https://github.com/eitri-edd/ai-engineer/blob/main/2026-11-01/if-your-ai-scores-100-your-eval-is-wrong-ramakrishnan-lokanathan-eslams-com.md" target="_blank" rel="noopener noreferrer">Source Markdown</a>
+    </div>
+  </header>
+
+  <div class="bento-card bento-card--navy article-media-card reveal-card" style="--reveal-delay: 70ms;">
+    <a class="video-hero" href="https://www.youtube.com/watch?v=7WUzHIF32vA" target="_blank" rel="noopener noreferrer">
+      <img src="https://i.ytimg.com/vi/7WUzHIF32vA/hqdefault.jpg" alt="If Your AI Scores 100%, Your Eval Is Wrong - Ramakrishnan Lokanathan, eslams.com" width="960" height="540" fetchpriority="high" decoding="async">
+      <div class="optical-frame" aria-hidden="true"></div>
+      <span class="play-pill">▶ Watch full talk</span>
+    </a>
+    <div class="media-telemetry">
+      <span>4 key insights</span>
+      <span>7 concepts &amp; tools</span>
+    </div>
+  </div>
+</section>
+
+<div class="article-shell">
+  <div>
+    <article class="prose-card">
+      <div class="prose">
+        <h2 id="tldr">TL;DR</h2>
+<p>Evaluation of AI systems is fundamentally a product quality challenge, not just a benchmarking task. The speaker argues that developers must shift from testing static outputs to testing entire workflows against ambitious, failure-prone scenarios to ensure product promises are met in production.</p>
+<h2 id="key-learning-points">Key Learning Points</h2>
+<h3 id="1-avoid-over-optimization-by-raising-the-bar-0610">1. Avoid Over-Optimization by Raising the Bar <code>[06:10]</code></h3>
+<p>If your evaluation harness consistently returns perfect scores (100%), the test is likely too simple or improperly scoped. To build robust production systems, design evals that are more ambitious than current model capabilities to force genuine stress-testing and prevent stagnation.</p>
+<h3 id="2-evaluate-the-workflow-not-just-the-final-output-0640">2. Evaluate the Workflow, Not Just the Final Output <code>[06:40]</code></h3>
+<p>A common failure mode is validating only the input and the final result. In complex agentic systems, you must instrument every step of the workflow—especially tool calls—to verify that intermediate transitions maintain state and logic integrity.</p>
+<h3 id="3-using-games-as-paradigms-for-agentic-reasoning-0910">3. Using Games as Paradigms for Agentic Reasoning <code>[09:10]</code></h3>
+<p>Traditional benchmarks often measure static completion, but agentic tasks require long-chain reasoning and planning. The speaker advocates for using game-playing (e.g., Chess, Go, Poker) to evaluate how agents handle hidden state, collaborative planning, and mistake recovery over time.</p>
+<h3 id="4-regression-testing-for-domain-specific-capabilities-1210">4. Regression Testing for Domain-Specific Capabilities <code>[12:10]</code></h3>
+<p>When upgrading model versions (e.g., Google Assistant to Gemini), regression testing is critical. New, more powerful models may fail on specific, previously functional utility tasks like reminder setting, necessitating a comprehensive suite of known-task tests.</p>
+<h3 id="5-incorporating-real-world-failure-into-evals-1330">5. Incorporating Real-World Failure into Evals <code>[13:30]</code></h3>
+<p>Customer feedback and production errors are the most valuable sources for new test cases. Every reported failure should trigger a workflow to reproduce the issue, isolate whether the fault lies in tool usage or reasoning, and codify the fix into your CI eval pipeline.</p>
+<h2 id="technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</h2>
+<ul>
+<li>eslams</li>
+<li>SWBench</li>
+<li>Humanities Last Exam</li>
+<li>AlphaGo</li>
+<li>GPT-3</li>
+<li>GPT-3.5</li>
+<li>Gemini</li>
+</ul>
+<h2 id="key-timestamps">Key Timestamps</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th scope="col">Timestamp</th>
+<th scope="col">Topic</th>
+<th scope="col">Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>00:12</code></td>
+<td><strong>The Problem with Modern Evals</strong></td>
+<td>Introduction to the concept that evals are frequently over-complicated and misunderstood as a single score rather than a signal.</td>
+</tr>
+<tr>
+<td><code>05:40</code></td>
+<td><strong>First Principles of Evaluation</strong></td>
+<td>Establishing the goal of eval as a means to ensure the product promise matches reality.</td>
+</tr>
+<tr>
+<td><code>08:50</code></td>
+<td><strong>The eslams Framework</strong></td>
+<td>Introduction to using competitive game-playing to measure agentic planning and decision-making.</td>
+</tr>
+<tr>
+<td><code>12:10</code></td>
+<td><strong>Production Regression Pitfalls</strong></td>
+<td>Discussion on how model upgrades can regress core functionalities and the necessity of maintaining past test suites.</td>
+</tr>
+<tr>
+<td><code>13:30</code></td>
+<td><strong>Feedback Loops</strong></td>
+<td>Systematizing the translation of real-world user failures into automated test cases.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</h2>
+<ul>
+<li>Implement automated eval checks into your CI pipeline so that every deployment is validated against a known suite of tasks.</li>
+<li>Do not trust LLMs to evaluate themselves exclusively; maintain a human-in-the-loop audit process for the final 5% of edge cases.</li>
+<li>When a model performs at the 90%+ range, intentionally make the evaluation test harder to force the model to handle more complex scenarios.</li>
+<li>Use tools like 'eslams' to simulate agentic interactions and evaluate reasoning, planning, and state-management under stress.</li>
+</ul>
+<h2 id="transcript-review-notes">Transcript Review Notes</h2>
+<p>Technical talk focusing on a rigorous, first-principles approach to AI evaluation in production environments. The speaker emphasizes shifting from static benchmarks to dynamic, workflow-based testing.</p>
+      </div>
+    </article>
+    <nav class="pager" aria-label="Adjacent summaries"><a class="pager-link" href="../../2026-11-01/most-of-your-docs-readers-are-now-ai-agents-hahnbee-lee-mintlify-lincoln-murr/index.html">
+  <span class="pager-label">← Newer talk (2026-11-01)</span>
+  <span class="pager-title">Most of Your Docs Readers Are Now AI Agents - Hahnbee Lee, Mintlify &amp; Lincoln Murr, Coinbase</span>
+</a></nav>
+  </div>
+
+  <aside class="article-aside" aria-label="Talk navigation">
+    <nav class="aside-card aside-card--ice" aria-label="On this page">
+      <h2>On This Page</h2>
+      <ul class="toc-list">
+        <li><a href="#tldr">TL;DR</a></li><li><a href="#key-learning-points">Key Learning Points</a></li><li><a href="#technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</a></li><li><a href="#key-timestamps">Key Timestamps</a></li><li><a href="#actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</a></li><li><a href="#transcript-review-notes">Transcript Review Notes</a></li>
+      </ul>
+    </nav>
+    <div class="aside-card aside-card--navy">
+  <h2>Stack &amp; Concepts</h2>
+  <div class="card-tags"><span class="mini-tag">eslams</span><span class="mini-tag">SWBench</span><span class="mini-tag">Humanities Last Exam</span><span class="mini-tag">AlphaGo</span><span class="mini-tag">GPT-3</span><span class="mini-tag">GPT-3.5</span><span class="mini-tag">Gemini</span></div>
+</div>
+    <div class="aside-card aside-card--ice">
+      <h2>At a Glance</h2>
+      <div class="aside-metrics">
+        <div class="aside-metric-item">
+          <span class="aside-metric-val">04</span>
+          <span class="aside-metric-lbl">Insights</span>
+        </div>
+        <div class="aside-metric-item">
+          <span class="aside-metric-val">03m</span>
+          <span class="aside-metric-lbl">Read Time</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Engineering notes from <a href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">@aiDotEngineer</a> talks.</span>
+      <span><a href="../../reflections/index.html">Monthly Reflection</a> · <a href="../../how-it-works/index.html">How it works</a> · <a href="../../feed.xml">RSS</a> · <a href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

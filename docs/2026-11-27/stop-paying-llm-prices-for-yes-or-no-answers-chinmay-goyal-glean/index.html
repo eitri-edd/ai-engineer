@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+try {
+  var saved = localStorage.getItem("color-scheme");
+  if (saved === "light" || saved === "dark") {
+    document.querySelector('meta[name="color-scheme"]').content = saved;
+  }
+} catch (e) {}
+</script>
+  <title>Stop Paying LLM Prices for Yes-or-No Answers — Chinmay Goyal, Glean — AI Engineer Digest</title>
+  <meta name="description" content="Glean argues that most AI product steps are bounded decision-making tasks rather than open-ended generation problems. By replacing general-purpose LLMs with lightweight, task-specific decision models (like Jev), engineers can achieve significant latency reductions, cost savings, and higher consistency without the overhead of maintaining fine-tuned models.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%2307142B'/%3E%3Cstop offset='60%25' stop-color='%231D4ED8'/%3E%3Cstop offset='100%25' stop-color='%2338BDF8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z' fill='%23F8FBFF'/%3E%3C/svg%3E">
+  <link rel="alternate" type="application/atom+xml" title="AI Engineer Digest Atom Feed" href="../../feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+  <a class="skip-link visually-hidden" href="#main-content">Skip to main content</a>
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="brand-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#07142B"/>
+            <stop offset="55%" stop-color="#1D4ED8"/>
+            <stop offset="100%" stop-color="#38BDF8"/>
+          </linearGradient>
+        </defs>
+        <rect width="32" height="32" rx="9" fill="url(#brand-grad)"/>
+        <path d="M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z" fill="#F8FBFF"/>
+        <circle cx="16" cy="22.8" r="2" fill="#93C5FD"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-title">AI Engineer Digest</span>
+        <span class="brand-sub">@aiDotEngineer</span>
+      </span>
+    </a>
+    <nav class="header-nav" aria-label="Primary">
+      <a class="nav-link" href="../../index.html">Overview</a>
+      <a class="nav-link" href="../../reflections/index.html">Monthly Reflection</a>
+      <a class="nav-link" href="../../how-it-works/index.html">How It Works</a>
+      <a class="nav-link" href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a class="nav-link" href="../../feed.xml">RSS</a>
+      <a class="nav-link" href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme">
+        <span class="icon-to-dark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span>Dark</span>
+        </span>
+        <span class="icon-to-light">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <span>Light</span>
+        </span>
+      </button>
+    </nav>
+  </div>
+</header>
+  <main id="main-content" class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumbs" id="top">
+  <ol>
+    <li><a href="../../index.html">Overview</a></li>
+    <li><a href="../../index.html#week-2026-W48">Week of Nov 23 – Nov 29, 2026</a></li>
+    <li><a href="#top" aria-current="page">2026-11-27</a></li>
+  </ol>
+</nav>
+
+<section class="article-hero-bento">
+  <header class="bento-card bento-card--ice article-header-card reveal-card" style="--reveal-delay: 0ms;">
+    <div>
+      <span class="hero-kicker">AI Engineer · 2026-11-27</span>
+      <h1>Stop Paying LLM Prices for Yes-or-No Answers — Chinmay Goyal, Glean</h1>
+    </div>
+    <div class="article-meta">
+      <span>3 min read</span>
+      <span>Speakers: Chinmay Goyal, Software Engineer at Glean</span>
+    </div>
+    <div class="card-tags"><span class="mini-tag">#architecture-patterns</span><span class="mini-tag">#classification</span><span class="mini-tag">#evaluation</span><span class="mini-tag">#latency-optimization</span><span class="mini-tag">#llm-ops</span></div>
+    <div class="article-actions">
+      <a class="btn btn-primary" href="https://www.youtube.com/watch?v=K5_ST-kMrvY" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+      <a class="btn btn-secondary" href="https://github.com/eitri-edd/ai-engineer/blob/main/2026-11-27/stop-paying-llm-prices-for-yes-or-no-answers-chinmay-goyal-glean.md" target="_blank" rel="noopener noreferrer">Source Markdown</a>
+    </div>
+  </header>
+
+  <div class="bento-card bento-card--navy article-media-card reveal-card" style="--reveal-delay: 70ms;">
+    <a class="video-hero" href="https://www.youtube.com/watch?v=K5_ST-kMrvY" target="_blank" rel="noopener noreferrer">
+      <img src="https://i.ytimg.com/vi/K5_ST-kMrvY/hqdefault.jpg" alt="Stop Paying LLM Prices for Yes-or-No Answers — Chinmay Goyal, Glean" width="960" height="540" fetchpriority="high" decoding="async">
+      <div class="optical-frame" aria-hidden="true"></div>
+      <span class="play-pill">▶ Watch full talk</span>
+    </a>
+    <div class="media-telemetry">
+      <span>4 key insights</span>
+      <span>4 concepts &amp; tools</span>
+    </div>
+  </div>
+</section>
+
+<div class="article-shell">
+  <div>
+    <article class="prose-card">
+      <div class="prose">
+        <h2 id="tldr">TL;DR</h2>
+<p>Glean argues that most AI product steps are bounded decision-making tasks rather than open-ended generation problems. By replacing general-purpose LLMs with lightweight, task-specific decision models (like Jev), engineers can achieve significant latency reductions, cost savings, and higher consistency without the overhead of maintaining fine-tuned models.</p>
+<h2 id="key-learning-points">Key Learning Points</h2>
+<h3 id="1-shift-from-generative-text-to-bounded-decision-models-0031">1. Shift from generative text to bounded decision models <code>[00:31]</code></h3>
+<p>Many AI product tasks like intent classification, expert routing, and citation validation are essentially bounded classification problems. Using full-scale LLMs for these incurs unnecessary latency and cost; switching to specialized decision models (Jev) provides structured outputs without generation overhead.</p>
+<h3 id="2-overcoming-taxonomy-shifts-without-re-training-0150">2. Overcoming taxonomy shifts without re-training <code>[01:50]</code></h3>
+<p>A major disadvantage of fine-tuned models is the need for expensive re-training when the classification taxonomy changes. Decision models allow teams to update prompts to handle new categories, offering a flexible 'no-training' approach that adapts at production speed.</p>
+<h3 id="3-engineering-for-snappy-ux-in-ranking-systems-0720">3. Engineering for snappy UX in ranking systems <code>[07:20]</code></h3>
+<p>For ranking tasks, Glean requires sub-2-second latency to maintain user engagement. Transitioning from general-purpose LLMs to decision models improved successful generation rates from 90% to 99.2% within strict time bounds.</p>
+<h3 id="4-deterministic-evaluation-with-llm-as-a-judge-1110">4. Deterministic evaluation with LLM-as-a-judge <code>[11:10]</code></h3>
+<p>Using decision models for validation (e.g., checking if a citation supports a claim) results in significantly higher consistency and reproducibility compared to generative models, which often suffer from non-deterministic variance that requires multiple repeated runs.</p>
+<h3 id="5-simplifying-infrastructure-for-multi-tenant-deployments-1320">5. Simplifying infrastructure for multi-tenant deployments <code>[13:20]</code></h3>
+<p>Managing individual GPU-backed virtual classifiers per customer is operationally prohibitive. Replacing these with efficient, lightweight decision models drastically simplifies the deployment pipeline and reduces both cloud infrastructure costs and maintenance engineering effort.</p>
+<h3 id="6-dynamic-thresholding-for-customized-user-experiences-0900">6. Dynamic thresholding for customized user experiences <code>[09:00]</code></h3>
+<p>Decision models return probability distributions rather than binary outputs. This enables the implementation of self-learning systems that dynamically adjust classification thresholds based on individual customer usage patterns and requirements.</p>
+<h2 id="technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</h2>
+<ul>
+<li>Jev</li>
+<li>LLM-as-a-Judge</li>
+<li>Liar model</li>
+<li>T4 GPUs</li>
+</ul>
+<h2 id="key-timestamps">Key Timestamps</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th scope="col">Timestamp</th>
+<th scope="col">Topic</th>
+<th scope="col">Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>00:31</code></td>
+<td><strong>Decision vs Generation</strong></td>
+<td>Defining why bounded decision problems should not be handled by general generative LLMs.</td>
+</tr>
+<tr>
+<td><code>02:22</code></td>
+<td><strong>Evaluation Methodology</strong></td>
+<td>Overview of Glean's multi-phase rollout: golden eval sets, internal dogfooding, and A/B testing.</td>
+</tr>
+<tr>
+<td><code>04:40</code></td>
+<td><strong>Expert Routing</strong></td>
+<td>Case study on using decision models for routing queries, resulting in 8x latency reduction.</td>
+</tr>
+<tr>
+<td><code>06:40</code></td>
+<td><strong>Ranking Suggestions</strong></td>
+<td>Using decision models to rank follow-up suggestions within tight latency bounds.</td>
+</tr>
+<tr>
+<td><code>10:00</code></td>
+<td><strong>LLM-as-a-Judge</strong></td>
+<td>Leveraging Jev for reproducible citation validation in evaluation pipelines.</td>
+</tr>
+<tr>
+<td><code>12:40</code></td>
+<td><strong>Security and Infrastructure</strong></td>
+<td>Replacing costly custom classifiers with efficient decision models across single-tenant instances.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</h2>
+<ul>
+<li>Audit your current LLM pipeline to identify 'bounded' tasks (yes/no, classification, routing) where free-form generation is not required.</li>
+<li>Adopt a 'decision-first' architecture for validation tasks to increase speed and reproducibility.</li>
+<li>Utilize probabilistic outputs from decision models to implement customer-specific threshold tuning instead of global hard-coded logic.</li>
+<li>Prioritize simplicity: if your classification schema is volatile, choose prompt-based decision models over fine-tuned alternatives.</li>
+</ul>
+<h2 id="transcript-review-notes">Transcript Review Notes</h2>
+<p>A technical talk describing the architectural strategy of using lightweight decision models over LLMs for internal product engineering at Glean. Focuses on productionizing performance gains and operational simplicity.</p>
+      </div>
+    </article>
+    <nav class="pager" aria-label="Adjacent summaries"><a class="pager-link" href="../../2026-11-28/your-llm-judge-is-hallucinating-too-brian-kennedy-zoominfo/index.html">
+  <span class="pager-label">← Newer talk (2026-11-28)</span>
+  <span class="pager-title">Your LLM Judge Is Hallucinating Too — Brian Kennedy, ZoomInfo</span>
+</a><a class="pager-link" href="../../2026-11-27/why-cloudflare-became-a-neolab-michelle-chen-cloudflare/index.html">
+  <span class="pager-label">Older talk (2026-11-27) →</span>
+  <span class="pager-title">Why Cloudflare Became a Neolab — Michelle Chen, Cloudflare</span>
+</a></nav>
+  </div>
+
+  <aside class="article-aside" aria-label="Talk navigation">
+    <nav class="aside-card aside-card--ice" aria-label="On this page">
+      <h2>On This Page</h2>
+      <ul class="toc-list">
+        <li><a href="#tldr">TL;DR</a></li><li><a href="#key-learning-points">Key Learning Points</a></li><li><a href="#technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</a></li><li><a href="#key-timestamps">Key Timestamps</a></li><li><a href="#actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</a></li><li><a href="#transcript-review-notes">Transcript Review Notes</a></li>
+      </ul>
+    </nav>
+    <div class="aside-card aside-card--navy">
+  <h2>Stack &amp; Concepts</h2>
+  <div class="card-tags"><span class="mini-tag">Jev</span><span class="mini-tag">LLM-as-a-Judge</span><span class="mini-tag">Liar model</span><span class="mini-tag">T4 GPUs</span></div>
+</div>
+    <div class="aside-card aside-card--ice">
+      <h2>At a Glance</h2>
+      <div class="aside-metrics">
+        <div class="aside-metric-item">
+          <span class="aside-metric-val">04</span>
+          <span class="aside-metric-lbl">Insights</span>
+        </div>
+        <div class="aside-metric-item">
+          <span class="aside-metric-val">03m</span>
+          <span class="aside-metric-lbl">Read Time</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Engineering notes from <a href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">@aiDotEngineer</a> talks.</span>
+      <span><a href="../../reflections/index.html">Monthly Reflection</a> · <a href="../../how-it-works/index.html">How it works</a> · <a href="../../feed.xml">RSS</a> · <a href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

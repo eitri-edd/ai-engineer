@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+try {
+  var saved = localStorage.getItem("color-scheme");
+  if (saved === "light" || saved === "dark") {
+    document.querySelector('meta[name="color-scheme"]').content = saved;
+  }
+} catch (e) {}
+</script>
+  <title>What Runs Where? Local AI in Production — Ahmad Osman, Osmantic — AI Engineer Digest</title>
+  <meta name="description" content="The future of production AI lies in small, specialized local models that outperform massive general-purpose LLMs by leveraging extreme optimization and architectural tailoring. Engineering teams should prioritize hardware-specific inference engines and &#x27;continuous learning&#x27; patterns over relying on general, bloated cloud-based black-box APIs.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%2307142B'/%3E%3Cstop offset='60%25' stop-color='%231D4ED8'/%3E%3Cstop offset='100%25' stop-color='%2338BDF8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z' fill='%23F8FBFF'/%3E%3C/svg%3E">
+  <link rel="alternate" type="application/atom+xml" title="AI Engineer Digest Atom Feed" href="../../feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+  <a class="skip-link visually-hidden" href="#main-content">Skip to main content</a>
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="brand-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#07142B"/>
+            <stop offset="55%" stop-color="#1D4ED8"/>
+            <stop offset="100%" stop-color="#38BDF8"/>
+          </linearGradient>
+        </defs>
+        <rect width="32" height="32" rx="9" fill="url(#brand-grad)"/>
+        <path d="M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z" fill="#F8FBFF"/>
+        <circle cx="16" cy="22.8" r="2" fill="#93C5FD"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-title">AI Engineer Digest</span>
+        <span class="brand-sub">@aiDotEngineer</span>
+      </span>
+    </a>
+    <nav class="header-nav" aria-label="Primary">
+      <a class="nav-link" href="../../index.html">Overview</a>
+      <a class="nav-link" href="../../reflections/index.html">Monthly Reflection</a>
+      <a class="nav-link" href="../../how-it-works/index.html">How It Works</a>
+      <a class="nav-link" href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a class="nav-link" href="../../feed.xml">RSS</a>
+      <a class="nav-link" href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme">
+        <span class="icon-to-dark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span>Dark</span>
+        </span>
+        <span class="icon-to-light">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <span>Light</span>
+        </span>
+      </button>
+    </nav>
+  </div>
+</header>
+  <main id="main-content" class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumbs" id="top">
+  <ol>
+    <li><a href="../../index.html">Overview</a></li>
+    <li><a href="../../index.html#week-2026-W47">Week of Nov 16 – Nov 22, 2026</a></li>
+    <li><a href="#top" aria-current="page">2026-11-21</a></li>
+  </ol>
+</nav>
+
+<section class="article-hero-bento">
+  <header class="bento-card bento-card--ice article-header-card reveal-card" style="--reveal-delay: 0ms;">
+    <div>
+      <span class="hero-kicker">AI Engineer · 2026-11-21</span>
+      <h1>What Runs Where? Local AI in Production — Ahmad Osman, Osmantic</h1>
+    </div>
+    <div class="article-meta">
+      <span>3 min read</span>
+      <span>Speakers: Ahmad Osman (CEO and Founder, Osmantic)</span>
+    </div>
+    <div class="card-tags"><span class="mini-tag">#ai-agents</span><span class="mini-tag">#hardware-acceleration</span><span class="mini-tag">#inference-engines</span><span class="mini-tag">#local-ai</span><span class="mini-tag">#model-optimization</span></div>
+    <div class="article-actions">
+      <a class="btn btn-primary" href="https://www.youtube.com/watch?v=GKSQYbELDzw" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+      <a class="btn btn-secondary" href="https://github.com/eitri-edd/ai-engineer/blob/main/2026-11-21/what-runs-where-local-ai-in-production-ahmad-osman-osmantic.md" target="_blank" rel="noopener noreferrer">Source Markdown</a>
+    </div>
+  </header>
+
+  <div class="bento-card bento-card--navy article-media-card reveal-card" style="--reveal-delay: 70ms;">
+    <a class="video-hero" href="https://www.youtube.com/watch?v=GKSQYbELDzw" target="_blank" rel="noopener noreferrer">
+      <img src="https://i.ytimg.com/vi/GKSQYbELDzw/hqdefault.jpg" alt="What Runs Where? Local AI in Production — Ahmad Osman, Osmantic" width="960" height="540" fetchpriority="high" decoding="async">
+      <div class="optical-frame" aria-hidden="true"></div>
+      <span class="play-pill">▶ Watch full talk</span>
+    </a>
+    <div class="media-telemetry">
+      <span>4 key insights</span>
+      <span>7 concepts &amp; tools</span>
+    </div>
+  </div>
+</section>
+
+<div class="article-shell">
+  <div>
+    <article class="prose-card">
+      <div class="prose">
+        <h2 id="tldr">TL;DR</h2>
+<p>The future of production AI lies in small, specialized local models that outperform massive general-purpose LLMs by leveraging extreme optimization and architectural tailoring. Engineering teams should prioritize hardware-specific inference engines and 'continuous learning' patterns over relying on general, bloated cloud-based black-box APIs.</p>
+<h2 id="key-learning-points">Key Learning Points</h2>
+<h3 id="1-open-source-ai-as-an-optimization-problem-0430">1. Open Source AI as an Optimization Problem <code>[04:30]</code></h3>
+<p>The speaker argues that current open source model performance is constrained by systems engineering rather than architectural model limits. Optimizing workflows for specific hardware (e.g., dynamic quantization aware training) can yield superior results compared to larger models running on inefficient stacks.</p>
+<h3 id="2-quantization-accuracy-vs-model-utility-1215">2. Quantization Accuracy vs. Model Utility <code>[12:15]</code></h3>
+<p>Naive quantization (e.g., blanket 4-bit) often degrades models. Advanced strategies now use layer-specific precision: keeping high-utility layers at 16-bit while aggressively compressing underutilized layers to 1-bit, allowing significant reduction in VRAM footprints without sacrificing critical performance.</p>
+<h3 id="3-hardware-specific-inference-engines-are-essential-1620">3. Hardware-Specific Inference Engines are Essential <code>[16:20]</code></h3>
+<p>Universal inference frameworks (like llama.cpp) provide broad compatibility but often leave performance on the table. Native implementations for specific hardware, such as Nvidia's optimized engines for RTX Pro series or custom kernels for Apple Silicon, are required to unlock maximum token throughput.</p>
+<h3 id="4-the-search-enabled-agent-architecture-2245">4. The Search-Enabled Agent Architecture <code>[22:45]</code></h3>
+<p>AI agents frequently fail tasks because they lack current information. The speaker demonstrates that even smaller, less capable models achieve high success in tool execution and configuration tasks when provided with an integrated search engine to query external documentation or current state.</p>
+<h3 id="5-the-recipe-for-local-continuous-learning-2810">5. The Recipe for Local Continuous Learning <code>[28:10]</code></h3>
+<p>The speaker posits a future architecture for local models consisting of three core components: N-grams for efficient retrieval, decision models for task routing, and weight-edit programming for model updates. This avoids the bloat of Markdown-based context management.</p>
+<h3 id="6-memory-bottlenecks-in-long-context-tasks-2630">6. Memory Bottlenecks in Long-Context Tasks <code>[26:30]</code></h3>
+<p>Long-context models are often memory-bandwidth bound rather than compute-bound. Using techniques like Flash Attention and smarter KV-cache management allows for dramatic reductions in memory usage (e.g., the 437x reduction referenced in recent benchmarks), enabling performance on consumer hardware.</p>
+<h2 id="technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</h2>
+<ul>
+<li>DeepSeek V4.1</li>
+<li>RTX Pro 6000</li>
+<li>Flash Attention</li>
+<li>N-grams</li>
+<li>Weight-edit programming</li>
+<li>OSM (Osmantic)</li>
+<li>llama.cpp</li>
+</ul>
+<h2 id="key-timestamps">Key Timestamps</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th scope="col">Timestamp</th>
+<th scope="col">Topic</th>
+<th scope="col">Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>02:15</code></td>
+<td><strong>The Current State of Local AI</strong></td>
+<td>Comparison of local vs. cloud performance, noting that local models are beginning to outpace frontier APIs in latency and cost.</td>
+</tr>
+<tr>
+<td><code>07:30</code></td>
+<td><strong>Small and Specialized Models</strong></td>
+<td>The thesis that 1-2B parameter models will replace massive general-purpose models for most production tasks.</td>
+</tr>
+<tr>
+<td><code>15:45</code></td>
+<td><strong>The Compute-Bound vs. Memory-Bound Problem</strong></td>
+<td>Explanation of how hardware bottlenecks change depending on prompt length and model size.</td>
+</tr>
+<tr>
+<td><code>21:10</code></td>
+<td><strong>Systems Engineering in AI Pipelines</strong></td>
+<td>Demonstrating that 100x engine speedups require a holistic view of the entire pipeline, not just model inference.</td>
+</tr>
+<tr>
+<td><code>28:50</code></td>
+<td><strong>Future of Continuous Learning</strong></td>
+<td>The introduction of the proposed architecture for local agents that can learn without cloud intervention.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</h2>
+<ul>
+<li>Stop using generalized APIs for specialized tasks; look for or build 1-2B parameter models tailored to your specific workflow.</li>
+<li>Perform hardware-aware benchmarks before purchasing; evaluate your specific workload for memory bandwidth vs. compute bottlenecks.</li>
+<li>Audit your agent pipelines; ensure agents have live access to search tools rather than relying solely on frozen pre-trained data.</li>
+<li>Move away from 'Markdown-file-based' memory hacks for agents and explore localized, structured knowledge retrieval techniques.</li>
+</ul>
+<h2 id="transcript-review-notes">Transcript Review Notes</h2>
+<p>Keynote presentation covering the evolution of local AI infrastructure, emphasizing systems engineering, hardware-specific optimization, and the shift toward small, specialized models.</p>
+      </div>
+    </article>
+    <nav class="pager" aria-label="Adjacent summaries"><a class="pager-link" href="../../2026-11-22/build-the-workshop-before-the-software-factory-armin-ronacher-earendil/index.html">
+  <span class="pager-label">← Newer talk (2026-11-22)</span>
+  <span class="pager-title">Build the Workshop Before the Software Factory — Armin Ronacher, Earendil</span>
+</a><a class="pager-link" href="../../2026-11-20/how-to-build-an-agent-that-builds-the-culture-zach-bruggeman-ramp/index.html">
+  <span class="pager-label">Older talk (2026-11-20) →</span>
+  <span class="pager-title">How to build an agent that builds the culture — Zach Bruggeman, Ramp</span>
+</a></nav>
+  </div>
+
+  <aside class="article-aside" aria-label="Talk navigation">
+    <nav class="aside-card aside-card--ice" aria-label="On this page">
+      <h2>On This Page</h2>
+      <ul class="toc-list">
+        <li><a href="#tldr">TL;DR</a></li><li><a href="#key-learning-points">Key Learning Points</a></li><li><a href="#technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</a></li><li><a href="#key-timestamps">Key Timestamps</a></li><li><a href="#actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</a></li><li><a href="#transcript-review-notes">Transcript Review Notes</a></li>
+      </ul>
+    </nav>
+    <div class="aside-card aside-card--navy">
+  <h2>Stack &amp; Concepts</h2>
+  <div class="card-tags"><span class="mini-tag">DeepSeek V4.1</span><span class="mini-tag">RTX Pro 6000</span><span class="mini-tag">Flash Attention</span><span class="mini-tag">N-grams</span><span class="mini-tag">Weight-edit programming</span><span class="mini-tag">OSM (Osmantic)</span><span class="mini-tag">llama.cpp</span></div>
+</div>
+    <div class="aside-card aside-card--ice">
+      <h2>At a Glance</h2>
+      <div class="aside-metrics">
+        <div class="aside-metric-item">
+          <span class="aside-metric-val">04</span>
+          <span class="aside-metric-lbl">Insights</span>
+        </div>
+        <div class="aside-metric-item">
+          <span class="aside-metric-val">03m</span>
+          <span class="aside-metric-lbl">Read Time</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Engineering notes from <a href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">@aiDotEngineer</a> talks.</span>
+      <span><a href="../../reflections/index.html">Monthly Reflection</a> · <a href="../../how-it-works/index.html">How it works</a> · <a href="../../feed.xml">RSS</a> · <a href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

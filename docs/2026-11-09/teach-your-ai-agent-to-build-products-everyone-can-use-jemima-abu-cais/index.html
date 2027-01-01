@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+try {
+  var saved = localStorage.getItem("color-scheme");
+  if (saved === "light" || saved === "dark") {
+    document.querySelector('meta[name="color-scheme"]').content = saved;
+  }
+} catch (e) {}
+</script>
+  <title>Teach Your AI Agent to Build Products Everyone Can Use - Jemima Abu, CAIS — AI Engineer Digest</title>
+  <meta name="description" content="Building accessible digital products is often neglected due to perceived overhead, but providing AI agents with specific accessibility &#x27;skills&#x27; improves code quality while reducing cost and development time. Engineers must treat accessibility as a foundational requirement rather than an overlay to avoid technical debt and legal liability.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%2307142B'/%3E%3Cstop offset='60%25' stop-color='%231D4ED8'/%3E%3Cstop offset='100%25' stop-color='%2338BDF8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z' fill='%23F8FBFF'/%3E%3C/svg%3E">
+  <link rel="alternate" type="application/atom+xml" title="AI Engineer Digest Atom Feed" href="../../feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+  <a class="skip-link visually-hidden" href="#main-content">Skip to main content</a>
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="brand-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#07142B"/>
+            <stop offset="55%" stop-color="#1D4ED8"/>
+            <stop offset="100%" stop-color="#38BDF8"/>
+          </linearGradient>
+        </defs>
+        <rect width="32" height="32" rx="9" fill="url(#brand-grad)"/>
+        <path d="M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z" fill="#F8FBFF"/>
+        <circle cx="16" cy="22.8" r="2" fill="#93C5FD"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-title">AI Engineer Digest</span>
+        <span class="brand-sub">@aiDotEngineer</span>
+      </span>
+    </a>
+    <nav class="header-nav" aria-label="Primary">
+      <a class="nav-link" href="../../index.html">Overview</a>
+      <a class="nav-link" href="../../reflections/index.html">Monthly Reflection</a>
+      <a class="nav-link" href="../../how-it-works/index.html">How It Works</a>
+      <a class="nav-link" href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a class="nav-link" href="../../feed.xml">RSS</a>
+      <a class="nav-link" href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme">
+        <span class="icon-to-dark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span>Dark</span>
+        </span>
+        <span class="icon-to-light">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <span>Light</span>
+        </span>
+      </button>
+    </nav>
+  </div>
+</header>
+  <main id="main-content" class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumbs" id="top">
+  <ol>
+    <li><a href="../../index.html">Overview</a></li>
+    <li><a href="../../index.html#week-2026-W46">Week of Nov 09 – Nov 15, 2026</a></li>
+    <li><a href="#top" aria-current="page">2026-11-09</a></li>
+  </ol>
+</nav>
+
+<section class="article-hero-bento">
+  <header class="bento-card bento-card--ice article-header-card reveal-card" style="--reveal-delay: 0ms;">
+    <div>
+      <span class="hero-kicker">AI Engineer · 2026-11-09</span>
+      <h1>Teach Your AI Agent to Build Products Everyone Can Use - Jemima Abu, CAIS</h1>
+    </div>
+    <div class="article-meta">
+      <span>3 min read</span>
+      <span>Speakers: Jemima Abu (Product Engineer at CAIS, GDE, Microsoft MVP)</span>
+    </div>
+    <div class="card-tags"><span class="mini-tag">#accessibility</span><span class="mini-tag">#agentic-workflows</span><span class="mini-tag">#prompt-engineering</span><span class="mini-tag">#technical-debt</span><span class="mini-tag">#web-development</span></div>
+    <div class="article-actions">
+      <a class="btn btn-primary" href="https://www.youtube.com/watch?v=YV1x6gCdgQA" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+      <a class="btn btn-secondary" href="https://github.com/eitri-edd/ai-engineer/blob/main/2026-11-09/teach-your-ai-agent-to-build-products-everyone-can-use-jemima-abu-cais.md" target="_blank" rel="noopener noreferrer">Source Markdown</a>
+    </div>
+  </header>
+
+  <div class="bento-card bento-card--navy article-media-card reveal-card" style="--reveal-delay: 70ms;">
+    <a class="video-hero" href="https://www.youtube.com/watch?v=YV1x6gCdgQA" target="_blank" rel="noopener noreferrer">
+      <img src="https://i.ytimg.com/vi/YV1x6gCdgQA/hqdefault.jpg" alt="Teach Your AI Agent to Build Products Everyone Can Use - Jemima Abu, CAIS" width="960" height="540" fetchpriority="high" decoding="async">
+      <div class="optical-frame" aria-hidden="true"></div>
+      <span class="play-pill">▶ Watch full talk</span>
+    </a>
+    <div class="media-telemetry">
+      <span>4 key insights</span>
+      <span>5 concepts &amp; tools</span>
+    </div>
+  </div>
+</section>
+
+<div class="article-shell">
+  <div>
+    <article class="prose-card">
+      <div class="prose">
+        <h2 id="tldr">TL;DR</h2>
+<p>Building accessible digital products is often neglected due to perceived overhead, but providing AI agents with specific accessibility 'skills' improves code quality while reducing cost and development time. Engineers must treat accessibility as a foundational requirement rather than an overlay to avoid technical debt and legal liability.</p>
+<h2 id="key-learning-points">Key Learning Points</h2>
+<h3 id="1-efficiency-gains-from-accessibility-focused-agentic-prompts-0415">1. Efficiency gains from accessibility-focused agentic prompts <code>[04:15]</code></h3>
+<p>Integrating accessibility guidelines into agent prompts resulted in a 66% decrease in development time (from 15 to 5 minutes) and lower token usage in the speaker's experiment. Pre-defining constraints forces the model to select efficient native elements rather than verbose custom implementations.</p>
+<h3 id="2-the-risk-of-blueberry-muffin-accessibility-0730">2. The risk of 'blueberry muffin' accessibility <code>[07:30]</code></h3>
+<p>Retrofitting accessibility (e.g., arbitrarily adding aria-labels) after a product is built is ineffective and often results in a poor user experience. Accessibility must be 'baked in' from the beginning, mirroring the way design systems ensure consistent implementation of accessible components.</p>
+<h3 id="3-preferring-native-html-elements-over-custom-js-0645">3. Preferring native HTML elements over custom JS <code>[06:45]</code></h3>
+<p>AI models often default to over-engineered JavaScript solutions for UI components. By forcing agents to prioritize semantic HTML (e.g., using <details> for accordions instead of custom JS), you leverage browser-native, keyboard-accessible, and pre-tested functionality.</p>
+<h3 id="4-mitigating-ai-bias-through-codebase-audits-0930">4. Mitigating AI bias through codebase audits <code>[09:30]</code></h3>
+<p>AI agents frequently inherit bad practices from existing, inaccessible codebases, creating a feedback loop of negative technical debt. Developers should run proactive agentic audits on the codebase to fix accessibility regressions before training or prompting agents on that code.</p>
+<h3 id="5-defining-strict-accessibility-skills-for-agents-1100">5. Defining strict accessibility skills for agents <code>[11:00]</code></h3>
+<p>To ensure consistency, developers should create a 'skill' definition for agents that mandates semantic HTML, keyboard-only interaction support, and discourages the over-use of WAI-ARIA labels. This acts as a 'map' for the agent, preventing it from straying into non-standard patterns.</p>
+<h2 id="technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</h2>
+<ul>
+<li>WAI-ARIA</li>
+<li>Semantic HTML</li>
+<li>Figma</li>
+<li>Chrome/Google Modern Web Guidance</li>
+<li>Americans with Disabilities Act (ADA)</li>
+</ul>
+<h2 id="key-timestamps">Key Timestamps</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th scope="col">Timestamp</th>
+<th scope="col">Topic</th>
+<th scope="col">Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>00:00</code></td>
+<td><strong>The Blind Accessibility Experiment</strong></td>
+<td>An interactive demonstration showing why UI muscle memory and accessibility are critical.</td>
+</tr>
+<tr>
+<td><code>03:45</code></td>
+<td><strong>Experimental Data</strong></td>
+<td>Comparison of agent performance metrics with vs. without accessibility-focused prompting.</td>
+</tr>
+<tr>
+<td><code>05:30</code></td>
+<td><strong>Preventing AI-Induced Inaccessibility</strong></td>
+<td>Discussion on how models inherit and propagate human-made accessibility issues.</td>
+</tr>
+<tr>
+<td><code>08:15</code></td>
+<td><strong>Business Impact</strong></td>
+<td>Explaining the correlation between accessibility, user retention, and legal risks.</td>
+</tr>
+<tr>
+<td><code>09:45</code></td>
+<td><strong>Implementation Strategies</strong></td>
+<td>Tactical steps to enforce accessibility standards through agent skills and audit loops.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</h2>
+<ul>
+<li>Create a mandatory accessibility 'system prompt' or 'skill' for all coding agents used in your CI/CD or development workflow.</li>
+<li>Perform a code audit on existing repositories before using them as context for AI fine-tuning or RAG to ensure you aren't training agents on inaccessible patterns.</li>
+<li>Shift focus from using third-party accessibility overlays to implementing native HTML5 elements that are accessible by default.</li>
+<li>Adopt a design system approach to ensure that once a component is made accessible, the improvement propagates throughout the entire product.</li>
+</ul>
+<h2 id="transcript-review-notes">Transcript Review Notes</h2>
+<p>The talk is a conference-style presentation focused on the intersection of AI engineering, developer experience (DX), and web accessibility compliance.</p>
+      </div>
+    </article>
+    <nav class="pager" aria-label="Adjacent summaries"><a class="pager-link" href="../../2026-11-09/stop-doing-agent-archaeology-on-your-team-s-code-richard-feldman-delta/index.html">
+  <span class="pager-label">← Newer talk (2026-11-09)</span>
+  <span class="pager-title">Stop Doing Agent Archaeology on Your Team&#x27;s Code - Richard Feldman, Delta</span>
+</a><a class="pager-link" href="../../2026-11-09/can-ai-agents-beat-wall-street-at-predicting-earnings-ashwin-paranjape-samaya-ai/index.html">
+  <span class="pager-label">Older talk (2026-11-09) →</span>
+  <span class="pager-title">Can AI Agents Beat Wall Street at Predicting Earnings? - Ashwin Paranjape, Samaya AI</span>
+</a></nav>
+  </div>
+
+  <aside class="article-aside" aria-label="Talk navigation">
+    <nav class="aside-card aside-card--ice" aria-label="On this page">
+      <h2>On This Page</h2>
+      <ul class="toc-list">
+        <li><a href="#tldr">TL;DR</a></li><li><a href="#key-learning-points">Key Learning Points</a></li><li><a href="#technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</a></li><li><a href="#key-timestamps">Key Timestamps</a></li><li><a href="#actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</a></li><li><a href="#transcript-review-notes">Transcript Review Notes</a></li>
+      </ul>
+    </nav>
+    <div class="aside-card aside-card--navy">
+  <h2>Stack &amp; Concepts</h2>
+  <div class="card-tags"><span class="mini-tag">WAI-ARIA</span><span class="mini-tag">Semantic HTML</span><span class="mini-tag">Figma</span><span class="mini-tag">Chrome/Google Modern Web Guidance</span><span class="mini-tag">Americans with Disabilities Act (ADA)</span></div>
+</div>
+    <div class="aside-card aside-card--ice">
+      <h2>At a Glance</h2>
+      <div class="aside-metrics">
+        <div class="aside-metric-item">
+          <span class="aside-metric-val">04</span>
+          <span class="aside-metric-lbl">Insights</span>
+        </div>
+        <div class="aside-metric-item">
+          <span class="aside-metric-val">03m</span>
+          <span class="aside-metric-lbl">Read Time</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Engineering notes from <a href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">@aiDotEngineer</a> talks.</span>
+      <span><a href="../../reflections/index.html">Monthly Reflection</a> · <a href="../../how-it-works/index.html">How it works</a> · <a href="../../feed.xml">RSS</a> · <a href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

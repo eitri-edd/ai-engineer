@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+try {
+  var saved = localStorage.getItem("color-scheme");
+  if (saved === "light" || saved === "dark") {
+    document.querySelector('meta[name="color-scheme"]').content = saved;
+  }
+} catch (e) {}
+</script>
+  <title>Ontologies as Guardrails for Agents — Frank Coyle, UC Berkeley — AI Engineer Digest</title>
+  <meta name="description" content="This talk argues for integrating neurosymbolic AI by combining the agentic capabilities of LLMs with formal ontologies and logical guardrails. By treating agent loops as data flows and enforcing data structures with standards like SHACL and RDFS, developers can mitigate LLM hallucinations and improve reliability in production systems.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%2307142B'/%3E%3Cstop offset='60%25' stop-color='%231D4ED8'/%3E%3Cstop offset='100%25' stop-color='%2338BDF8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z' fill='%23F8FBFF'/%3E%3C/svg%3E">
+  <link rel="alternate" type="application/atom+xml" title="AI Engineer Digest Atom Feed" href="../../feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+  <a class="skip-link visually-hidden" href="#main-content">Skip to main content</a>
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="brand-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#07142B"/>
+            <stop offset="55%" stop-color="#1D4ED8"/>
+            <stop offset="100%" stop-color="#38BDF8"/>
+          </linearGradient>
+        </defs>
+        <rect width="32" height="32" rx="9" fill="url(#brand-grad)"/>
+        <path d="M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z" fill="#F8FBFF"/>
+        <circle cx="16" cy="22.8" r="2" fill="#93C5FD"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-title">AI Engineer Digest</span>
+        <span class="brand-sub">@aiDotEngineer</span>
+      </span>
+    </a>
+    <nav class="header-nav" aria-label="Primary">
+      <a class="nav-link" href="../../index.html">Overview</a>
+      <a class="nav-link" href="../../reflections/index.html">Monthly Reflection</a>
+      <a class="nav-link" href="../../how-it-works/index.html">How It Works</a>
+      <a class="nav-link" href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a class="nav-link" href="../../feed.xml">RSS</a>
+      <a class="nav-link" href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme">
+        <span class="icon-to-dark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span>Dark</span>
+        </span>
+        <span class="icon-to-light">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <span>Light</span>
+        </span>
+      </button>
+    </nav>
+  </div>
+</header>
+  <main id="main-content" class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumbs" id="top">
+  <ol>
+    <li><a href="../../index.html">Overview</a></li>
+    <li><a href="../../index.html#week-2026-W48">Week of Nov 23 – Nov 29, 2026</a></li>
+    <li><a href="#top" aria-current="page">2026-11-29</a></li>
+  </ol>
+</nav>
+
+<section class="article-hero-bento">
+  <header class="bento-card bento-card--ice article-header-card reveal-card" style="--reveal-delay: 0ms;">
+    <div>
+      <span class="hero-kicker">AI Engineer · 2026-11-29</span>
+      <h1>Ontologies as Guardrails for Agents — Frank Coyle, UC Berkeley</h1>
+    </div>
+    <div class="article-meta">
+      <span>3 min read</span>
+      <span>Speakers: Frank Coyle (UC Berkeley, Code Supreme AI)</span>
+    </div>
+    <div class="card-tags"><span class="mini-tag">#agentic-workflows</span><span class="mini-tag">#guardrails</span><span class="mini-tag">#knowledge-graphs</span><span class="mini-tag">#neurosymbolic-ai</span><span class="mini-tag">#ontologies</span></div>
+    <div class="article-actions">
+      <a class="btn btn-primary" href="https://www.youtube.com/watch?v=438fSpJ-FjE" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+      <a class="btn btn-secondary" href="https://github.com/eitri-edd/ai-engineer/blob/main/2026-11-29/ontologies-as-guardrails-for-agents-frank-coyle-uc-berkeley.md" target="_blank" rel="noopener noreferrer">Source Markdown</a>
+    </div>
+  </header>
+
+  <div class="bento-card bento-card--navy article-media-card reveal-card" style="--reveal-delay: 70ms;">
+    <a class="video-hero" href="https://www.youtube.com/watch?v=438fSpJ-FjE" target="_blank" rel="noopener noreferrer">
+      <img src="https://i.ytimg.com/vi/438fSpJ-FjE/hqdefault.jpg" alt="Ontologies as Guardrails for Agents — Frank Coyle, UC Berkeley" width="960" height="540" fetchpriority="high" decoding="async">
+      <div class="optical-frame" aria-hidden="true"></div>
+      <span class="play-pill">▶ Watch full talk</span>
+    </a>
+    <div class="media-telemetry">
+      <span>4 key insights</span>
+      <span>11 concepts &amp; tools</span>
+    </div>
+  </div>
+</section>
+
+<div class="article-shell">
+  <div>
+    <article class="prose-card">
+      <div class="prose">
+        <h2 id="tldr">TL;DR</h2>
+<p>This talk argues for integrating neurosymbolic AI by combining the agentic capabilities of LLMs with formal ontologies and logical guardrails. By treating agent loops as data flows and enforcing data structures with standards like SHACL and RDFS, developers can mitigate LLM hallucinations and improve reliability in production systems.</p>
+<h2 id="key-learning-points">Key Learning Points</h2>
+<h3 id="1-llms-as-probabilistic-brains-in-a-box-0332">1. LLMs as probabilistic brains in a box <code>[03:32]</code></h3>
+<p>LLMs are not databases; they function in high-dimensional latent space to predict tokens based on input. Because they are fundamentally probabilistic and lack built-in factual persistence, hallucinations are an inherent feature rather than a bug, necessitating external logical constraints.</p>
+<h3 id="2-modeling-agents-as-data-flow-loops-0910">2. Modeling agents as data flow loops <code>[09:10]</code></h3>
+<p>Agent loops can be modeled as data flow diagrams, where the LLM is just one component. By decomposing the 'while loop' of an agent, developers can insert guardrails between the LLM's output and the actual execution of tools, effectively controlling behavior at each state transition.</p>
+<h3 id="3-leveraging-hooks-for-runtime-intervention-1140">3. Leveraging hooks for runtime intervention <code>[11:40]</code></h3>
+<p>Modern frontier models (like Claude) provide event-based hooks for pre-tool usage and post-tool usage. These hooks allow engineers to intercept control flow to validate inputs or sanitize outputs without needing to inject complex logic directly into the core agent execution code.</p>
+<h3 id="4-ontologies-as-formal-specification-for-reasoning-1540">4. Ontologies as formal specification for reasoning <code>[15:40]</code></h3>
+<p>Ontologies, defined as formal specifications of a shared conceptualization, help establish hierarchical relationships (classes, attributes, properties). Using standards like RDFS (domain/range inference) and OWL (transitive/inverse properties) allows systems to infer facts rather than relying solely on LLM completion.</p>
+<h3 id="5-layered-validation-stack-pydantic-to-shacl-2410">5. Layered validation stack: Pydantic to SHACL <code>[24:10]</code></h3>
+<p>A robust validation strategy involves multiple layers: Pydantic for schema-based data structure enforcement, SHACL for validating the shape of JSON graphs, and SPARQL for querying facts within the knowledge base. These tools ensure that agent-generated output adheres to business-specific constraints.</p>
+<h2 id="technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</h2>
+<ul>
+<li>Ontologies</li>
+<li>Knowledge Graphs</li>
+<li>RDFS (Resource Description Framework Schema)</li>
+<li>OWL (Web Ontology Language)</li>
+<li>SHACL (Shapes Constraint Language)</li>
+<li>SPARQL</li>
+<li>Pydantic</li>
+<li>FOAF (Friend of a Friend)</li>
+<li>Schema.org</li>
+<li>ODRL</li>
+<li>PROV-O</li>
+</ul>
+<h2 id="key-timestamps">Key Timestamps</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th scope="col">Timestamp</th>
+<th scope="col">Topic</th>
+<th scope="col">Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>02:51</code></td>
+<td><strong>Neurosymbolic AI</strong></td>
+<td>Introduction of combining LLM agent loops with formal ontological constraints.</td>
+</tr>
+<tr>
+<td><code>06:50</code></td>
+<td><strong>The Power of Loops</strong></td>
+<td>Discussion on why LLM-controlled loops are Turing complete and why they require strict governance.</td>
+</tr>
+<tr>
+<td><code>11:30</code></td>
+<td><strong>Model Hooks</strong></td>
+<td>Explaining how to use native API hooks to intercept agent decisions.</td>
+</tr>
+<tr>
+<td><code>17:40</code></td>
+<td><strong>Ontology Pick and Roll</strong></td>
+<td>A strategy for jumpstarting domain ontologies by borrowing from established frameworks like FOAF.</td>
+</tr>
+<tr>
+<td><code>23:20</code></td>
+<td><strong>Knowledge Graph Provenance</strong></td>
+<td>How to attach metadata to relations for tracking data lineage.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</h2>
+<ul>
+<li>Map agent decision steps to a data flow diagram to identify exactly where to place programmatic guardrails.</li>
+<li>Use existing ontologies (e.g., FOAF, schema.org) to bootstrap your domain model instead of defining schemas from scratch.</li>
+<li>Implement a validation layer using SHACL to ensure agent output conforms to expected graph shapes before downstream tool execution.</li>
+<li>Leverage pre-tool and post-tool API hooks to perform semantic validation of inputs and outputs.</li>
+</ul>
+<h2 id="transcript-review-notes">Transcript Review Notes</h2>
+<p>Keynote presentation covering the intersection of classical symbolic AI (ontologies) and modern probabilistic AI (LLMs).</p>
+      </div>
+    </article>
+    <nav class="pager" aria-label="Adjacent summaries"><a class="pager-link" href="../../2026-11-29/i-m-more-productive-but-i-ve-never-felt-so-tired-scott-tolinski-syntaxfm/index.html">
+  <span class="pager-label">← Newer talk (2026-11-29)</span>
+  <span class="pager-title">&quot;I&#x27;m more productive, but I&#x27;ve never felt so tired.&quot; — Scott Tolinski, @syntaxfm</span>
+</a><a class="pager-link" href="../../2026-11-28/autocomplete-for-actions-system-one-from-the-ui-to-the-db-scott-roberts-workday/index.html">
+  <span class="pager-label">Older talk (2026-11-28) →</span>
+  <span class="pager-title">Autocomplete for Actions: System One from the UI to the DB — Scott Roberts, Workday</span>
+</a></nav>
+  </div>
+
+  <aside class="article-aside" aria-label="Talk navigation">
+    <nav class="aside-card aside-card--ice" aria-label="On this page">
+      <h2>On This Page</h2>
+      <ul class="toc-list">
+        <li><a href="#tldr">TL;DR</a></li><li><a href="#key-learning-points">Key Learning Points</a></li><li><a href="#technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</a></li><li><a href="#key-timestamps">Key Timestamps</a></li><li><a href="#actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</a></li><li><a href="#transcript-review-notes">Transcript Review Notes</a></li>
+      </ul>
+    </nav>
+    <div class="aside-card aside-card--navy">
+  <h2>Stack &amp; Concepts</h2>
+  <div class="card-tags"><span class="mini-tag">Ontologies</span><span class="mini-tag">Knowledge Graphs</span><span class="mini-tag">RDFS (Resource Description Framework Schema)</span><span class="mini-tag">OWL (Web Ontology Language)</span><span class="mini-tag">SHACL (Shapes Constraint Language)</span><span class="mini-tag">SPARQL</span><span class="mini-tag">Pydantic</span><span class="mini-tag">FOAF (Friend of a Friend)</span><span class="mini-tag">Schema.org</span><span class="mini-tag">ODRL</span><span class="mini-tag">PROV-O</span></div>
+</div>
+    <div class="aside-card aside-card--ice">
+      <h2>At a Glance</h2>
+      <div class="aside-metrics">
+        <div class="aside-metric-item">
+          <span class="aside-metric-val">04</span>
+          <span class="aside-metric-lbl">Insights</span>
+        </div>
+        <div class="aside-metric-item">
+          <span class="aside-metric-val">03m</span>
+          <span class="aside-metric-lbl">Read Time</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Engineering notes from <a href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">@aiDotEngineer</a> talks.</span>
+      <span><a href="../../reflections/index.html">Monthly Reflection</a> · <a href="../../how-it-works/index.html">How it works</a> · <a href="../../feed.xml">RSS</a> · <a href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

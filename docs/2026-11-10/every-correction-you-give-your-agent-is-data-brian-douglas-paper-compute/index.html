@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+try {
+  var saved = localStorage.getItem("color-scheme");
+  if (saved === "light" || saved === "dark") {
+    document.querySelector('meta[name="color-scheme"]').content = saved;
+  }
+} catch (e) {}
+</script>
+  <title>Every Correction You Give Your Agent Is Data - Brian Douglas, Paper Compute — AI Engineer Digest</title>
+  <meta name="description" content="The talk argues that agent interactions represent a massive, underutilized dataset for engineering teams. By capturing and labeling &#x27;push-back&#x27; sessions where humans correct agent behavior, developers can create specialized skills or fine-tune models to mirror internal team standards and prevent common pitfalls like library reinvention.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%2307142B'/%3E%3Cstop offset='60%25' stop-color='%231D4ED8'/%3E%3Cstop offset='100%25' stop-color='%2338BDF8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z' fill='%23F8FBFF'/%3E%3C/svg%3E">
+  <link rel="alternate" type="application/atom+xml" title="AI Engineer Digest Atom Feed" href="../../feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+  <a class="skip-link visually-hidden" href="#main-content">Skip to main content</a>
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="brand-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#07142B"/>
+            <stop offset="55%" stop-color="#1D4ED8"/>
+            <stop offset="100%" stop-color="#38BDF8"/>
+          </linearGradient>
+        </defs>
+        <rect width="32" height="32" rx="9" fill="url(#brand-grad)"/>
+        <path d="M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z" fill="#F8FBFF"/>
+        <circle cx="16" cy="22.8" r="2" fill="#93C5FD"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-title">AI Engineer Digest</span>
+        <span class="brand-sub">@aiDotEngineer</span>
+      </span>
+    </a>
+    <nav class="header-nav" aria-label="Primary">
+      <a class="nav-link" href="../../index.html">Overview</a>
+      <a class="nav-link" href="../../reflections/index.html">Monthly Reflection</a>
+      <a class="nav-link" href="../../how-it-works/index.html">How It Works</a>
+      <a class="nav-link" href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a class="nav-link" href="../../feed.xml">RSS</a>
+      <a class="nav-link" href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme">
+        <span class="icon-to-dark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span>Dark</span>
+        </span>
+        <span class="icon-to-light">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <span>Light</span>
+        </span>
+      </button>
+    </nav>
+  </div>
+</header>
+  <main id="main-content" class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumbs" id="top">
+  <ol>
+    <li><a href="../../index.html">Overview</a></li>
+    <li><a href="../../index.html#week-2026-W46">Week of Nov 09 – Nov 15, 2026</a></li>
+    <li><a href="#top" aria-current="page">2026-11-10</a></li>
+  </ol>
+</nav>
+
+<section class="article-hero-bento">
+  <header class="bento-card bento-card--ice article-header-card reveal-card" style="--reveal-delay: 0ms;">
+    <div>
+      <span class="hero-kicker">AI Engineer · 2026-11-10</span>
+      <h1>Every Correction You Give Your Agent Is Data - Brian Douglas, Paper Compute</h1>
+    </div>
+    <div class="article-meta">
+      <span>3 min read</span>
+      <span>Speakers: B Douggee (Brian Douglas) - Paper Compute</span>
+    </div>
+    <div class="card-tags"><span class="mini-tag">#agent-telemetry</span><span class="mini-tag">#developer-productivity</span><span class="mini-tag">#fine-tuning</span><span class="mini-tag">#infrastructure-as-code</span><span class="mini-tag">#vibe-coding</span></div>
+    <div class="article-actions">
+      <a class="btn btn-primary" href="https://www.youtube.com/watch?v=vg3JdjGuJwM" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+      <a class="btn btn-secondary" href="https://github.com/eitri-edd/ai-engineer/blob/main/2026-11-10/every-correction-you-give-your-agent-is-data-brian-douglas-paper-compute.md" target="_blank" rel="noopener noreferrer">Source Markdown</a>
+    </div>
+  </header>
+
+  <div class="bento-card bento-card--navy article-media-card reveal-card" style="--reveal-delay: 70ms;">
+    <a class="video-hero" href="https://www.youtube.com/watch?v=vg3JdjGuJwM" target="_blank" rel="noopener noreferrer">
+      <img src="https://i.ytimg.com/vi/vg3JdjGuJwM/hqdefault.jpg" alt="Every Correction You Give Your Agent Is Data - Brian Douglas, Paper Compute" width="960" height="540" fetchpriority="high" decoding="async">
+      <div class="optical-frame" aria-hidden="true"></div>
+      <span class="play-pill">▶ Watch full talk</span>
+    </a>
+    <div class="media-telemetry">
+      <span>4 key insights</span>
+      <span>9 concepts &amp; tools</span>
+    </div>
+  </div>
+</section>
+
+<div class="article-shell">
+  <div>
+    <article class="prose-card">
+      <div class="prose">
+        <h2 id="tldr">TL;DR</h2>
+<p>The talk argues that agent interactions represent a massive, underutilized dataset for engineering teams. By capturing and labeling 'push-back' sessions where humans correct agent behavior, developers can create specialized skills or fine-tune models to mirror internal team standards and prevent common pitfalls like library reinvention.</p>
+<h2 id="key-learning-points">Key Learning Points</h2>
+<h3 id="1-treating-agent-interaction-traces-as-training-data-0340">1. Treating Agent Interaction Traces as Training Data <code>[03:40]</code></h3>
+<p>Agent sessions are essentially logs of decision-making. By capturing these traces, you build a dataset that reflects how experienced engineers correct agents, which can then be used to create 'skills' or fine-tune smaller models to enforce organizational coding standards.</p>
+<h3 id="2-the-value-of-push-back-signals-0430">2. The Value of 'Push-Back' Signals <code>[04:30]</code></h3>
+<p>When a senior engineer corrects an agent, it signals a discrepancy between generic code generation and domain-specific API requirements or architectural preferences. Labeling these specific interactions provides the highest-quality signal for training models to avoid common mistakes, such as reinventing existing internal libraries.</p>
+<h3 id="3-bridging-the-junior-senior-knowledge-gap-via-llms-0610">3. Bridging the Junior-Senior Knowledge Gap via LLMs <code>[06:10]</code></h3>
+<p>Junior developers often accept agent-generated code at face value due to a lack of deep context. By using captured traces to train an 'agent-reviewer' (a digital twin of a senior engineer), teams can provide automated guardrails that catch stylistic or architectural errors before they reach human review.</p>
+<h3 id="4-skills-vs-fine-tuning-where-to-start-1010">4. Skills vs. Fine-Tuning: Where to Start <code>[10:10]</code></h3>
+<p>While fine-tuning is powerful, the speaker recommends starting by writing 'skills'—tool-use patterns derived from session data—as they often provide more immediate ROI. Fine-tuning or DPO (Direct Preference Optimization) should only be pursued once you have a massive, well-labeled dataset and a clear requirement for behavior that cannot be satisfied via system prompts.</p>
+<h3 id="5-quantized-fine-tuning-for-small-language-models-1040">5. Quantized Fine-Tuning for Small Language Models <code>[10:40]</code></h3>
+<p>Utilizing architectures like Qwen-4B allows for efficient fine-tuning on consumer-grade hardware like the NVIDIA 5090. Adapters act as 'notes in the margin' of the base model, providing a cost-effective way to customize model behavior without the massive compute overhead of full model training.</p>
+<h2 id="technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</h2>
+<ul>
+<li>tapes.dev</li>
+<li>stereos</li>
+<li>sweeper-agent</li>
+<li>qwen-4b</li>
+<li>paper-compute</li>
+<li>fireworks-ai</li>
+<li>brev.dev</li>
+<li>direct-preference-optimization-dpo</li>
+<li>lora</li>
+</ul>
+<h2 id="key-timestamps">Key Timestamps</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th scope="col">Timestamp</th>
+<th scope="col">Topic</th>
+<th scope="col">Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>01:50</code></td>
+<td><strong>Capturing Agent Sessions</strong></td>
+<td>Introduction to Tapes and the importance of collecting telemetry for all agent-based development.</td>
+</tr>
+<tr>
+<td><code>02:40</code></td>
+<td><strong>Building Self-Healing Infrastructure</strong></td>
+<td>Using parallel agents to scale defined work tasks like documentation and test writing.</td>
+</tr>
+<tr>
+<td><code>04:30</code></td>
+<td><strong>Labeling 'Push-Back' Sessions</strong></td>
+<td>The importance of capturing human-in-the-loop corrections as a high-signal data source.</td>
+</tr>
+<tr>
+<td><code>06:20</code></td>
+<td><strong>The Twin Reviewer Concept</strong></td>
+<td>Developing a tool that mimics specific senior engineer feedback patterns to automate code reviews.</td>
+</tr>
+<tr>
+<td><code>10:30</code></td>
+<td><strong>Fine-Tuning Strategies</strong></td>
+<td>Comparing specialized fine-tuning (LoRA/adapters) versus DPO and the compute requirements for each.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</h2>
+<ul>
+<li>Implement telemetry capture for all local AI agent interactions immediately to start building a proprietary training dataset.</li>
+<li>Prioritize building deterministic 'skills' or tools based on your session traces before attempting full model fine-tuning.</li>
+<li>Identify common 'push-back' patterns—such as the tendency to reinvent existing libraries—and create automated linter-like agents to prevent those specific behaviors.</li>
+<li>Use Qwen or other smaller 4B-7B models with adapters for specialized tasks to keep training costs and latency manageable.</li>
+</ul>
+<h2 id="transcript-review-notes">Transcript Review Notes</h2>
+<p>A high-energy, practitioner-focused technical talk emphasizing the importance of treating AI-human interaction logs as a first-class engineering artifact.</p>
+      </div>
+    </article>
+    <nav class="pager" aria-label="Adjacent summaries"><a class="pager-link" href="../../2026-11-10/give-your-on-call-its-own-ai-teammate-swaapnika-motapothula-chinmay-gandhi-vlad/index.html">
+  <span class="pager-label">← Newer talk (2026-11-10)</span>
+  <span class="pager-title">Give Your On-Call Its Own AI Teammate - Swaapnika Motapothula, Chinmay Gandhi &amp; Vlad Tsvang, Meta</span>
+</a><a class="pager-link" href="../../2026-11-10/the-agents-were-fine-everything-around-them-broke-joey-wang-harvey/index.html">
+  <span class="pager-label">Older talk (2026-11-10) →</span>
+  <span class="pager-title">The Agents Were Fine. Everything Around Them Broke. - Joey Wang, Harvey</span>
+</a></nav>
+  </div>
+
+  <aside class="article-aside" aria-label="Talk navigation">
+    <nav class="aside-card aside-card--ice" aria-label="On this page">
+      <h2>On This Page</h2>
+      <ul class="toc-list">
+        <li><a href="#tldr">TL;DR</a></li><li><a href="#key-learning-points">Key Learning Points</a></li><li><a href="#technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</a></li><li><a href="#key-timestamps">Key Timestamps</a></li><li><a href="#actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</a></li><li><a href="#transcript-review-notes">Transcript Review Notes</a></li>
+      </ul>
+    </nav>
+    <div class="aside-card aside-card--navy">
+  <h2>Stack &amp; Concepts</h2>
+  <div class="card-tags"><span class="mini-tag">tapes.dev</span><span class="mini-tag">stereos</span><span class="mini-tag">sweeper-agent</span><span class="mini-tag">qwen-4b</span><span class="mini-tag">paper-compute</span><span class="mini-tag">fireworks-ai</span><span class="mini-tag">brev.dev</span><span class="mini-tag">direct-preference-optimization-dpo</span><span class="mini-tag">lora</span></div>
+</div>
+    <div class="aside-card aside-card--ice">
+      <h2>At a Glance</h2>
+      <div class="aside-metrics">
+        <div class="aside-metric-item">
+          <span class="aside-metric-val">04</span>
+          <span class="aside-metric-lbl">Insights</span>
+        </div>
+        <div class="aside-metric-item">
+          <span class="aside-metric-val">03m</span>
+          <span class="aside-metric-lbl">Read Time</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Engineering notes from <a href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">@aiDotEngineer</a> talks.</span>
+      <span><a href="../../reflections/index.html">Monthly Reflection</a> · <a href="../../how-it-works/index.html">How it works</a> · <a href="../../feed.xml">RSS</a> · <a href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

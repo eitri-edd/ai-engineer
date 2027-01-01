@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+try {
+  var saved = localStorage.getItem("color-scheme");
+  if (saved === "light" || saved === "dark") {
+    document.querySelector('meta[name="color-scheme"]').content = saved;
+  }
+} catch (e) {}
+</script>
+  <title>Your AI Pilots Won&#x27;t Move the P&amp;L. Here&#x27;s What Will - Adam Nahari, Apollo — AI Engineer Digest</title>
+  <meta name="description" content="Successfully moving the P&amp;L with AI requires shifting focus from generic engineering tasks to intensive organizational change management. The most impactful projects are &#x27;core operational AI&#x27; initiatives that redesign business workflows end-to-end rather than just layering automation over existing, inefficient processes.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%2307142B'/%3E%3Cstop offset='60%25' stop-color='%231D4ED8'/%3E%3Cstop offset='100%25' stop-color='%2338BDF8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z' fill='%23F8FBFF'/%3E%3C/svg%3E">
+  <link rel="alternate" type="application/atom+xml" title="AI Engineer Digest Atom Feed" href="../../feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+  <a class="skip-link visually-hidden" href="#main-content">Skip to main content</a>
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="brand-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#07142B"/>
+            <stop offset="55%" stop-color="#1D4ED8"/>
+            <stop offset="100%" stop-color="#38BDF8"/>
+          </linearGradient>
+        </defs>
+        <rect width="32" height="32" rx="9" fill="url(#brand-grad)"/>
+        <path d="M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z" fill="#F8FBFF"/>
+        <circle cx="16" cy="22.8" r="2" fill="#93C5FD"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-title">AI Engineer Digest</span>
+        <span class="brand-sub">@aiDotEngineer</span>
+      </span>
+    </a>
+    <nav class="header-nav" aria-label="Primary">
+      <a class="nav-link" href="../../index.html">Overview</a>
+      <a class="nav-link" href="../../reflections/index.html">Monthly Reflection</a>
+      <a class="nav-link" href="../../how-it-works/index.html">How It Works</a>
+      <a class="nav-link" href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a class="nav-link" href="../../feed.xml">RSS</a>
+      <a class="nav-link" href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme">
+        <span class="icon-to-dark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span>Dark</span>
+        </span>
+        <span class="icon-to-light">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <span>Light</span>
+        </span>
+      </button>
+    </nav>
+  </div>
+</header>
+  <main id="main-content" class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumbs" id="top">
+  <ol>
+    <li><a href="../../index.html">Overview</a></li>
+    <li><a href="../../index.html#week-2026-W45">Week of Nov 02 – Nov 08, 2026</a></li>
+    <li><a href="#top" aria-current="page">2026-11-02</a></li>
+  </ol>
+</nav>
+
+<section class="article-hero-bento">
+  <header class="bento-card bento-card--ice article-header-card reveal-card" style="--reveal-delay: 0ms;">
+    <div>
+      <span class="hero-kicker">AI Engineer · 2026-11-02</span>
+      <h1>Your AI Pilots Won&#x27;t Move the P&amp;L. Here&#x27;s What Will - Adam Nahari, Apollo</h1>
+    </div>
+    <div class="article-meta">
+      <span>3 min read</span>
+      <span>Speakers: Adam Nahari (Apollo)</span>
+    </div>
+    <div class="card-tags"><span class="mini-tag">#business-strategy</span><span class="mini-tag">#change-management</span><span class="mini-tag">#operational-ai</span><span class="mini-tag">#project-management</span><span class="mini-tag">#workflow-optimization</span></div>
+    <div class="article-actions">
+      <a class="btn btn-primary" href="https://www.youtube.com/watch?v=vUJDyDnqT4c" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+      <a class="btn btn-secondary" href="https://github.com/eitri-edd/ai-engineer/blob/main/2026-11-02/your-ai-pilots-won-t-move-the-p-l-here-s-what-will-adam-nahari-apollo.md" target="_blank" rel="noopener noreferrer">Source Markdown</a>
+    </div>
+  </header>
+
+  <div class="bento-card bento-card--navy article-media-card reveal-card" style="--reveal-delay: 70ms;">
+    <a class="video-hero" href="https://www.youtube.com/watch?v=vUJDyDnqT4c" target="_blank" rel="noopener noreferrer">
+      <img src="https://i.ytimg.com/vi/vUJDyDnqT4c/hqdefault.jpg" alt="Your AI Pilots Won&#x27;t Move the P&amp;L. Here&#x27;s What Will - Adam Nahari, Apollo" width="960" height="540" fetchpriority="high" decoding="async">
+      <div class="optical-frame" aria-hidden="true"></div>
+      <span class="play-pill">▶ Watch full talk</span>
+    </a>
+    <div class="media-telemetry">
+      <span>4 key insights</span>
+      <span>5 concepts &amp; tools</span>
+    </div>
+  </div>
+</section>
+
+<div class="article-shell">
+  <div>
+    <article class="prose-card">
+      <div class="prose">
+        <h2 id="tldr">TL;DR</h2>
+<p>Successfully moving the P&amp;L with AI requires shifting focus from generic engineering tasks to intensive organizational change management. The most impactful projects are 'core operational AI' initiatives that redesign business workflows end-to-end rather than just layering automation over existing, inefficient processes.</p>
+<h2 id="key-learning-points">Key Learning Points</h2>
+<h3 id="1-prioritize-core-operational-ai-over-general-productivity-0401">1. Prioritize Core Operational AI over General Productivity <code>[04:01]</code></h3>
+<p>General productivity tools (chatbots, co-pilots) often provide value that is competed away in the market. To realize material EBIT impact, engineers must build 'layer three' operational AI that is embedded directly into proprietary business processes and cannot be purchased off the shelf.</p>
+<h3 id="2-maintain-a-51-ratio-of-change-management-to-engineering-0240">2. Maintain a 5:1 Ratio of Change Management to Engineering <code>[02:40]</code></h3>
+<p>Successful AI transformation is roughly 80% organizational change management and 20% engineering. As foundation models improve and commoditize, the engineering burden shrinks, making adoption, workflow redesign, and stakeholder buy-in the primary bottlenecks for success.</p>
+<h3 id="3-redesign-workflows-for-10x-gains-vs-10-gains-0720">3. Redesign Workflows for 10x Gains vs 10% Gains <code>[07:20]</code></h3>
+<p>Incremental automation (giving a human a slightly faster tool) yields only marginal improvements. A 10x impact requires rethinking the end-to-end workflow, such as replacing a manual, sub-optimal heuristic process with an automated optimization engine that ranks solutions by cost in seconds.</p>
+<h3 id="4-identify-use-cases-via-pl-metrics-0551">4. Identify Use Cases via P&amp;L Metrics <code>[05:51]</code></h3>
+<p>Select AI projects by starting with the business's North Star metrics (e.g., EBITDA). Filter potential use cases for ones that are measurable, have clear baselines agreed upon in advance, possess owned data, and have a dedicated champion from the operational side.</p>
+<h3 id="5-establish-rigorous-kill-metrics-and-financial-gates-1240">5. Establish Rigorous Kill Metrics and Financial Gates <code>[12:40]</code></h3>
+<p>Before beginning a pilot, define specific time, performance, and adoption gates. Projects should be evaluated against unit economics to ensure that the cost of compute, tokens, and personnel is significantly lower than the projected business value, allowing for early termination of failing initiatives.</p>
+<h3 id="6-embedded-collaboration-with-domain-experts-1020">6. Embedded Collaboration with Domain Experts <code>[10:20]</code></h3>
+<p>AI engineers must work directly with business users (e.g., crew schedulers) throughout the design and testing phases. This 'build with the business' approach ensures the tool actually fits the user's operational reality, which is critical for adoption and trust.</p>
+<h2 id="technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</h2>
+<ul>
+<li>optimization-engines</li>
+<li>decision-support-systems</li>
+<li>unit-economics-modeling</li>
+<li>ab-testing</li>
+<li>e-b-i-t-a</li>
+</ul>
+<h2 id="key-timestamps">Key Timestamps</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th scope="col">Timestamp</th>
+<th scope="col">Topic</th>
+<th scope="col">Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>00:20</code></td>
+<td><strong>The Workflow Problem</strong></td>
+<td>Describing the manual, high-stakes process of airline crew scheduling as a primary target for AI transformation.</td>
+</tr>
+<tr>
+<td><code>03:30</code></td>
+<td><strong>The Three Layers of AI</strong></td>
+<td>Distinguishing between general productivity, domain-specific retrieval, and core operational AI.</td>
+</tr>
+<tr>
+<td><code>07:50</code></td>
+<td><strong>Incremental vs Transformational Gains</strong></td>
+<td>Contrasting the 10% automation play with the 10x workflow redesign strategy.</td>
+</tr>
+<tr>
+<td><code>09:10</code></td>
+<td><strong>CEO Commitment</strong></td>
+<td>Emphasizing that without explicit top-level alignment, AI initiatives suffer from resource starvation and scheduling conflicts.</td>
+</tr>
+<tr>
+<td><code>12:40</code></td>
+<td><strong>Defining Kill Metrics</strong></td>
+<td>Discussing the necessity of pre-defining success criteria and working with the CFO to track project scalability.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</h2>
+<ul>
+<li>Align every AI project with a clear, measurable P&amp;L driver before starting development.</li>
+<li>Do not automate legacy processes; map the ideal end-to-end workflow first, then apply the AI solution to that target state.</li>
+<li>Ensure your business stakeholders have hands-on experience with AI tools so they can provide informed feedback during the design process.</li>
+<li>Force project termination by setting hard 'kill metrics' (time, performance, or adoption) before writing any production code.</li>
+</ul>
+<h2 id="transcript-review-notes">Transcript Review Notes</h2>
+<p>This is a keynote-style presentation focused on the business strategy and organizational prerequisites for driving material financial value through AI, rather than a deep dive into model architecture.</p>
+      </div>
+    </article>
+    <nav class="pager" aria-label="Adjacent summaries"><a class="pager-link" href="../../2026-11-02/ai-writes-code-faster-than-your-team-can-review-it-andrew-norrish-sourcegraph/index.html">
+  <span class="pager-label">← Newer talk (2026-11-02)</span>
+  <span class="pager-title">AI Writes Code Faster Than Your Team Can Review It - Andrew Norrish, Sourcegraph</span>
+</a><a class="pager-link" href="../../2026-11-02/i-don-t-fear-ai-slop-i-fear-untold-stories-zack-proser-workos/index.html">
+  <span class="pager-label">Older talk (2026-11-02) →</span>
+  <span class="pager-title">I Don&#x27;t Fear AI Slop. I Fear Untold Stories - Zack Proser, WorkOS</span>
+</a></nav>
+  </div>
+
+  <aside class="article-aside" aria-label="Talk navigation">
+    <nav class="aside-card aside-card--ice" aria-label="On this page">
+      <h2>On This Page</h2>
+      <ul class="toc-list">
+        <li><a href="#tldr">TL;DR</a></li><li><a href="#key-learning-points">Key Learning Points</a></li><li><a href="#technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</a></li><li><a href="#key-timestamps">Key Timestamps</a></li><li><a href="#actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</a></li><li><a href="#transcript-review-notes">Transcript Review Notes</a></li>
+      </ul>
+    </nav>
+    <div class="aside-card aside-card--navy">
+  <h2>Stack &amp; Concepts</h2>
+  <div class="card-tags"><span class="mini-tag">optimization-engines</span><span class="mini-tag">decision-support-systems</span><span class="mini-tag">unit-economics-modeling</span><span class="mini-tag">ab-testing</span><span class="mini-tag">e-b-i-t-a</span></div>
+</div>
+    <div class="aside-card aside-card--ice">
+      <h2>At a Glance</h2>
+      <div class="aside-metrics">
+        <div class="aside-metric-item">
+          <span class="aside-metric-val">04</span>
+          <span class="aside-metric-lbl">Insights</span>
+        </div>
+        <div class="aside-metric-item">
+          <span class="aside-metric-val">03m</span>
+          <span class="aside-metric-lbl">Read Time</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Engineering notes from <a href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">@aiDotEngineer</a> talks.</span>
+      <span><a href="../../reflections/index.html">Monthly Reflection</a> · <a href="../../how-it-works/index.html">How it works</a> · <a href="../../feed.xml">RSS</a> · <a href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

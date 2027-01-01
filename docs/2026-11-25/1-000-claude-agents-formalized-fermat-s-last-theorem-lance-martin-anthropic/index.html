@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+try {
+  var saved = localStorage.getItem("color-scheme");
+  if (saved === "light" || saved === "dark") {
+    document.querySelector('meta[name="color-scheme"]').content = saved;
+  }
+} catch (e) {}
+</script>
+  <title>1,000 Claude Agents Formalized Fermat&#x27;s Last Theorem — Lance Martin, Anthropic — AI Engineer Digest</title>
+  <meta name="description" content="This talk explores how advanced agents can autonomously solve long-horizon, complex tasks like formalizing mathematics using simple primitives like Git and SQL. It highlights how newer models exhibit superior &#x27;memory salience&#x27; and demonstrates that autonomous &#x27;dreaming&#x27; processes allow agents to reflect on, correct, and organize their own knowledge bases into coherent representations like wikis.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%2307142B'/%3E%3Cstop offset='60%25' stop-color='%231D4ED8'/%3E%3Cstop offset='100%25' stop-color='%2338BDF8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z' fill='%23F8FBFF'/%3E%3C/svg%3E">
+  <link rel="alternate" type="application/atom+xml" title="AI Engineer Digest Atom Feed" href="../../feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+  <a class="skip-link visually-hidden" href="#main-content">Skip to main content</a>
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="brand-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#07142B"/>
+            <stop offset="55%" stop-color="#1D4ED8"/>
+            <stop offset="100%" stop-color="#38BDF8"/>
+          </linearGradient>
+        </defs>
+        <rect width="32" height="32" rx="9" fill="url(#brand-grad)"/>
+        <path d="M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z" fill="#F8FBFF"/>
+        <circle cx="16" cy="22.8" r="2" fill="#93C5FD"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-title">AI Engineer Digest</span>
+        <span class="brand-sub">@aiDotEngineer</span>
+      </span>
+    </a>
+    <nav class="header-nav" aria-label="Primary">
+      <a class="nav-link" href="../../index.html">Overview</a>
+      <a class="nav-link" href="../../reflections/index.html">Monthly Reflection</a>
+      <a class="nav-link" href="../../how-it-works/index.html">How It Works</a>
+      <a class="nav-link" href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a class="nav-link" href="../../feed.xml">RSS</a>
+      <a class="nav-link" href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme">
+        <span class="icon-to-dark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span>Dark</span>
+        </span>
+        <span class="icon-to-light">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <span>Light</span>
+        </span>
+      </button>
+    </nav>
+  </div>
+</header>
+  <main id="main-content" class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumbs" id="top">
+  <ol>
+    <li><a href="../../index.html">Overview</a></li>
+    <li><a href="../../index.html#week-2026-W48">Week of Nov 23 – Nov 29, 2026</a></li>
+    <li><a href="#top" aria-current="page">2026-11-25</a></li>
+  </ol>
+</nav>
+
+<section class="article-hero-bento">
+  <header class="bento-card bento-card--ice article-header-card reveal-card" style="--reveal-delay: 0ms;">
+    <div>
+      <span class="hero-kicker">AI Engineer · 2026-11-25</span>
+      <h1>1,000 Claude Agents Formalized Fermat&#x27;s Last Theorem — Lance Martin, Anthropic</h1>
+    </div>
+    <div class="article-meta">
+      <span>3 min read</span>
+      <span>Speakers: Lance Martin (Anthropic)</span>
+    </div>
+    <div class="card-tags"><span class="mini-tag">#autonomous-agents</span><span class="mini-tag">#formal-methods</span><span class="mini-tag">#llm-reasoning</span><span class="mini-tag">#memory-management</span><span class="mini-tag">#multi-agent</span></div>
+    <div class="article-actions">
+      <a class="btn btn-primary" href="https://www.youtube.com/watch?v=wrfbI5eyLAI" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+      <a class="btn btn-secondary" href="https://github.com/eitri-edd/ai-engineer/blob/main/2026-11-25/1-000-claude-agents-formalized-fermat-s-last-theorem-lance-martin-anthropic.md" target="_blank" rel="noopener noreferrer">Source Markdown</a>
+    </div>
+  </header>
+
+  <div class="bento-card bento-card--navy article-media-card reveal-card" style="--reveal-delay: 70ms;">
+    <a class="video-hero" href="https://www.youtube.com/watch?v=wrfbI5eyLAI" target="_blank" rel="noopener noreferrer">
+      <img src="https://i.ytimg.com/vi/wrfbI5eyLAI/hqdefault.jpg" alt="1,000 Claude Agents Formalized Fermat&#x27;s Last Theorem — Lance Martin, Anthropic" width="960" height="540" fetchpriority="high" decoding="async">
+      <div class="optical-frame" aria-hidden="true"></div>
+      <span class="play-pill">▶ Watch full talk</span>
+    </a>
+    <div class="media-telemetry">
+      <span>4 key insights</span>
+      <span>7 concepts &amp; tools</span>
+    </div>
+  </div>
+</section>
+
+<div class="article-shell">
+  <div>
+    <article class="prose-card">
+      <div class="prose">
+        <h2 id="tldr">TL;DR</h2>
+<p>This talk explores how advanced agents can autonomously solve long-horizon, complex tasks like formalizing mathematics using simple primitives like Git and SQL. It highlights how newer models exhibit superior 'memory salience' and demonstrates that autonomous 'dreaming' processes allow agents to reflect on, correct, and organize their own knowledge bases into coherent representations like wikis.</p>
+<h2 id="key-learning-points">Key Learning Points</h2>
+<h3 id="1-autonomous-long-horizon-orchestration-with-simple-primitives-0430">1. Autonomous long-horizon orchestration with simple primitives <code>[04:30]</code></h3>
+<p>By providing agents with minimal state management (a database for task tracking and Git for code versioning), a team of 1,000 agents can coordinate to solve extremely long-horizon problems like Fermat's Last Theorem without domain-specific scaffolding. The lead agent dynamically creates database tables for subtask delegation, role assignment, and progress reporting without explicit instructions.</p>
+<h3 id="2-model-maturity-improves-memory-salience-and-retrieval-1215">2. Model maturity improves memory salience and retrieval <code>[12:15]</code></h3>
+<p>Larger, more advanced models demonstrate better intuition regarding what information is worth persisting. Smaller or older models often fail to use memory or write low-quality, 'unwashed' data, whereas newer models filter for strategic insights that actually improve downstream task performance.</p>
+<h3 id="3-the-memory-dreaming-paradox-writing-vs-reflecting-1120">3. The memory-dreaming paradox: writing vs. reflecting <code>[11:20]</code></h3>
+<p>Agents often write memories myopically while performing tasks, leading to fragmentation or redundant data. 'Dreaming' is an asynchronous process where the agent reflects over past transcripts and memory notes to consolidate information, build coherent indices (like wikis), and preemptively load relevant context into future sessions.</p>
+<h3 id="4-using-dreaming-to-correct-poisonous-memory-1615">4. Using 'dreaming' to correct poisonous memory <code>[16:15]</code></h3>
+<p>Agents can inadvertently save incorrect information to their memory store, which then creates failure loops where they repeat past mistakes. Dreaming allows the agent to audit these memories during idle time, identify inconsistencies, and patch those errors, effectively performing a state-correction process similar to hippocampal consolidation.</p>
+<h3 id="5-building-structured-knowledge-from-unstructured-data-1800">5. Building structured knowledge from unstructured data <code>[18:00]</code></h3>
+<p>Raw transcripts are too noisy for effective retrieval. By using a dreaming phase, agents can transform chaotic event logs into structured representations like wikis. Combining these synthesized wikis with traditional semantic search tools significantly outperforms raw search alone.</p>
+<h2 id="technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</h2>
+<ul>
+<li>Claude 3.5 Sonnet</li>
+<li>Lean (Proof assistant)</li>
+<li>Git</li>
+<li>SQL</li>
+<li>CL-bench</li>
+<li>Multi-agent orchestration</li>
+<li>Proof-to-Me (proof orchestration platform)</li>
+</ul>
+<h2 id="key-timestamps">Key Timestamps</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th scope="col">Timestamp</th>
+<th scope="col">Topic</th>
+<th scope="col">Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>01:00</code></td>
+<td><strong>Formalizing Fermat's Last Theorem</strong></td>
+<td>Discussion on using Lean and AI agents to computationally verify mathematical proofs.</td>
+</tr>
+<tr>
+<td><code>03:45</code></td>
+<td><strong>1,000-Agent Architecture</strong></td>
+<td>Overview of the sandbox-based multi-agent system using simple Git and SQL primitives.</td>
+</tr>
+<tr>
+<td><code>07:30</code></td>
+<td><strong>Autonomous Coordination</strong></td>
+<td>Visualization of the lead agent autonomously creating tables to manage 999 workers.</td>
+</tr>
+<tr>
+<td><code>10:50</code></td>
+<td><strong>Memory Paradigms</strong></td>
+<td>Introduction to the concept of agent memory as a balance between greedy writing and reflective dreaming.</td>
+</tr>
+<tr>
+<td><code>15:30</code></td>
+<td><strong>Correcting Memory via Dreaming</strong></td>
+<td>Examples of how agents use reflection to rescue themselves from trapped game loops caused by bad memory.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</h2>
+<ul>
+<li>Use simple, shared database primitives (e.g., status tables) rather than complex proprietary middleware for agent coordination.</li>
+<li>Implement an asynchronous 'dreaming' or 'reflection' loop to audit and consolidate agent memories instead of relying solely on raw logs.</li>
+<li>Treat memory as a dynamic knowledge base; let agents build and maintain wiki-like structures to improve retrieval over simple semantic search.</li>
+<li>Monitor agents for 'poisonous' memories that trigger failure loops; periodically run reflection tasks to prune or correct stored information.</li>
+</ul>
+<h2 id="transcript-review-notes">Transcript Review Notes</h2>
+<p>Technical talk describing experimental results from Anthropic's research on long-horizon multi-agent systems and agent memory architectures.</p>
+      </div>
+    </article>
+    <nav class="pager" aria-label="Adjacent summaries"><a class="pager-link" href="../../2026-11-26/stop-building-software-factories-justin-mccarthy-diffusion/index.html">
+  <span class="pager-label">← Newer talk (2026-11-26)</span>
+  <span class="pager-title">Stop Building Software Factories — Justin McCarthy, Diffusion</span>
+</a><a class="pager-link" href="../../2026-11-25/how-21-people-built-a-100m-agent-company-quinn-slack-amp/index.html">
+  <span class="pager-label">Older talk (2026-11-25) →</span>
+  <span class="pager-title">How 21 People Built a $100M+ Agent Company — Quinn Slack, Amp</span>
+</a></nav>
+  </div>
+
+  <aside class="article-aside" aria-label="Talk navigation">
+    <nav class="aside-card aside-card--ice" aria-label="On this page">
+      <h2>On This Page</h2>
+      <ul class="toc-list">
+        <li><a href="#tldr">TL;DR</a></li><li><a href="#key-learning-points">Key Learning Points</a></li><li><a href="#technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</a></li><li><a href="#key-timestamps">Key Timestamps</a></li><li><a href="#actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</a></li><li><a href="#transcript-review-notes">Transcript Review Notes</a></li>
+      </ul>
+    </nav>
+    <div class="aside-card aside-card--navy">
+  <h2>Stack &amp; Concepts</h2>
+  <div class="card-tags"><span class="mini-tag">Claude 3.5 Sonnet</span><span class="mini-tag">Lean (Proof assistant)</span><span class="mini-tag">Git</span><span class="mini-tag">SQL</span><span class="mini-tag">CL-bench</span><span class="mini-tag">Multi-agent orchestration</span><span class="mini-tag">Proof-to-Me (proof orchestration platform)</span></div>
+</div>
+    <div class="aside-card aside-card--ice">
+      <h2>At a Glance</h2>
+      <div class="aside-metrics">
+        <div class="aside-metric-item">
+          <span class="aside-metric-val">04</span>
+          <span class="aside-metric-lbl">Insights</span>
+        </div>
+        <div class="aside-metric-item">
+          <span class="aside-metric-val">03m</span>
+          <span class="aside-metric-lbl">Read Time</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Engineering notes from <a href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">@aiDotEngineer</a> talks.</span>
+      <span><a href="../../reflections/index.html">Monthly Reflection</a> · <a href="../../how-it-works/index.html">How it works</a> · <a href="../../feed.xml">RSS</a> · <a href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

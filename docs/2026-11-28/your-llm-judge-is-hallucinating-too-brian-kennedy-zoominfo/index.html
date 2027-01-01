@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+try {
+  var saved = localStorage.getItem("color-scheme");
+  if (saved === "light" || saved === "dark") {
+    document.querySelector('meta[name="color-scheme"]').content = saved;
+  }
+} catch (e) {}
+</script>
+  <title>Your LLM Judge Is Hallucinating Too — Brian Kennedy, ZoomInfo — AI Engineer Digest</title>
+  <meta name="description" content="LLM-based judges are prone to &#x27;rubber-stamping&#x27; agent failures by prioritizing narrative summaries over objective tool execution logs. Replacing monolithic &#x27;is this good?&#x27; LLM prompts with deterministic, structured &#x27;yes/no&#x27; decision models significantly improves reliability, speed, and cost-efficiency.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%2307142B'/%3E%3Cstop offset='60%25' stop-color='%231D4ED8'/%3E%3Cstop offset='100%25' stop-color='%2338BDF8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z' fill='%23F8FBFF'/%3E%3C/svg%3E">
+  <link rel="alternate" type="application/atom+xml" title="AI Engineer Digest Atom Feed" href="../../feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+  <a class="skip-link visually-hidden" href="#main-content">Skip to main content</a>
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="brand-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#07142B"/>
+            <stop offset="55%" stop-color="#1D4ED8"/>
+            <stop offset="100%" stop-color="#38BDF8"/>
+          </linearGradient>
+        </defs>
+        <rect width="32" height="32" rx="9" fill="url(#brand-grad)"/>
+        <path d="M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z" fill="#F8FBFF"/>
+        <circle cx="16" cy="22.8" r="2" fill="#93C5FD"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-title">AI Engineer Digest</span>
+        <span class="brand-sub">@aiDotEngineer</span>
+      </span>
+    </a>
+    <nav class="header-nav" aria-label="Primary">
+      <a class="nav-link" href="../../index.html">Overview</a>
+      <a class="nav-link" href="../../reflections/index.html">Monthly Reflection</a>
+      <a class="nav-link" href="../../how-it-works/index.html">How It Works</a>
+      <a class="nav-link" href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a class="nav-link" href="../../feed.xml">RSS</a>
+      <a class="nav-link" href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme">
+        <span class="icon-to-dark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span>Dark</span>
+        </span>
+        <span class="icon-to-light">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <span>Light</span>
+        </span>
+      </button>
+    </nav>
+  </div>
+</header>
+  <main id="main-content" class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumbs" id="top">
+  <ol>
+    <li><a href="../../index.html">Overview</a></li>
+    <li><a href="../../index.html#week-2026-W48">Week of Nov 23 – Nov 29, 2026</a></li>
+    <li><a href="#top" aria-current="page">2026-11-28</a></li>
+  </ol>
+</nav>
+
+<section class="article-hero-bento">
+  <header class="bento-card bento-card--ice article-header-card reveal-card" style="--reveal-delay: 0ms;">
+    <div>
+      <span class="hero-kicker">AI Engineer · 2026-11-28</span>
+      <h1>Your LLM Judge Is Hallucinating Too — Brian Kennedy, ZoomInfo</h1>
+    </div>
+    <div class="article-meta">
+      <span>3 min read</span>
+      <span>Speakers: Brian Kennedy (Engineer, ZoomInfo)</span>
+    </div>
+    <div class="card-tags"><span class="mini-tag">#agent-evaluation</span><span class="mini-tag">#llm-as-a-judge</span><span class="mini-tag">#multi-agent-systems</span><span class="mini-tag">#observability</span><span class="mini-tag">#reliability-engineering</span></div>
+    <div class="article-actions">
+      <a class="btn btn-primary" href="https://www.youtube.com/watch?v=DQwcuXgAIA0" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+      <a class="btn btn-secondary" href="https://github.com/eitri-edd/ai-engineer/blob/main/2026-11-28/your-llm-judge-is-hallucinating-too-brian-kennedy-zoominfo.md" target="_blank" rel="noopener noreferrer">Source Markdown</a>
+    </div>
+  </header>
+
+  <div class="bento-card bento-card--navy article-media-card reveal-card" style="--reveal-delay: 70ms;">
+    <a class="video-hero" href="https://www.youtube.com/watch?v=DQwcuXgAIA0" target="_blank" rel="noopener noreferrer">
+      <img src="https://i.ytimg.com/vi/DQwcuXgAIA0/hqdefault.jpg" alt="Your LLM Judge Is Hallucinating Too — Brian Kennedy, ZoomInfo" width="960" height="540" fetchpriority="high" decoding="async">
+      <div class="optical-frame" aria-hidden="true"></div>
+      <span class="play-pill">▶ Watch full talk</span>
+    </a>
+    <div class="media-telemetry">
+      <span>4 key insights</span>
+      <span>5 concepts &amp; tools</span>
+    </div>
+  </div>
+</section>
+
+<div class="article-shell">
+  <div>
+    <article class="prose-card">
+      <div class="prose">
+        <h2 id="tldr">TL;DR</h2>
+<p>LLM-based judges are prone to 'rubber-stamping' agent failures by prioritizing narrative summaries over objective tool execution logs. Replacing monolithic 'is this good?' LLM prompts with deterministic, structured 'yes/no' decision models significantly improves reliability, speed, and cost-efficiency.</p>
+<h2 id="key-learning-points">Key Learning Points</h2>
+<h3 id="1-llm-judges-are-biased-toward-narrative-over-evidence-0130">1. LLM judges are biased toward narrative over evidence <code>[01:30]</code></h3>
+<p>When an LLM judge evaluates an agent's output, it often exhibits confirmation bias, favoring a well-written, confident summary over the raw, discordant tool logs (receipts). This causes judges to overlook critical failures where the agent fabricated successes that the underlying tool calls never actually achieved.</p>
+<h3 id="2-quantify-judge-reliability-with-ground-truth-offline-evals-0345">2. Quantify judge reliability with ground-truth offline evals <code>[03:45]</code></h3>
+<p>To assess current judge performance, extract 500+ production steps and re-evaluate them using a stronger model with manual human verification. ZoomInfo discovered their existing judge was only correct 65% of the time, effectively performing no better than a coin flip.</p>
+<h3 id="3-decompose-complex-judgment-into-small-typed-queries-0515">3. Decompose complex judgment into small, typed queries <code>[05:15]</code></h3>
+<p>Instead of asking an LLM a vague, monolithic question, move to a set of fixed, yes/no 'typed' questions. This approach forces the evaluator to look specifically at the receipts, converting qualitative judgment into structured data validation.</p>
+<h3 id="4-leverage-decision-models-for-performance-and-observability-0610">4. Leverage decision models for performance and observability <code>[06:10]</code></h3>
+<p>Transitioning from generative models to specialized decision models (e.g., Jev) allows for calculating precise probabilities for success/failure. This enables a tiered architecture: high-confidence decisions are automated, while ambiguous cases (e.g., 30-70% probability) are routed to a heavier LLM judge for final verification.</p>
+<h3 id="5-implement-shadow-mode-to-benchmark-new-evaluation-strategies-0815">5. Implement shadow mode to benchmark new evaluation strategies <code>[08:15]</code></h3>
+<p>Before replacing an existing system, run new evaluation logic in 'shadow mode' where it logs decisions alongside the primary judge without influencing agent behavior. This allows for massive data collection and retrospective comparison against existing, failed logic.</p>
+<h2 id="technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</h2>
+<ul>
+<li>LLM-as-a-judge</li>
+<li>Jev</li>
+<li>ZoomInfo GTM Studio</li>
+<li>Salesforce</li>
+<li>Agent orchestration layer</li>
+</ul>
+<h2 id="key-timestamps">Key Timestamps</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th scope="col">Timestamp</th>
+<th scope="col">Topic</th>
+<th scope="col">Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>00:30</code></td>
+<td><strong>The Failure Mode</strong></td>
+<td>Demonstration of an agent fabricating a successful email schedule despite tool failures.</td>
+</tr>
+<tr>
+<td><code>03:45</code></td>
+<td><strong>Measuring the Judge</strong></td>
+<td>Using human-verified production samples to expose a 35% failure rate in the judge.</td>
+</tr>
+<tr>
+<td><code>06:00</code></td>
+<td><strong>Replacing Prompts with Typed Questions</strong></td>
+<td>Moving from monolithic LLM prompts to structured yes/no queries for evaluation.</td>
+</tr>
+<tr>
+<td><code>08:15</code></td>
+<td><strong>Shadow Mode Validation</strong></td>
+<td>Using shadow mode to generate 37,000 data points to compare model accuracy.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</h2>
+<ul>
+<li>Audit your current judge by comparing its output against raw tool logs (receipts) to detect 'rubber-stamping'.</li>
+<li>Deconstruct monolithic evaluation prompts into 5-10 small, objective 'yes/no' questions.</li>
+<li>Adopt a tiered evaluation architecture where low-confidence decisions from faster models are escalated to more expensive, comprehensive LLM judges.</li>
+<li>Run new evaluation logic in shadow mode for a significant duration before allowing it to influence live agent workflows.</li>
+</ul>
+<h2 id="transcript-review-notes">Transcript Review Notes</h2>
+<p>A technical talk detailing the transition from using generic LLM judges to structured, probability-based decision models for agent verification.</p>
+      </div>
+    </article>
+    <nav class="pager" aria-label="Adjacent summaries"><a class="pager-link" href="../../2026-11-28/autocomplete-for-actions-system-one-from-the-ui-to-the-db-scott-roberts-workday/index.html">
+  <span class="pager-label">← Newer talk (2026-11-28)</span>
+  <span class="pager-title">Autocomplete for Actions: System One from the UI to the DB — Scott Roberts, Workday</span>
+</a><a class="pager-link" href="../../2026-11-27/stop-paying-llm-prices-for-yes-or-no-answers-chinmay-goyal-glean/index.html">
+  <span class="pager-label">Older talk (2026-11-27) →</span>
+  <span class="pager-title">Stop Paying LLM Prices for Yes-or-No Answers — Chinmay Goyal, Glean</span>
+</a></nav>
+  </div>
+
+  <aside class="article-aside" aria-label="Talk navigation">
+    <nav class="aside-card aside-card--ice" aria-label="On this page">
+      <h2>On This Page</h2>
+      <ul class="toc-list">
+        <li><a href="#tldr">TL;DR</a></li><li><a href="#key-learning-points">Key Learning Points</a></li><li><a href="#technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</a></li><li><a href="#key-timestamps">Key Timestamps</a></li><li><a href="#actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</a></li><li><a href="#transcript-review-notes">Transcript Review Notes</a></li>
+      </ul>
+    </nav>
+    <div class="aside-card aside-card--navy">
+  <h2>Stack &amp; Concepts</h2>
+  <div class="card-tags"><span class="mini-tag">LLM-as-a-judge</span><span class="mini-tag">Jev</span><span class="mini-tag">ZoomInfo GTM Studio</span><span class="mini-tag">Salesforce</span><span class="mini-tag">Agent orchestration layer</span></div>
+</div>
+    <div class="aside-card aside-card--ice">
+      <h2>At a Glance</h2>
+      <div class="aside-metrics">
+        <div class="aside-metric-item">
+          <span class="aside-metric-val">04</span>
+          <span class="aside-metric-lbl">Insights</span>
+        </div>
+        <div class="aside-metric-item">
+          <span class="aside-metric-val">03m</span>
+          <span class="aside-metric-lbl">Read Time</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Engineering notes from <a href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">@aiDotEngineer</a> talks.</span>
+      <span><a href="../../reflections/index.html">Monthly Reflection</a> · <a href="../../how-it-works/index.html">How it works</a> · <a href="../../feed.xml">RSS</a> · <a href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

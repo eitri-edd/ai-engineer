@@ -5,7 +5,7 @@
   <id>https://eitri-edd.github.io/ai-engineer/feed.xml</id>
   <link href="https://eitri-edd.github.io/ai-engineer/feed.xml" rel="self"/>
   <link href="https://eitri-edd.github.io/ai-engineer/"/>
-  <updated>2026-12-30T04:26:13.679606+00:00</updated>
+  <updated>2027-01-01T10:14:08.050640+00:00</updated>
   <entry>
     <title>When Coding Agents Became an Everyday Tool</title>
     <id>https://eitri-edd.github.io/ai-engineer/2026-12-27/when-coding-agents-became-an-everyday-tool/</id>
@@ -239,5 +239,131 @@
     <published>2026-12-06T14:00:00+00:00</published>
     <updated>2026-12-29T08:25:03.002071+00:00</updated>
     <summary>Inference optimization for coding agents requires moving beyond micro-optimizing individual kernels to a systems-level view that includes intelligent model routing and end-to-end workload profiling. Philip demonstrates that real-world performance gains come from holistic orchestration—balancing model cost vs. efficacy and using agentic frameworks to automate kernel-level performance improvements.</summary>
+  </entry>
+  <entry>
+    <title>Scaling Enterprise AI: Platform Challenges Beyond MCP — Utkarsh Shrivastava, Netflix</title>
+    <id>https://eitri-edd.github.io/ai-engineer/2026-11-30/scaling-enterprise-ai-platform-challenges-beyond-mcp-utkarsh-shrivastava-netflix/</id>
+    <link href="https://eitri-edd.github.io/ai-engineer/2026-11-30/scaling-enterprise-ai-platform-challenges-beyond-mcp-utkarsh-shrivastava-netflix/" rel="alternate" type="text/html"/>
+    <link href="https://www.youtube.com/watch?v=CPFzXqnxIfk" rel="related" type="text/html"/>
+    <published>2026-11-30T20:00:08+00:00</published>
+    <updated>2027-01-01T10:04:04.089178+00:00</updated>
+    <summary>Scaling enterprise AI requires moving beyond simply connecting tools via MCPs to managing the semantic collision and authority conflicts that arise when multiple data sources provide overlapping but contextually different answers. The talk highlights that no single model solves these issues; instead, engineering teams must build &#x27;courts&#x27;—evaluation suites and routing logic—to mediate between competing data domains.</summary>
+  </entry>
+  <entry>
+    <title>Proactive Agent Engineering — Sydney Runkle, LangChain</title>
+    <id>https://eitri-edd.github.io/ai-engineer/2026-11-30/proactive-agent-engineering-sydney-runkle-langchain/</id>
+    <link href="https://eitri-edd.github.io/ai-engineer/2026-11-30/proactive-agent-engineering-sydney-runkle-langchain/" rel="alternate" type="text/html"/>
+    <link href="https://www.youtube.com/watch?v=cjiIvQqN5eI" rel="related" type="text/html"/>
+    <published>2026-11-30T14:00:11+00:00</published>
+    <updated>2027-01-01T10:04:00.985210+00:00</updated>
+    <summary>Proactive agent engineering marks a paradigm shift from reactive, task-based agents to goal-oriented agents that operate autonomously in the background. This transition demands a new focus on memory, human attention management, and asynchronous workflows to effectively handle continuous, long-term user goals.</summary>
+  </entry>
+  <entry>
+    <title>&quot;I&#x27;m more productive, but I&#x27;ve never felt so tired.&quot; — Scott Tolinski, @syntaxfm</title>
+    <id>https://eitri-edd.github.io/ai-engineer/2026-11-29/i-m-more-productive-but-i-ve-never-felt-so-tired-scott-tolinski-syntaxfm/</id>
+    <link href="https://eitri-edd.github.io/ai-engineer/2026-11-29/i-m-more-productive-but-i-ve-never-felt-so-tired-scott-tolinski-syntaxfm/" rel="alternate" type="text/html"/>
+    <link href="https://www.youtube.com/watch?v=6zJIyE-Wy_8" rel="related" type="text/html"/>
+    <published>2026-11-29T20:00:27+00:00</published>
+    <updated>2027-01-01T10:04:12.194352+00:00</updated>
+    <summary>AI coding assistants have introduced a variable reward system that triggers compulsive behavior, leading to severe burnout, sleep loss, and cognitive exhaustion among engineers. Understanding the psychological toll of AI-augmented development is as critical as mastering the technical workflow to maintain long-term professional sustainability.</summary>
+  </entry>
+  <entry>
+    <title>Ontologies as Guardrails for Agents — Frank Coyle, UC Berkeley</title>
+    <id>https://eitri-edd.github.io/ai-engineer/2026-11-29/ontologies-as-guardrails-for-agents-frank-coyle-uc-berkeley/</id>
+    <link href="https://eitri-edd.github.io/ai-engineer/2026-11-29/ontologies-as-guardrails-for-agents-frank-coyle-uc-berkeley/" rel="alternate" type="text/html"/>
+    <link href="https://www.youtube.com/watch?v=438fSpJ-FjE" rel="related" type="text/html"/>
+    <published>2026-11-29T14:00:07+00:00</published>
+    <updated>2027-01-01T10:04:11.616949+00:00</updated>
+    <summary>This talk argues for integrating neurosymbolic AI by combining the agentic capabilities of LLMs with formal ontologies and logical guardrails. By treating agent loops as data flows and enforcing data structures with standards like SHACL and RDFS, developers can mitigate LLM hallucinations and improve reliability in production systems.</summary>
+  </entry>
+  <entry>
+    <title>Autocomplete for Actions: System One from the UI to the DB — Scott Roberts, Workday</title>
+    <id>https://eitri-edd.github.io/ai-engineer/2026-11-28/autocomplete-for-actions-system-one-from-the-ui-to-the-db-scott-roberts-workday/</id>
+    <link href="https://eitri-edd.github.io/ai-engineer/2026-11-28/autocomplete-for-actions-system-one-from-the-ui-to-the-db-scott-roberts-workday/" rel="alternate" type="text/html"/>
+    <link href="https://www.youtube.com/watch?v=5hhlNHRVxB4" rel="related" type="text/html"/>
+    <published>2026-11-28T20:00:34+00:00</published>
+    <updated>2027-01-01T10:04:21.364424+00:00</updated>
+    <summary>Workday demonstrates using Jeff, a fast and lightweight decision/classification model, to replace heavy LLM-based agentic loops for real-time UI intent classification and database filtering. By treating classification as a high-speed probability task rather than a generative one, engineers can achieve sub-second responsiveness and dramatic cost savings.</summary>
+  </entry>
+  <entry>
+    <title>Your LLM Judge Is Hallucinating Too — Brian Kennedy, ZoomInfo</title>
+    <id>https://eitri-edd.github.io/ai-engineer/2026-11-28/your-llm-judge-is-hallucinating-too-brian-kennedy-zoominfo/</id>
+    <link href="https://eitri-edd.github.io/ai-engineer/2026-11-28/your-llm-judge-is-hallucinating-too-brian-kennedy-zoominfo/" rel="alternate" type="text/html"/>
+    <link href="https://www.youtube.com/watch?v=DQwcuXgAIA0" rel="related" type="text/html"/>
+    <published>2026-11-28T14:00:30+00:00</published>
+    <updated>2027-01-01T10:04:21.024691+00:00</updated>
+    <summary>LLM-based judges are prone to &#x27;rubber-stamping&#x27; agent failures by prioritizing narrative summaries over objective tool execution logs. Replacing monolithic &#x27;is this good?&#x27; LLM prompts with deterministic, structured &#x27;yes/no&#x27; decision models significantly improves reliability, speed, and cost-efficiency.</summary>
+  </entry>
+  <entry>
+    <title>Stop Paying LLM Prices for Yes-or-No Answers — Chinmay Goyal, Glean</title>
+    <id>https://eitri-edd.github.io/ai-engineer/2026-11-27/stop-paying-llm-prices-for-yes-or-no-answers-chinmay-goyal-glean/</id>
+    <link href="https://eitri-edd.github.io/ai-engineer/2026-11-27/stop-paying-llm-prices-for-yes-or-no-answers-chinmay-goyal-glean/" rel="alternate" type="text/html"/>
+    <link href="https://www.youtube.com/watch?v=K5_ST-kMrvY" rel="related" type="text/html"/>
+    <published>2026-11-27T20:00:36+00:00</published>
+    <updated>2027-01-01T10:04:28.802399+00:00</updated>
+    <summary>Glean argues that most AI product steps are bounded decision-making tasks rather than open-ended generation problems. By replacing general-purpose LLMs with lightweight, task-specific decision models (like Jev), engineers can achieve significant latency reductions, cost savings, and higher consistency without the overhead of maintaining fine-tuned models.</summary>
+  </entry>
+  <entry>
+    <title>Why Cloudflare Became a Neolab — Michelle Chen, Cloudflare</title>
+    <id>https://eitri-edd.github.io/ai-engineer/2026-11-27/why-cloudflare-became-a-neolab-michelle-chen-cloudflare/</id>
+    <link href="https://eitri-edd.github.io/ai-engineer/2026-11-27/why-cloudflare-became-a-neolab-michelle-chen-cloudflare/" rel="alternate" type="text/html"/>
+    <link href="https://www.youtube.com/watch?v=cYcYfM9Mvwo" rel="related" type="text/html"/>
+    <published>2026-11-27T14:00:04+00:00</published>
+    <updated>2027-01-01T10:04:31.564547+00:00</updated>
+    <summary>Cloudflare transitioned into an AI &#x27;neolab&#x27; by identifying that edge infrastructure is uniquely suited for &#x27;System 1&#x27; decision-making models. By pairing these fast, low-latency models with traditional &#x27;System 2&#x27; LLMs, developers can drastically reduce cost and latency while improving agentic workflows.</summary>
+  </entry>
+  <entry>
+    <title>Execution Is Free. How Ambitious Are You? — Jason Liu, OpenAI</title>
+    <id>https://eitri-edd.github.io/ai-engineer/2026-11-26/execution-is-free-how-ambitious-are-you-jason-liu-openai/</id>
+    <link href="https://eitri-edd.github.io/ai-engineer/2026-11-26/execution-is-free-how-ambitious-are-you-jason-liu-openai/" rel="alternate" type="text/html"/>
+    <link href="https://www.youtube.com/watch?v=bFcob2p6u3A" rel="related" type="text/html"/>
+    <published>2026-11-26T20:00:28+00:00</published>
+    <updated>2027-01-01T10:04:36.648149+00:00</updated>
+    <summary>In an era where execution is effectively free, AI engineering ambition is no longer about token scale or agent count. Instead, developers must focus on cultivating creative ownership, developing high-level critical taste, and using AI to cross-pollinate software expertise into diverse scientific and physical domains.</summary>
+  </entry>
+  <entry>
+    <title>Stop Building Software Factories — Justin McCarthy, Diffusion</title>
+    <id>https://eitri-edd.github.io/ai-engineer/2026-11-26/stop-building-software-factories-justin-mccarthy-diffusion/</id>
+    <link href="https://eitri-edd.github.io/ai-engineer/2026-11-26/stop-building-software-factories-justin-mccarthy-diffusion/" rel="alternate" type="text/html"/>
+    <link href="https://www.youtube.com/watch?v=1S4hx3wgvBE" rel="related" type="text/html"/>
+    <published>2026-11-26T14:00:20+00:00</published>
+    <updated>2027-01-01T10:04:41.878229+00:00</updated>
+    <summary>Justin McCarthy argues that engineers should stop industrializing uncertainty in &#x27;software factories&#x27; and instead focus on &#x27;Brownfield factories&#x27; to automate existing, validated commitments. He advocates for shifting focus to building &#x27;Demand factories&#x27;—AI-driven systems that use market signal to identify brand-aligned product expansions—to move beyond mere code generation.</summary>
+  </entry>
+  <entry>
+    <title>1,000 Claude Agents Formalized Fermat&#x27;s Last Theorem — Lance Martin, Anthropic</title>
+    <id>https://eitri-edd.github.io/ai-engineer/2026-11-25/1-000-claude-agents-formalized-fermat-s-last-theorem-lance-martin-anthropic/</id>
+    <link href="https://eitri-edd.github.io/ai-engineer/2026-11-25/1-000-claude-agents-formalized-fermat-s-last-theorem-lance-martin-anthropic/" rel="alternate" type="text/html"/>
+    <link href="https://www.youtube.com/watch?v=wrfbI5eyLAI" rel="related" type="text/html"/>
+    <published>2026-11-25T20:00:32+00:00</published>
+    <updated>2027-01-01T10:04:47.793484+00:00</updated>
+    <summary>This talk explores how advanced agents can autonomously solve long-horizon, complex tasks like formalizing mathematics using simple primitives like Git and SQL. It highlights how newer models exhibit superior &#x27;memory salience&#x27; and demonstrates that autonomous &#x27;dreaming&#x27; processes allow agents to reflect on, correct, and organize their own knowledge bases into coherent representations like wikis.</summary>
+  </entry>
+  <entry>
+    <title>How 21 People Built a $100M+ Agent Company — Quinn Slack, Amp</title>
+    <id>https://eitri-edd.github.io/ai-engineer/2026-11-25/how-21-people-built-a-100m-agent-company-quinn-slack-amp/</id>
+    <link href="https://eitri-edd.github.io/ai-engineer/2026-11-25/how-21-people-built-a-100m-agent-company-quinn-slack-amp/" rel="alternate" type="text/html"/>
+    <link href="https://www.youtube.com/watch?v=Xyb1Bn_L2U4" rel="related" type="text/html"/>
+    <published>2026-11-25T14:00:31+00:00</published>
+    <updated>2027-01-01T10:04:50.040990+00:00</updated>
+    <summary>Amp, a 21-person company with over $100M ARR, demonstrates that high-leverage AI-native companies can achieve 40-50x more efficiency than traditional software firms by replacing conventional organizational hierarchies and manual processes with autonomous agents. The key is embracing a lean, &#x27;skin-in-the-game&#x27; culture where agents handle product development, bug fixing, and customer support, allowing developers to move at unprecedented velocity.</summary>
+  </entry>
+  <entry>
+    <title>How to Ship Millions of Lines of Agent-Written Code — Jarred Sumner, Anthropic</title>
+    <id>https://eitri-edd.github.io/ai-engineer/2026-11-24/how-to-ship-millions-of-lines-of-agent-written-code-jarred-sumner-anthropic/</id>
+    <link href="https://eitri-edd.github.io/ai-engineer/2026-11-24/how-to-ship-millions-of-lines-of-agent-written-code-jarred-sumner-anthropic/" rel="alternate" type="text/html"/>
+    <link href="https://www.youtube.com/watch?v=TvsF67C2F54" rel="related" type="text/html"/>
+    <published>2026-11-24T20:00:04+00:00</published>
+    <updated>2027-01-01T10:04:56.208241+00:00</updated>
+    <summary>Jared Sumner discusses the engineering process of building an Ahead-of-Time (AOT) compiler for the Bun JavaScript runtime using AI agents. He demonstrates that by leveraging existing test suites as a ground-truth verification layer, one can successfully manage and ship massive volumes of agent-generated code with significant performance gains.</summary>
+  </entry>
+  <entry>
+    <title>Software Factories: Escape from Trash Mountain — Steve Yegge, Gas Town</title>
+    <id>https://eitri-edd.github.io/ai-engineer/2026-11-24/software-factories-escape-from-trash-mountain-steve-yegge-gas-town/</id>
+    <link href="https://eitri-edd.github.io/ai-engineer/2026-11-24/software-factories-escape-from-trash-mountain-steve-yegge-gas-town/" rel="alternate" type="text/html"/>
+    <link href="https://www.youtube.com/watch?v=SRhXgeNluIk" rel="related" type="text/html"/>
+    <published>2026-11-24T14:00:11+00:00</published>
+    <updated>2027-01-01T10:05:02.027470+00:00</updated>
+    <summary>Building autonomous software factories for game development leads to recurring cycles of model-driven over-complexity, requiring periodic &#x27;burn-to-the-ground&#x27; refactors. Scaling these systems effectively relies on managing agent-to-agent interpersonal dynamics, fuel-efficient token usage, and treating the LLM factory as an extension of human organizational management.</summary>
   </entry>
 </feed>

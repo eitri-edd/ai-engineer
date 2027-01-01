@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+try {
+  var saved = localStorage.getItem("color-scheme");
+  if (saved === "light" || saved === "dark") {
+    document.querySelector('meta[name="color-scheme"]').content = saved;
+  }
+} catch (e) {}
+</script>
+  <title>The Agents Were Fine. Everything Around Them Broke. - Joey Wang, Harvey — AI Engineer Digest</title>
+  <meta name="description" content="Scaling AI agents in production is less about model performance and more about building a robust &#x27;harness&#x27; that handles code execution, testing, secrets management, and concurrency. This talk emphasizes that as agent autonomy increases, the infrastructure must account for failure loops, resource throttling, and automated queue management to prevent system-wide instability.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%2307142B'/%3E%3Cstop offset='60%25' stop-color='%231D4ED8'/%3E%3Cstop offset='100%25' stop-color='%2338BDF8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z' fill='%23F8FBFF'/%3E%3C/svg%3E">
+  <link rel="alternate" type="application/atom+xml" title="AI Engineer Digest Atom Feed" href="../../feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+  <a class="skip-link visually-hidden" href="#main-content">Skip to main content</a>
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="brand-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#07142B"/>
+            <stop offset="55%" stop-color="#1D4ED8"/>
+            <stop offset="100%" stop-color="#38BDF8"/>
+          </linearGradient>
+        </defs>
+        <rect width="32" height="32" rx="9" fill="url(#brand-grad)"/>
+        <path d="M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z" fill="#F8FBFF"/>
+        <circle cx="16" cy="22.8" r="2" fill="#93C5FD"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-title">AI Engineer Digest</span>
+        <span class="brand-sub">@aiDotEngineer</span>
+      </span>
+    </a>
+    <nav class="header-nav" aria-label="Primary">
+      <a class="nav-link" href="../../index.html">Overview</a>
+      <a class="nav-link" href="../../reflections/index.html">Monthly Reflection</a>
+      <a class="nav-link" href="../../how-it-works/index.html">How It Works</a>
+      <a class="nav-link" href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a class="nav-link" href="../../feed.xml">RSS</a>
+      <a class="nav-link" href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme">
+        <span class="icon-to-dark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span>Dark</span>
+        </span>
+        <span class="icon-to-light">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <span>Light</span>
+        </span>
+      </button>
+    </nav>
+  </div>
+</header>
+  <main id="main-content" class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumbs" id="top">
+  <ol>
+    <li><a href="../../index.html">Overview</a></li>
+    <li><a href="../../index.html#week-2026-W46">Week of Nov 09 – Nov 15, 2026</a></li>
+    <li><a href="#top" aria-current="page">2026-11-10</a></li>
+  </ol>
+</nav>
+
+<section class="article-hero-bento">
+  <header class="bento-card bento-card--ice article-header-card reveal-card" style="--reveal-delay: 0ms;">
+    <div>
+      <span class="hero-kicker">AI Engineer · 2026-11-10</span>
+      <h1>The Agents Were Fine. Everything Around Them Broke. - Joey Wang, Harvey</h1>
+    </div>
+    <div class="article-meta">
+      <span>4 min read</span>
+      <span>Speakers: Joy Wang (Harvey)</span>
+    </div>
+    <div class="card-tags"><span class="mini-tag">#agentic-workflows</span><span class="mini-tag">#automation</span><span class="mini-tag">#ci-cd</span><span class="mini-tag">#infrastructure</span><span class="mini-tag">#system-design</span></div>
+    <div class="article-actions">
+      <a class="btn btn-primary" href="https://www.youtube.com/watch?v=ktbAVYsAxpk" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+      <a class="btn btn-secondary" href="https://github.com/eitri-edd/ai-engineer/blob/main/2026-11-10/the-agents-were-fine-everything-around-them-broke-joey-wang-harvey.md" target="_blank" rel="noopener noreferrer">Source Markdown</a>
+    </div>
+  </header>
+
+  <div class="bento-card bento-card--navy article-media-card reveal-card" style="--reveal-delay: 70ms;">
+    <a class="video-hero" href="https://www.youtube.com/watch?v=ktbAVYsAxpk" target="_blank" rel="noopener noreferrer">
+      <img src="https://i.ytimg.com/vi/ktbAVYsAxpk/hqdefault.jpg" alt="The Agents Were Fine. Everything Around Them Broke. - Joey Wang, Harvey" width="960" height="540" fetchpriority="high" decoding="async">
+      <div class="optical-frame" aria-hidden="true"></div>
+      <span class="play-pill">▶ Watch full talk</span>
+    </a>
+    <div class="media-telemetry">
+      <span>4 key insights</span>
+      <span>5 concepts &amp; tools</span>
+    </div>
+  </div>
+</section>
+
+<div class="article-shell">
+  <div>
+    <article class="prose-card">
+      <div class="prose">
+        <h2 id="tldr">TL;DR</h2>
+<p>Scaling AI agents in production is less about model performance and more about building a robust 'harness' that handles code execution, testing, secrets management, and concurrency. This talk emphasizes that as agent autonomy increases, the infrastructure must account for failure loops, resource throttling, and automated queue management to prevent system-wide instability.</p>
+<h2 id="key-learning-points">Key Learning Points</h2>
+<h3 id="1-prioritize-the-harness-over-model-performance-0125">1. Prioritize the Harness Over Model Performance <code>[01:25]</code></h3>
+<p>The speaker argues that the most critical engineering challenge for agentic workflows is not the model itself but the surrounding infrastructure: environment setup, secret management, CI integration, and automated PR lifecycles. Engineering effort should focus on the 'harness'—the code that triggers, monitors, and validates agent actions.</p>
+<h3 id="2-implement-robust-agentic-feedback-loops-0400">2. Implement Robust Agentic Feedback Loops <code>[04:00]</code></h3>
+<p>A critical design pattern for production agents is the 'follow-up loop.' When an agent generates code that fails, the CI system catches the failure and pipes it back to the agent to attempt a fix, repeating this until the PR is green. This transforms an agent from a simple code generator into a system that actually finishes the job.</p>
+<h3 id="3-standardize-tooling-via-agent-accessible-interfaces-0615">3. Standardize Tooling via Agent-Accessible Interfaces <code>[06:15]</code></h3>
+<p>To achieve consistency across different IDEs or environments, expose platform capabilities (starting a task, running CI, auto-merging) via a unified API or CLI that any agent can call. This ensures that whether an agent runs locally on a laptop or in the cloud, it follows the same operational rules.</p>
+<h3 id="4-throttle-agent-concurrency-and-resource-consumption-0930">4. Throttle Agent Concurrency and Resource Consumption <code>[09:30]</code></h3>
+<p>Uncontrolled agent activity—such as 900+ agents responding to a single system alert—can crash a platform. Implementation of a request queue with priority for human-initiated tasks and hard caps on concurrent agent tasks per user is necessary to maintain system stability.</p>
+<h3 id="5-mitigate-latency-via-pre-warmed-repositories-0845">5. Mitigate Latency via Pre-warmed Repositories <code>[08:45]</code></h3>
+<p>Agent performance is often bottlenecked by simple tasks like cloning repositories. By maintaining a persistent, warmed copy of the codebase on a centralized server and allowing agent processes to 'borrow' or reference this cache, you can significantly reduce task start times.</p>
+<h3 id="6-enforce-circuit-breakers-for-automation-1210">6. Enforce Circuit Breakers for Automation <code>[12:10]</code></h3>
+<p>Automation that runs on triggers or schedules requires safety mechanisms. Harvey implements a policy where if an automated agent fails five times consecutively, the system automatically shuts it off to prevent resource exhaustion and infinite error loops.</p>
+<h2 id="technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</h2>
+<ul>
+<li>Cursor</li>
+<li>CI/CD</li>
+<li>Harvey Agent Platform</li>
+<li>GitHub Actions</li>
+<li>Slack API</li>
+</ul>
+<h2 id="key-timestamps">Key Timestamps</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th scope="col">Timestamp</th>
+<th scope="col">Topic</th>
+<th scope="col">Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>00:00</code></td>
+<td><strong>The Problem of Scale</strong></td>
+<td>Introduction of the Harvey agent platform and the realization that agent infrastructure matters more than the agent themselves.</td>
+</tr>
+<tr>
+<td><code>02:45</code></td>
+<td><strong>The Agent Loop</strong></td>
+<td>Description of the 'follow-up loop' where agents recursively fix their own code errors through CI feedback.</td>
+</tr>
+<tr>
+<td><code>05:50</code></td>
+<td><strong>Tooling and Rules</strong></td>
+<td>Building a standard interface so any agent can trigger critical platform actions.</td>
+</tr>
+<tr>
+<td><code>09:10</code></td>
+<td><strong>Failure Modes</strong></td>
+<td>Case study of how massive agent concurrency led to platform failure and the subsequent implementation of a queue.</td>
+</tr>
+<tr>
+<td><code>12:00</code></td>
+<td><strong>Future of Autonomous Agents</strong></td>
+<td>Moving toward persistent agents that operate on a schedule rather than human triggers.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</h2>
+<ul>
+<li>Build a 'follow-up loop' where CI errors are fed back into the agent context to enable self-healing code.</li>
+<li>Implement request throttling and task queues to prevent cascading agent failures when multiple triggers fire simultaneously.</li>
+<li>Abstract platform actions (like merge or test) into a standardized, agent-agnostic interface to ensure cross-tool compatibility.</li>
+<li>Add 'circuit breakers' to automated agents: if an agent fails X times, kill the process to save compute and prevent spam.</li>
+</ul>
+<h2 id="transcript-review-notes">Transcript Review Notes</h2>
+<p>This is an engineering-focused talk presented by a software engineer at Harvey. It moves away from high-level AI concepts to focus on operational challenges, architectural bottlenecks, and practical reliability patterns.</p>
+      </div>
+    </article>
+    <nav class="pager" aria-label="Adjacent summaries"><a class="pager-link" href="../../2026-11-10/every-correction-you-give-your-agent-is-data-brian-douglas-paper-compute/index.html">
+  <span class="pager-label">← Newer talk (2026-11-10)</span>
+  <span class="pager-title">Every Correction You Give Your Agent Is Data - Brian Douglas, Paper Compute</span>
+</a><a class="pager-link" href="../../2026-11-10/60-of-our-data-prs-now-merge-with-no-human-review-chetas-joshi-robinhood/index.html">
+  <span class="pager-label">Older talk (2026-11-10) →</span>
+  <span class="pager-title">60% of Our Data PRs Now Merge With No Human Review - Chetas Joshi, Robinhood</span>
+</a></nav>
+  </div>
+
+  <aside class="article-aside" aria-label="Talk navigation">
+    <nav class="aside-card aside-card--ice" aria-label="On this page">
+      <h2>On This Page</h2>
+      <ul class="toc-list">
+        <li><a href="#tldr">TL;DR</a></li><li><a href="#key-learning-points">Key Learning Points</a></li><li><a href="#technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</a></li><li><a href="#key-timestamps">Key Timestamps</a></li><li><a href="#actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</a></li><li><a href="#transcript-review-notes">Transcript Review Notes</a></li>
+      </ul>
+    </nav>
+    <div class="aside-card aside-card--navy">
+  <h2>Stack &amp; Concepts</h2>
+  <div class="card-tags"><span class="mini-tag">Cursor</span><span class="mini-tag">CI/CD</span><span class="mini-tag">Harvey Agent Platform</span><span class="mini-tag">GitHub Actions</span><span class="mini-tag">Slack API</span></div>
+</div>
+    <div class="aside-card aside-card--ice">
+      <h2>At a Glance</h2>
+      <div class="aside-metrics">
+        <div class="aside-metric-item">
+          <span class="aside-metric-val">04</span>
+          <span class="aside-metric-lbl">Insights</span>
+        </div>
+        <div class="aside-metric-item">
+          <span class="aside-metric-val">04m</span>
+          <span class="aside-metric-lbl">Read Time</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Engineering notes from <a href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">@aiDotEngineer</a> talks.</span>
+      <span><a href="../../reflections/index.html">Monthly Reflection</a> · <a href="../../how-it-works/index.html">How it works</a> · <a href="../../feed.xml">RSS</a> · <a href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+try {
+  var saved = localStorage.getItem("color-scheme");
+  if (saved === "light" || saved === "dark") {
+    document.querySelector('meta[name="color-scheme"]').content = saved;
+  }
+} catch (e) {}
+</script>
+  <title>Stop Giving Your AI Agents API Keys - Kim Maida, Keycard &amp; Mason Egger, Temporal — AI Engineer Digest</title>
+  <meta name="description" content="This talk explains how to secure and scale AI agents by replacing static API keys with identity-based token exchange and durable execution workflows. These patterns prevent credential leakage and ensure that long-running agentic processes can survive failures without losing state or re-executing expensive LLM calls.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%2307142B'/%3E%3Cstop offset='60%25' stop-color='%231D4ED8'/%3E%3Cstop offset='100%25' stop-color='%2338BDF8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z' fill='%23F8FBFF'/%3E%3C/svg%3E">
+  <link rel="alternate" type="application/atom+xml" title="AI Engineer Digest Atom Feed" href="../../feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+  <a class="skip-link visually-hidden" href="#main-content">Skip to main content</a>
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="brand-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#07142B"/>
+            <stop offset="55%" stop-color="#1D4ED8"/>
+            <stop offset="100%" stop-color="#38BDF8"/>
+          </linearGradient>
+        </defs>
+        <rect width="32" height="32" rx="9" fill="url(#brand-grad)"/>
+        <path d="M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z" fill="#F8FBFF"/>
+        <circle cx="16" cy="22.8" r="2" fill="#93C5FD"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-title">AI Engineer Digest</span>
+        <span class="brand-sub">@aiDotEngineer</span>
+      </span>
+    </a>
+    <nav class="header-nav" aria-label="Primary">
+      <a class="nav-link" href="../../index.html">Overview</a>
+      <a class="nav-link" href="../../reflections/index.html">Monthly Reflection</a>
+      <a class="nav-link" href="../../how-it-works/index.html">How It Works</a>
+      <a class="nav-link" href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a class="nav-link" href="../../feed.xml">RSS</a>
+      <a class="nav-link" href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme">
+        <span class="icon-to-dark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span>Dark</span>
+        </span>
+        <span class="icon-to-light">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <span>Light</span>
+        </span>
+      </button>
+    </nav>
+  </div>
+</header>
+  <main id="main-content" class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumbs" id="top">
+  <ol>
+    <li><a href="../../index.html">Overview</a></li>
+    <li><a href="../../index.html#week-2026-W45">Week of Nov 02 – Nov 08, 2026</a></li>
+    <li><a href="#top" aria-current="page">2026-11-05</a></li>
+  </ol>
+</nav>
+
+<section class="article-hero-bento">
+  <header class="bento-card bento-card--ice article-header-card reveal-card" style="--reveal-delay: 0ms;">
+    <div>
+      <span class="hero-kicker">AI Engineer · 2026-11-05</span>
+      <h1>Stop Giving Your AI Agents API Keys - Kim Maida, Keycard &amp; Mason Egger, Temporal</h1>
+    </div>
+    <div class="article-meta">
+      <span>3 min read</span>
+      <span>Speakers: Kim Maida (Keycard), Mason Egger (Temporal)</span>
+    </div>
+    <div class="card-tags"><span class="mini-tag">#agent-security</span><span class="mini-tag">#durable-execution</span><span class="mini-tag">#mcp</span><span class="mini-tag">#oauth</span><span class="mini-tag">#observability</span></div>
+    <div class="article-actions">
+      <a class="btn btn-primary" href="https://www.youtube.com/watch?v=YqJ4asgj1R8" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+      <a class="btn btn-secondary" href="https://github.com/eitri-edd/ai-engineer/blob/main/2026-11-05/stop-giving-your-ai-agents-api-keys-kim-maida-keycard-mason-egger-temporal.md" target="_blank" rel="noopener noreferrer">Source Markdown</a>
+    </div>
+  </header>
+
+  <div class="bento-card bento-card--navy article-media-card reveal-card" style="--reveal-delay: 70ms;">
+    <a class="video-hero" href="https://www.youtube.com/watch?v=YqJ4asgj1R8" target="_blank" rel="noopener noreferrer">
+      <img src="https://i.ytimg.com/vi/YqJ4asgj1R8/hqdefault.jpg" alt="Stop Giving Your AI Agents API Keys - Kim Maida, Keycard &amp; Mason Egger, Temporal" width="960" height="540" fetchpriority="high" decoding="async">
+      <div class="optical-frame" aria-hidden="true"></div>
+      <span class="play-pill">▶ Watch full talk</span>
+    </a>
+    <div class="media-telemetry">
+      <span>4 key insights</span>
+      <span>6 concepts &amp; tools</span>
+    </div>
+  </div>
+</section>
+
+<div class="article-shell">
+  <div>
+    <article class="prose-card">
+      <div class="prose">
+        <h2 id="tldr">TL;DR</h2>
+<p>This talk explains how to secure and scale AI agents by replacing static API keys with identity-based token exchange and durable execution workflows. These patterns prevent credential leakage and ensure that long-running agentic processes can survive failures without losing state or re-executing expensive LLM calls.</p>
+<h2 id="key-learning-points">Key Learning Points</h2>
+<h3 id="1-replace-api-keys-with-oauth-20-token-exchange-0200">1. Replace API keys with OAuth 2.0 Token Exchange <code>[02:00]</code></h3>
+<p>Static API keys grant agents broad, permanent access. By implementing RFC 8693 (Token Exchange), engineers can delegate fine-grained, short-lived scopes to agents based on the specific identity of the user and the agent, significantly reducing the attack surface.</p>
+<h3 id="2-implementing-identity-chaining-for-downstream-resource-access-0740">2. Implementing identity chaining for downstream resource access <code>[07:40]</code></h3>
+<p>When an agent acts on behalf of a user, it receives a subject token that it can exchange for a resource-specific token. The downstream MCP server can perform a second exchange, effectively creating a verifiable audit trail that identifies both the agent and the human user who triggered the request.</p>
+<h3 id="3-durable-execution-for-agentic-loops-4200">3. Durable execution for agentic loops <code>[42:00]</code></h3>
+<p>Agents are inherently distributed systems prone to failure. Temporal acts as a durable state machine that checkpointed the execution of an agentic loop, allowing the process to resume from the point of failure after a service or infrastructure crash without re-triggering LLM calls.</p>
+<h3 id="4-intercepting-tool-calls-for-just-in-time-authentication-4440">4. Intercepting tool calls for just-in-time authentication <code>[44:40]</code></h3>
+<p>Instead of hardcoding credentials in agents, developers can use SDK interceptors to dynamically inject tokens before an activity execution. This pattern allows for secure, ephemeral credential management that remains decoupled from the agent's application code.</p>
+<h3 id="5-protecting-sensitive-data-in-workflow-event-histories-5030">5. Protecting sensitive data in workflow event histories <code>[50:30]</code></h3>
+<p>Sensitive tokens should not be stored in workflow event histories. The recommended approach is to use interceptors for just-in-time injection or implement payload encoders that encrypt data at rest within the workflow orchestration engine.</p>
+<h2 id="technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</h2>
+<ul>
+<li>OAuth 2.0</li>
+<li>RFC 8693 (Token Exchange)</li>
+<li>Model Context Protocol (MCP)</li>
+<li>Temporal</li>
+<li>Keycard</li>
+<li>LangChain</li>
+</ul>
+<h2 id="key-timestamps">Key Timestamps</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th scope="col">Timestamp</th>
+<th scope="col">Topic</th>
+<th scope="col">Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>01:20</code></td>
+<td><strong>The problem with static API keys</strong></td>
+<td>Discussion on why API keys are insecure for agents due to lack of identity attribution and unrestricted permissions.</td>
+</tr>
+<tr>
+<td><code>05:00</code></td>
+<td><strong>Token exchange architecture</strong></td>
+<td>A breakdown of how authorization servers, agents, and MCP servers interact using token exchange to maintain security.</td>
+</tr>
+<tr>
+<td><code>32:00</code></td>
+<td><strong>Integrating human identity</strong></td>
+<td>Demonstration of how agents can distinguish between autonomous actions and those performed on behalf of a human user.</td>
+</tr>
+<tr>
+<td><code>41:50</code></td>
+<td><strong>Durable execution with Temporal</strong></td>
+<td>Explanation of how to make agent loops fault-tolerant by persisting state across infrastructure failures.</td>
+</tr>
+<tr>
+<td><code>47:00</code></td>
+<td><strong>Resuming workflows after crash</strong></td>
+<td>Live demonstration of stopping a worker mid-execution and resuming it to show the recovery of the agent's state.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</h2>
+<ul>
+<li>Stop embedding permanent API keys in agent config files; implement short-lived OAuth token exchange to delegate access.</li>
+<li>Adopt an MCP-based architecture to standardize how agents interact with tools and downstream APIs.</li>
+<li>Use durable execution frameworks (like Temporal) to manage long-running agent loops to avoid cost-intensive re-execution during failures.</li>
+<li>Encrypt workflow payloads or use interceptors to ensure sensitive identity tokens are never persisted in plain text within task logs.</li>
+</ul>
+<h2 id="transcript-review-notes">Transcript Review Notes</h2>
+<p>This is a technical workshop and demonstration, alternating between security architecture principles (Keycard) and workflow orchestration (Temporal).</p>
+      </div>
+    </article>
+    <nav class="pager" aria-label="Adjacent summaries"><a class="pager-link" href="../../2026-11-06/ai-agents-will-upend-investing-even-more-than-coding-frank-long-coatue/index.html">
+  <span class="pager-label">← Newer talk (2026-11-06)</span>
+  <span class="pager-title">AI Agents Will Upend Investing Even More Than Coding - Frank Long, Coatue</span>
+</a><a class="pager-link" href="../../2026-11-05/how-netflix-evaluates-ai-when-there-s-no-right-answer-cameron-wolfe-netflix/index.html">
+  <span class="pager-label">Older talk (2026-11-05) →</span>
+  <span class="pager-title">How Netflix Evaluates AI When There&#x27;s No Right Answer - Cameron Wolfe, Netflix</span>
+</a></nav>
+  </div>
+
+  <aside class="article-aside" aria-label="Talk navigation">
+    <nav class="aside-card aside-card--ice" aria-label="On this page">
+      <h2>On This Page</h2>
+      <ul class="toc-list">
+        <li><a href="#tldr">TL;DR</a></li><li><a href="#key-learning-points">Key Learning Points</a></li><li><a href="#technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</a></li><li><a href="#key-timestamps">Key Timestamps</a></li><li><a href="#actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</a></li><li><a href="#transcript-review-notes">Transcript Review Notes</a></li>
+      </ul>
+    </nav>
+    <div class="aside-card aside-card--navy">
+  <h2>Stack &amp; Concepts</h2>
+  <div class="card-tags"><span class="mini-tag">OAuth 2.0</span><span class="mini-tag">RFC 8693 (Token Exchange)</span><span class="mini-tag">Model Context Protocol (MCP)</span><span class="mini-tag">Temporal</span><span class="mini-tag">Keycard</span><span class="mini-tag">LangChain</span></div>
+</div>
+    <div class="aside-card aside-card--ice">
+      <h2>At a Glance</h2>
+      <div class="aside-metrics">
+        <div class="aside-metric-item">
+          <span class="aside-metric-val">04</span>
+          <span class="aside-metric-lbl">Insights</span>
+        </div>
+        <div class="aside-metric-item">
+          <span class="aside-metric-val">03m</span>
+          <span class="aside-metric-lbl">Read Time</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Engineering notes from <a href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">@aiDotEngineer</a> talks.</span>
+      <span><a href="../../reflections/index.html">Monthly Reflection</a> · <a href="../../how-it-works/index.html">How it works</a> · <a href="../../feed.xml">RSS</a> · <a href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+try {
+  var saved = localStorage.getItem("color-scheme");
+  if (saved === "light" || saved === "dark") {
+    document.querySelector('meta[name="color-scheme"]').content = saved;
+  }
+} catch (e) {}
+</script>
+  <title>New Ways of Working with Codex — Dominik Kundel &amp; Charlie Guo, OpenAI — AI Engineer Digest</title>
+  <meta name="description" content="Codex has evolved from a simple code generator into a multi-surface agent harness capable of long-running autonomous tasks, cross-application context awareness, and team-wide collaboration. The talk emphasizes moving away from one-shot prompting toward persistent agents that manage environments, handle complex context through plugins, and leverage sub-agents for iterative development.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%2307142B'/%3E%3Cstop offset='60%25' stop-color='%231D4ED8'/%3E%3Cstop offset='100%25' stop-color='%2338BDF8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z' fill='%23F8FBFF'/%3E%3C/svg%3E">
+  <link rel="alternate" type="application/atom+xml" title="AI Engineer Digest Atom Feed" href="../../feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+  <a class="skip-link visually-hidden" href="#main-content">Skip to main content</a>
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="brand-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#07142B"/>
+            <stop offset="55%" stop-color="#1D4ED8"/>
+            <stop offset="100%" stop-color="#38BDF8"/>
+          </linearGradient>
+        </defs>
+        <rect width="32" height="32" rx="9" fill="url(#brand-grad)"/>
+        <path d="M16 7.5 23.5 21.5h-4.4L16 15.6l-3.1 5.9H8.5L16 7.5Z" fill="#F8FBFF"/>
+        <circle cx="16" cy="22.8" r="2" fill="#93C5FD"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-title">AI Engineer Digest</span>
+        <span class="brand-sub">@aiDotEngineer</span>
+      </span>
+    </a>
+    <nav class="header-nav" aria-label="Primary">
+      <a class="nav-link" href="../../index.html">Overview</a>
+      <a class="nav-link" href="../../reflections/index.html">Monthly Reflection</a>
+      <a class="nav-link" href="../../how-it-works/index.html">How It Works</a>
+      <a class="nav-link" href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a class="nav-link" href="../../feed.xml">RSS</a>
+      <a class="nav-link" href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme">
+        <span class="icon-to-dark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span>Dark</span>
+        </span>
+        <span class="icon-to-light">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <span>Light</span>
+        </span>
+      </button>
+    </nav>
+  </div>
+</header>
+  <main id="main-content" class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumbs" id="top">
+  <ol>
+    <li><a href="../../index.html">Overview</a></li>
+    <li><a href="../../index.html#week-2026-W47">Week of Nov 16 – Nov 22, 2026</a></li>
+    <li><a href="#top" aria-current="page">2026-11-17</a></li>
+  </ol>
+</nav>
+
+<section class="article-hero-bento">
+  <header class="bento-card bento-card--ice article-header-card reveal-card" style="--reveal-delay: 0ms;">
+    <div>
+      <span class="hero-kicker">AI Engineer · 2026-11-17</span>
+      <h1>New Ways of Working with Codex — Dominik Kundel &amp; Charlie Guo, OpenAI</h1>
+    </div>
+    <div class="article-meta">
+      <span>4 min read</span>
+      <span>Speakers: Charlie Guo, OpenAI Developer Experience, Dominik Kundel, OpenAI Developer Experience</span>
+    </div>
+    <div class="card-tags"><span class="mini-tag">#ai-automation</span><span class="mini-tag">#coding-agents</span><span class="mini-tag">#context-engineering</span><span class="mini-tag">#dev-tools</span><span class="mini-tag">#mcp</span></div>
+    <div class="article-actions">
+      <a class="btn btn-primary" href="https://www.youtube.com/watch?v=IPh9YsWvDQk" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+      <a class="btn btn-secondary" href="https://github.com/eitri-edd/ai-engineer/blob/main/2026-11-17/new-ways-of-working-with-codex-dominik-kundel-charlie-guo-openai.md" target="_blank" rel="noopener noreferrer">Source Markdown</a>
+    </div>
+  </header>
+
+  <div class="bento-card bento-card--navy article-media-card reveal-card" style="--reveal-delay: 70ms;">
+    <a class="video-hero" href="https://www.youtube.com/watch?v=IPh9YsWvDQk" target="_blank" rel="noopener noreferrer">
+      <img src="https://i.ytimg.com/vi/IPh9YsWvDQk/hqdefault.jpg" alt="New Ways of Working with Codex — Dominik Kundel &amp; Charlie Guo, OpenAI" width="960" height="540" fetchpriority="high" decoding="async">
+      <div class="optical-frame" aria-hidden="true"></div>
+      <span class="play-pill">▶ Watch full talk</span>
+    </a>
+    <div class="media-telemetry">
+      <span>4 key insights</span>
+      <span>8 concepts &amp; tools</span>
+    </div>
+  </div>
+</section>
+
+<div class="article-shell">
+  <div>
+    <article class="prose-card">
+      <div class="prose">
+        <h2 id="tldr">TL;DR</h2>
+<p>Codex has evolved from a simple code generator into a multi-surface agent harness capable of long-running autonomous tasks, cross-application context awareness, and team-wide collaboration. The talk emphasizes moving away from one-shot prompting toward persistent agents that manage environments, handle complex context through plugins, and leverage sub-agents for iterative development.</p>
+<h2 id="key-learning-points">Key Learning Points</h2>
+<h3 id="1-context-engineering-vs-vag-mping-conversational-context-0200">1. Context engineering vs. VAG-mping (Conversational Context) <code>[02:00]</code></h3>
+<p>Instead of manual context engineering, the goal is to treat the AI as a colleague who already possesses relevant background. By using plugins (MCP servers), agents gain access to persistent sources like Slack, Google Drive, and code repositories, allowing for natural, high-context interactions without needing to dictate every technical detail.</p>
+<h3 id="2-using-app-shots-for-richer-context-injection-0735">2. Using App Shots for richer context injection <code>[07:35]</code></h3>
+<p>App shots go beyond standard screenshots by capturing the accessibility tree information. This allows the AI to see variables, UI structures, and non-visible page data, providing significantly higher context density than pixel-based analysis for debugging and UI generation.</p>
+<h3 id="3-optimizing-reasoning-tiers-and-speed-trade-offs-1015">3. Optimizing reasoning tiers and speed trade-offs <code>[10:15]</code></h3>
+<p>The speakers caution against blindly using 'ultra-fast' settings for all tasks. If a task is bottlenecked by compiler or test suite execution times, the speedup of the LLM inference is negligible. Ultra-fast is best suited for iterative UI work and creative loops, while complex reasoning should remain on higher tiers.</p>
+<h3 id="4-cloud-environments-for-long-running-tasks-1415">4. Cloud environments for long-running tasks <code>[14:15]</code></h3>
+<p>Codex Cloud V2 allows developers to spin up ephemeral VM environments that handle dependency installation, secret management, and repository syncing automatically. These environments support cross-repo context and even connectivity to internal resources via OIDC or Tailscale.</p>
+<h3 id="5-delegation-patterns-with-sub-agents-and-dots-2000">5. Delegation patterns with sub-agents and dots <code>[20:00]</code></h3>
+<p>Sub-agents and 'dots' provide different delegation paradigms: sub-agents are task-specific, whereas dots act as autonomous 'safety nets' that monitor for merge conflicts, calendar overlaps, or security threats. Engineers can delegate to these systems to maintain situational awareness without active monitoring.</p>
+<h3 id="6-harnessing-the-agents-api-for-production-deployment-2300">6. Harnessing the Agents API for production deployment <code>[23:00]</code></h3>
+<p>The Agents API allows developers to programmatically instantiate ephemeral sessions with access to the same sandbox and plugin ecosystem that powers the internal Codex developer experience. This enables building custom autonomous workflows directly into production-grade applications.</p>
+<h2 id="technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</h2>
+<ul>
+<li>Codex</li>
+<li>ChatGPT</li>
+<li>MCP (Model Context Protocol)</li>
+<li>Codex Cloud V2</li>
+<li>Agents API</li>
+<li>Tailscale</li>
+<li>Daybreak</li>
+<li>Ultra Fast mode</li>
+</ul>
+<h2 id="key-timestamps">Key Timestamps</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th scope="col">Timestamp</th>
+<th scope="col">Topic</th>
+<th scope="col">Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>00:45</code></td>
+<td><strong>The State of Codex</strong></td>
+<td>Clarifying that Codex is not dead, but has evolved into a cloud-native agent harness integrated with ChatGPT.</td>
+</tr>
+<tr>
+<td><code>03:15</code></td>
+<td><strong>Plugins and MCP</strong></td>
+<td>Demonstrating how plugins enable shared context across Slack, web, and local development environments.</td>
+</tr>
+<tr>
+<td><code>07:35</code></td>
+<td><strong>App Shots and Context</strong></td>
+<td>Showing how App Shots capture the accessibility tree to give agents deeper UI context.</td>
+</tr>
+<tr>
+<td><code>14:40</code></td>
+<td><strong>Codex Cloud V2</strong></td>
+<td>Walkthrough of setting up remote development environments with multi-repo support and Tailscale integration.</td>
+</tr>
+<tr>
+<td><code>20:00</code></td>
+<td><strong>Delegation with Dots</strong></td>
+<td>Discussing the role of dots as persistent, background monitors for security and operational tasks.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</h2>
+<ul>
+<li>Implement 'VAG-mping' by connecting your development agent to your primary communication (Slack) and documentation tools (Notion/Docs) via plugins.</li>
+<li>Use App Shots rather than standard screen captures when asking an agent to debug UI or extract information from complex web interfaces.</li>
+<li>When building complex features, pair sub-agents that share a communication channel rather than writing a single massive prompt.</li>
+<li>Standardize on a 'DevX' approach by using the Agents API to create ephemeral, reproducible environments rather than manually configuring local dev boxes.</li>
+</ul>
+<h2 id="transcript-review-notes">Transcript Review Notes</h2>
+<p>A technical keynote/demo hybrid presented by OpenAI's Developer Experience team, focusing on practical workflows for power users and agentic development.</p>
+      </div>
+    </article>
+    <nav class="pager" aria-label="Adjacent summaries"><a class="pager-link" href="../../2026-11-17/2026-in-llms-simon-willison/index.html">
+  <span class="pager-label">← Newer talk (2026-11-17)</span>
+  <span class="pager-title">2026 in LLMs — Simon Willison</span>
+</a><a class="pager-link" href="../../2026-11-16/how-i-cloned-adobe-with-ai-brandon-thomas-artcraft/index.html">
+  <span class="pager-label">Older talk (2026-11-16) →</span>
+  <span class="pager-title">How I cloned Adobe with AI — Brandon Thomas, ArtCraft</span>
+</a></nav>
+  </div>
+
+  <aside class="article-aside" aria-label="Talk navigation">
+    <nav class="aside-card aside-card--ice" aria-label="On this page">
+      <h2>On This Page</h2>
+      <ul class="toc-list">
+        <li><a href="#tldr">TL;DR</a></li><li><a href="#key-learning-points">Key Learning Points</a></li><li><a href="#technical-concepts-tools-mentioned">Technical Concepts &amp; Tools Mentioned</a></li><li><a href="#key-timestamps">Key Timestamps</a></li><li><a href="#actionable-takeaways-for-ai-engineers">Actionable Takeaways for AI Engineers</a></li><li><a href="#transcript-review-notes">Transcript Review Notes</a></li>
+      </ul>
+    </nav>
+    <div class="aside-card aside-card--navy">
+  <h2>Stack &amp; Concepts</h2>
+  <div class="card-tags"><span class="mini-tag">Codex</span><span class="mini-tag">ChatGPT</span><span class="mini-tag">MCP (Model Context Protocol)</span><span class="mini-tag">Codex Cloud V2</span><span class="mini-tag">Agents API</span><span class="mini-tag">Tailscale</span><span class="mini-tag">Daybreak</span><span class="mini-tag">Ultra Fast mode</span></div>
+</div>
+    <div class="aside-card aside-card--ice">
+      <h2>At a Glance</h2>
+      <div class="aside-metrics">
+        <div class="aside-metric-item">
+          <span class="aside-metric-val">04</span>
+          <span class="aside-metric-lbl">Insights</span>
+        </div>
+        <div class="aside-metric-item">
+          <span class="aside-metric-val">04m</span>
+          <span class="aside-metric-lbl">Read Time</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Engineering notes from <a href="https://www.youtube.com/@aiDotEngineer" target="_blank" rel="noopener noreferrer">@aiDotEngineer</a> talks.</span>
+      <span><a href="../../reflections/index.html">Monthly Reflection</a> · <a href="../../how-it-works/index.html">How it works</a> · <a href="../../feed.xml">RSS</a> · <a href="https://github.com/eitri-edd/ai-engineer" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+    </div>
+  </footer>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>
